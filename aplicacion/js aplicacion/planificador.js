@@ -304,6 +304,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.channel-tile[data-channel]').forEach(btn => {
     btn.addEventListener('click', () => {
       const ch = btn.getAttribute('data-channel');
+      if (ch === 'WhatsApp' && window.StudentMindWhatsApp) {
+        window.StudentMindWhatsApp.open({
+          text: '¡Mira mi plan de estudio de esta semana! 📅 Lo armé con StudentMind Connect. ¿Lo seguimos juntos?',
+          card: { emoji: '📅', title: 'Mi planificador semanal', sub: 'Planificador · StudentMind Connect' }
+        });
+        return;
+      }
       showToast(`Preparando invitación para compartir por ${ch}...`, 'success');
     });
   });

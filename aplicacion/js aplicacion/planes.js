@@ -46,7 +46,7 @@
 
     ruta: { label: 'Ruta personalizada', short: 'Ruta<br>personal', icon: 'route', plan: 'pro', href: 'ruta.html', desc: 'Un camino de estudio paso a paso hecho para ti.' },
     retos: { label: 'Retos y logros', short: 'Retos y<br>logros', icon: 'trophy', plan: 'pro', href: 'microretos.html', desc: 'Microretos diarios, rachas, medallas y recompensas.' },
-    comunidad: { label: 'Comunidad P2P', short: 'Comunidad<br>P2P', icon: 'users', plan: 'pro', href: 'comunidad.html', desc: 'Estudia con compañeros de tu carrera y comparte apuntes.' },
+    comunidad: { label: 'Comunidad', short: 'Comunidad', icon: 'users', plan: 'pro', href: 'comunidad.html', desc: 'Estudia con compañeros de tu carrera y comparte apuntes.' },
     radar: { label: 'Radar de conocimiento', short: 'Radar de<br>saber', icon: 'radar', plan: 'pro', widget: 'radar', desc: 'Visualiza tu dominio en cada área de un vistazo.' },
 
     ecosistema: { label: 'Ecosistema integral IA', short: 'Ecosistema<br>IA', icon: 'orbit', plan: 'elite', widget: 'ecosistema', desc: 'Todas las herramientas conectadas por IA en un solo flujo.' },

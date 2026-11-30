@@ -266,9 +266,23 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('uploadNoteForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const title = document.getElementById('noteTitleInput').value.trim();
-    const format = document.getElementById('noteFormatSelect').value;
+    let format = document.getElementById('noteFormatSelect').value;
     if (!title) return;
 
+    if (window.StudentMindUpload) {
+      uploadModal.classList.remove('open');
+      window.StudentMindUpload.open({
+        title: 'Adjunta tu apunte: ' + title,
+        doneTitle: '¡Apunte subido con éxito!',
+        doneText: 'Tu apunte ya está publicado en el grupo para tus compañeros.',
+        onDone: () => publishNote(title, format)
+      });
+      return;
+    }
+    publishNote(title, format);
+  });
+
+  function publishNote(title, format) {
     sharedNotes.unshift({
       id: `n-${Date.now()}`,
       format,
@@ -284,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     uploadModal.classList.remove('open');
     document.getElementById('uploadNoteForm').reset();
     showToast('¡Apunte publicado en el grupo!', 'success');
-  });
+  }
 
   // ==========================================================================
   // PANTALLA 6: RECURSOS DE ESTUDIO DEL GRUPO

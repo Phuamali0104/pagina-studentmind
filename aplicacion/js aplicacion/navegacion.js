@@ -283,6 +283,233 @@
 
   window.StudentMindPhoneHome = { open: showPhoneHome, close: backToApp };
 
+
+  // ------------------------------------------------------------------------
+  // Simulación: compartir por WhatsApp (elegir chat → enviar mensaje)
+  // StudentMindWhatsApp.open({ text, card: { title, sub, emoji } })
+  // ------------------------------------------------------------------------
+  const WA_CONTACTS = [
+    { name: 'Grupo Cálculo II 📚', last: 'Ana: ¿alguien tiene el resumen?', color: '#8B5CF6', initials: 'C2', reply: '¡Genial! Justo lo que necesitábamos 🙌' },
+    { name: 'Ana Torres', last: 'Nos vemos en la biblioteca', color: '#EC4899', initials: 'AT', reply: '¡Wow, se ve buenísimo! Ya lo reviso 😍' },
+    { name: 'Diego Ramírez', last: 'Jaja sí, mañana estudiamos', color: '#0EA5E9', initials: 'DR', reply: 'Gracias, me apunto 💪' },
+    { name: 'Lucía Fernández', last: '¿Viste las notas del parcial?', color: '#F59E0B', initials: 'LF', reply: '¡Qué buena app! ¿Cómo me registro? 🤩' },
+    { name: 'Familia 🏠', last: 'Mamá: ¿ya comiste?', color: '#10B981', initials: 'FA', reply: '¡Qué orgullo, sigue así! ❤️' }
+  ];
+  const wa = document.createElement('div');
+  wa.className = 'wa-sim';
+  wa.setAttribute('role', 'dialog');
+  wa.setAttribute('aria-label', 'Compartir por WhatsApp (simulación)');
+  host.appendChild(wa);
+  let waData = null;
+  const two = (n) => String(n).padStart(2, '0');
+  const waTime = () => { const d = new Date(); return `${d.getHours()}:${two(d.getMinutes())}`; };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cardHtml = (cls) => `<div class="${cls}"><span>${waData.card.emoji}</span><div><strong>${esc(waData.card.title)}</strong><small>${esc(waData.card.sub)}</small></div></div>`;
+
+  function waRenderList() {
+    wa.innerHTML = `
+      <div class="wa-top">
+        <button type="button" class="wa-icon-btn" data-wa-close aria-label="Cerrar"><i data-lucide="x"></i></button>
+        <div class="wa-top-title"><strong>Enviar a…</strong><small>Elige un chat para compartir</small></div>
+        <i data-lucide="search"></i>
+      </div>
+      ${cardHtml('wa-share-preview')}
+      <div class="wa-section">Chats recientes</div>
+      <div class="wa-list">
+        ${WA_CONTACTS.map((c, i) => `
+          <button type="button" class="wa-contact" data-wa-contact="${i}">
+            <span class="wa-avatar" style="background:${c.color}">${c.initials}</span>
+            <span class="wa-contact-txt"><strong>${c.name}</strong><small>${c.last}</small></span>
+            <i data-lucide="chevron-right"></i>
+          </button>`).join('')}
+      </div>`;
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function waRenderChat(i) {
+    const c = WA_CONTACTS[i];
+    wa.innerHTML = `
+      <div class="wa-top wa-top-chat">
+        <button type="button" class="wa-icon-btn" data-wa-back aria-label="Volver"><i data-lucide="arrow-left"></i></button>
+        <span class="wa-avatar sm" style="background:${c.color}">${c.initials}</span>
+        <div class="wa-top-title"><strong>${c.name}</strong><small class="wa-status">en línea</small></div>
+        <i data-lucide="video"></i><i data-lucide="phone"></i>
+      </div>
+      <div class="wa-chat">
+        <div class="wa-day">Hoy</div>
+        <div class="wa-bubble in">${esc(c.last.replace(/^.*?: /, ''))}<span class="wa-meta">${waTime()}</span></div>
+      </div>
+      <form class="wa-input">
+        <div class="wa-draft">
+          ${cardHtml('wa-draft-card')}
+          <textarea rows="3" aria-label="Mensaje">${esc(waData.text)}</textarea>
+        </div>
+        <button type="submit" class="wa-send" aria-label="Enviar"><i data-lucide="send-horizontal"></i></button>
+      </form>`;
+    if (window.lucide) lucide.createIcons();
+    const chat = wa.querySelector('.wa-chat');
+    const form = wa.querySelector('form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ta = wa.querySelector('textarea');
+      const text = ta.value.trim();
+      if (!text) return;
+      const draftCard = wa.querySelector('.wa-draft-card');
+      const b = document.createElement('div');
+      b.className = 'wa-bubble out';
+      b.innerHTML = `${draftCard ? cardHtml('wa-bubble-card') : ''}${esc(text).replace(/\n/g, '<br>')}<span class="wa-meta">${waTime()} <span class="wa-ticks">✓</span></span>`;
+      chat.appendChild(b);
+      if (draftCard) draftCard.remove();
+      ta.value = '';
+      ta.rows = 1;
+      chat.scrollTop = chat.scrollHeight;
+      const ticks = b.querySelector('.wa-ticks');
+      const status = wa.querySelector('.wa-status');
+      setTimeout(() => { ticks.textContent = '✓✓'; }, 600);
+      setTimeout(() => { ticks.classList.add('read'); status.textContent = 'escribiendo…'; }, 1300);
+      setTimeout(() => {
+        status.textContent = 'en línea';
+        const r = document.createElement('div');
+        r.className = 'wa-bubble in';
+        r.innerHTML = `${esc(c.reply)}<span class="wa-meta">${waTime()}</span>`;
+        chat.appendChild(r);
+        if (!chat.querySelector('.wa-sent-ok')) {
+          const ok = document.createElement('div');
+          ok.className = 'wa-sent-ok';
+          ok.innerHTML = `✅ Compartido con <b>${c.name}</b><button type="button" data-wa-close>Volver a la app</button>`;
+          chat.appendChild(ok);
+        }
+        chat.scrollTop = chat.scrollHeight;
+      }, 2800);
+    });
+  }
+
+  wa.addEventListener('click', (e) => {
+    if (e.target.closest('[data-wa-close]')) { wa.classList.remove('open'); return; }
+    if (e.target.closest('[data-wa-back]')) { waRenderList(); return; }
+    const ct = e.target.closest('[data-wa-contact]');
+    if (ct) waRenderChat(+ct.getAttribute('data-wa-contact'));
+  });
+
+  function openWhatsApp(opts) {
+    waData = Object.assign({ text: '' }, opts || {});
+    waData.card = Object.assign({ title: 'StudentMind Connect', sub: 'Compañero inteligente para tu éxito', emoji: '🦉' }, (opts && opts.card) || {});
+    closeChat();
+    waRenderList();
+    wa.classList.add('open');
+  }
+  window.StudentMindWhatsApp = { open: openWhatsApp, close: () => wa.classList.remove('open') };
+
+  // ------------------------------------------------------------------------
+  // Simulación: subir un archivo (elegir → progreso → confirmación)
+  // StudentMindUpload.open({ title, doneTitle, doneText, onDone(file) })
+  // ------------------------------------------------------------------------
+  const FAKE_FILES = [
+    { name: 'Resumen_Calculo_II.pdf', size: '2.4 MB', icon: 'file-text', color: '#EF4444', type: 'PDF' },
+    { name: 'Apuntes_Fisica_Tema3.docx', size: '860 KB', icon: 'file-type', color: '#2563EB', type: 'Notas' },
+    { name: 'Mi_progreso_semana.mp4', size: '18.7 MB', icon: 'file-video', color: '#8B5CF6', type: 'Video' },
+    { name: 'Foto_pizarra_clase.jpg', size: '1.2 MB', icon: 'file-image', color: '#10B981', type: 'Imagen' }
+  ];
+  const up = document.createElement('div');
+  up.className = 'up-sim';
+  up.setAttribute('role', 'dialog');
+  up.setAttribute('aria-label', 'Subir archivo (simulación)');
+  host.appendChild(up);
+  let upOpts = null;
+  let upTimer = null;
+
+  function upRenderPick() {
+    up.innerHTML = `
+      <div class="up-sheet">
+        <div class="up-head"><strong>${esc(upOpts.title)}</strong><button type="button" class="up-x" data-up-close aria-label="Cerrar"><i data-lucide="x"></i></button></div>
+        <label class="up-drop">
+          <input type="file" hidden>
+          <i data-lucide="upload-cloud"></i>
+          <strong>Toca para elegir un archivo</strong>
+          <small>PDF, Word, imágenes o video · máx. 50 MB</small>
+        </label>
+        <div class="up-sub">O elige de tus archivos recientes</div>
+        <div class="up-files">
+          ${FAKE_FILES.map((f, i) => `
+            <button type="button" class="up-file" data-up-file="${i}">
+              <span class="up-file-ic" style="background:${f.color}"><i data-lucide="${f.icon}"></i></span>
+              <span class="up-file-txt"><strong>${f.name}</strong><small>${f.size} · Mis archivos</small></span>
+              <i data-lucide="plus-circle"></i>
+            </button>`).join('')}
+        </div>
+      </div>`;
+    if (window.lucide) lucide.createIcons();
+    up.querySelector('input[type=file]').addEventListener('change', (e) => {
+      const real = e.target.files[0];
+      if (!real) return;
+      const ext = (real.name.split('.').pop() || '').toLowerCase();
+      const kb = real.size / 1024;
+      upRenderProgress({
+        name: real.name,
+        size: kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.max(1, Math.round(kb)) + ' KB',
+        icon: 'file', color: '#6366F1',
+        type: ext === 'pdf' ? 'PDF' : (/(png|jpe?g|gif|webp)/.test(ext) ? 'Imagen' : (/(mp4|mov|webm)/.test(ext) ? 'Video' : 'Notas'))
+      });
+    });
+  }
+
+  function upRenderProgress(file) {
+    up.innerHTML = `
+      <div class="up-sheet">
+        <div class="up-head"><strong>Subiendo archivo…</strong></div>
+        <div class="up-file is-loading">
+          <span class="up-file-ic" style="background:${file.color}"><i data-lucide="${file.icon}"></i></span>
+          <span class="up-file-txt"><strong>${esc(file.name)}</strong><small>${file.size}</small></span>
+          <b class="up-pct">0%</b>
+        </div>
+        <div class="up-bar"><span></span></div>
+        <small class="up-step">Preparando archivo…</small>
+      </div>`;
+    if (window.lucide) lucide.createIcons();
+    let p = 0;
+    const bar = up.querySelector('.up-bar span');
+    const pct = up.querySelector('.up-pct');
+    const step = up.querySelector('.up-step');
+    clearInterval(upTimer);
+    upTimer = setInterval(() => {
+      p = Math.min(100, p + 4 + Math.random() * 9);
+      bar.style.width = p + '%';
+      pct.textContent = Math.round(p) + '%';
+      step.textContent = p < 35 ? 'Subiendo archivo…' : p < 75 ? 'Revisando el contenido…' : p < 100 ? 'Casi listo…' : '¡Listo!';
+      if (p >= 100) { clearInterval(upTimer); setTimeout(() => upRenderDone(file), 450); }
+    }, 160);
+  }
+
+  function upRenderDone(file) {
+    up.innerHTML = `
+      <div class="up-sheet up-done">
+        <div class="up-check"><i data-lucide="check"></i></div>
+        <strong class="up-done-title">${esc(upOpts.doneTitle || '¡Archivo subido con éxito!')}</strong>
+        <p class="up-done-file">${esc(file.name)} · ${file.size}</p>
+        <p class="up-done-msg">${esc(upOpts.doneText || 'Tu contenido ya está disponible.')}</p>
+        <button type="button" class="up-ok" data-up-ok>Continuar</button>
+      </div>`;
+    if (window.lucide) lucide.createIcons();
+    up.querySelector('[data-up-ok]').addEventListener('click', () => {
+      up.classList.remove('open');
+      if (typeof upOpts.onDone === 'function') upOpts.onDone(file);
+    });
+  }
+
+  up.addEventListener('click', (e) => {
+    if (e.target.closest('[data-up-close]') || e.target === up) { clearInterval(upTimer); up.classList.remove('open'); return; }
+    const f = e.target.closest('[data-up-file]');
+    if (f) upRenderProgress(FAKE_FILES[+f.getAttribute('data-up-file')]);
+  });
+
+  function openUpload(opts) {
+    upOpts = Object.assign({ title: 'Subir contenido' }, opts || {});
+    closeChat();
+    upRenderPick();
+    up.classList.add('open');
+  }
+  window.StudentMindUpload = { open: openUpload, close: () => up.classList.remove('open') };
+
   window.StudentMindLumen = { open: openChat, close: closeChat };
 
   if (window.lucide) lucide.createIcons();

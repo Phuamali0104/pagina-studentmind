@@ -252,6 +252,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.inv-ch-btn[data-inv-ch]').forEach(btn => {
     btn.addEventListener('click', () => {
       const ch = btn.getAttribute('data-inv-ch');
+      if (ch === 'WhatsApp' && window.StudentMindWhatsApp) {
+        window.StudentMindWhatsApp.open({
+          text: '¡Hola! 👋 Te invito a hacer microretos conmigo en StudentMind Connect. Sumamos puntos, mantenemos la racha y aprendemos jugando 🏆',
+          card: { emoji: '🏆', title: 'Reto: 5 minutos al día', sub: 'Microretos · StudentMind Connect' }
+        });
+        return;
+      }
       showToast(`Abriendo invitación para compartir en ${ch}...`, 'success');
     });
   });

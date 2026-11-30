@@ -1244,7 +1244,7 @@
         </div>
       </div>
 
-      <button class="btn-pink-cta" onclick="goToScreen(5)">
+      <button class="btn-pink-cta" onclick="window.StudentMindUpload ? StudentMindUpload.open({ title: 'Subir mi contenido', doneTitle: '¡Contenido enviado!', doneText: 'Nuestro equipo revisará tu contenido y sumarás puntos de embajador cuando se publique.', onDone: function () { goToScreen(5); } }) : goToScreen(5)">
         <span>📤</span> Subir mi contenido <span>›</span>
       </button>
     </div>

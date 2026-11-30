@@ -217,6 +217,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.soc-circle-btn[data-soc]').forEach(btn => {
     btn.addEventListener('click', () => {
       const net = btn.getAttribute('data-soc');
+      if (net === 'WhatsApp' && window.StudentMindWhatsApp) {
+        window.StudentMindWhatsApp.open({
+          text: '¡Ya llevo 75 % de avance en mi ruta de estudio! 📈 Estoy mejorando con StudentMind Connect 💜',
+          card: { emoji: '📈', title: 'Mi progreso: 75 %', sub: 'Progreso · StudentMind Connect' }
+        });
+        return;
+      }
       showToast(`Generando tarjeta de progreso (75%) para ${net}...`, 'success');
     });
   });
