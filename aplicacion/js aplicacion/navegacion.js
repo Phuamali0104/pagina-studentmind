@@ -16,26 +16,24 @@
     { href: 'biblioteca.html', icon: 'library', label: 'Biblioteca' }
   ];
 
-  const OWL_SVG = `
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M14 18L10 6L24 14Z" fill="#6D28D9"/>
-      <path d="M50 18L54 6L40 14Z" fill="#6D28D9"/>
-      <rect x="10" y="12" width="44" height="44" rx="20" fill="#7C3AED"/>
-      <ellipse cx="32" cy="44" rx="13" ry="10" fill="#EDE9FE"/>
-      <circle cx="23" cy="29" r="9" fill="#FAF5FF" stroke="#4C1D95" stroke-width="2"/>
-      <circle cx="41" cy="29" r="9" fill="#FAF5FF" stroke="#4C1D95" stroke-width="2"/>
-      <circle cx="23" cy="29" r="5" fill="#0F172A"/>
-      <circle cx="41" cy="29" r="5" fill="#0F172A"/>
-      <circle cx="24.5" cy="27.5" r="1.6" fill="#FFFFFF"/>
-      <circle cx="42.5" cy="27.5" r="1.6" fill="#FFFFFF"/>
-      <path d="M28.5 36L32 41L35.5 36H28.5Z" fill="#F59E0B"/>
-    </svg>`;
+  // Imágenes del búho Lumen (en la raíz del sitio, junto a inicio.html)
+  const SCRIPT_SRC = (document.currentScript && document.currentScript.src) || location.href;
+  const asset = (name) => new URL('../../' + name, SCRIPT_SRC).href;
+  const OWL_SVG = `<img src="${asset('logo3.jpeg')}" alt="" class="lumen-owl-img">`;
+  const OWL_CHAT = `<img src="${asset('logo2.jpeg')}" alt="" class="lumen-owl-img">`;
+
+  // Programas destacados: Referidos y Embajadores (siempre visibles en la barra)
+  const NAV_PROMO = [
+    { href: 'referidos.html', icon: 'gift', label: 'Referidos', cls: 'promo-referidos', note: 'Invita y gana' },
+    { href: 'embajadores.html', icon: 'award', label: 'Embajadores', cls: 'promo-embajadores', note: 'Lidera y destaca' }
+  ];
 
   const currentPage = (location.pathname.split('/').pop() || 'inicio.html').toLowerCase();
   const P = window.SMCPlanes || {};
   // Inicio vive en la raíz (inicio.html); el resto en /aplicacion/html aplicacion/
   function resolveHref(href) {
     if (href === 'inicio.html') return P.HOME_URL || '../../inicio.html';
+    if (href === 'referidos.html' || href === 'embajadores.html') return new URL('../../' + href, SCRIPT_SRC).href;
     return P.appUrl ? P.appUrl(href) : href;
   }
 
@@ -49,7 +47,16 @@
   const NAV_HTML =
     NAV_LEFT.map(tabHtml).join('') +
     `<button type="button" class="lumen-owl-btn" data-open-lumen aria-label="Chat con IA Lumen" title="IA Lumen">${OWL_SVG}</button>` +
-    NAV_RIGHT.map(tabHtml).join('');
+    NAV_RIGHT.map(tabHtml).join('') +
+    `<div class="nav-promo-row">` +
+    NAV_PROMO.map(item => {
+      const active = item.href === currentPage ? ' active' : '';
+      return `<a href="${resolveHref(item.href)}" class="nav-promo ${item.cls}${active}" aria-label="${item.label}: ${item.note}">
+                <span class="nav-promo-icon"><i data-lucide="${item.icon}"></i></span>
+                <span class="nav-promo-text"><strong>${item.label}</strong><small>${item.note}</small></span>
+              </a>`;
+    }).join('') +
+    `</div>`;
 
   document.querySelectorAll('nav.bottom-tab-bar').forEach(nav => {
     nav.classList.add('app-nav');
@@ -66,7 +73,7 @@
   overlay.innerHTML = `
     <div class="lumen-chat-sheet" role="dialog" aria-label="Chat con IA Lumen">
       <div class="lumen-chat-header">
-        <div class="lumen-chat-avatar">${OWL_SVG}</div>
+        <div class="lumen-chat-avatar">${OWL_CHAT}</div>
         <div class="lumen-chat-title">
           <strong>IA Lumen</strong>
           <span>● Tu copiloto de estudio</span>
