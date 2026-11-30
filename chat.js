@@ -85,7 +85,7 @@
         },
         planes: {
             keys: ['plan', 'planes', 'precio', 'costo', 'cuanto cuesta', 'suscripcion', 'pagar', 'free', 'gratis', 'smart', 'pro', 'elite', 'premium'],
-            reply: 'Tenemos 4 planes:<br>🟢 <b>Free</b> – Gratis: diagnóstico, planificador básico y tutor IA.<br>🔵 <b>Smart</b> – S/ 12.90/mes: copiloto IA y planificador adaptativo.<br>🟣 <b>Pro</b> – S/ 31.90/mes: ruta personalizada, gamificación y comunidad P2P.<br>🔴 <b>Elite</b> – S/ 57.90/mes: ecosistema integral, predicción de fatiga y analítica.<br>👉 <a href="planes.html">Ver detalle de planes</a>',
+            reply: 'Tenemos 4 planes:<br>🟢 <b>Free</b> – Gratis: diagnóstico, planificador básico y tutor IA.<br>🔵 <b>Smart</b> – $3.49/mes: copiloto IA y planificador adaptativo.<br>🟣 <b>Pro</b> – $8.49/mes: ruta personalizada, gamificación y comunidad P2P.<br>🔴 <b>Elite</b> – $15.49/mes: ecosistema integral, predicción de fatiga y analítica.<br>👉 <a href="planes.html">Ver detalle de planes</a>',
             options: [
                 { label: '🤷 ¿Cuál me recomiendas?', intent: 'recomendar' }
             ]

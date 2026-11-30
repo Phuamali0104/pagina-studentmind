@@ -222,7 +222,7 @@
   function renewText() {
     const PL = (window.SMCPlanes && window.SMCPlanes.PLANS) || {};
     const id = currentPlan() === 'gratis' ? 'smart' : currentPlan();
-    const p = PL[id] || { name: 'Smart', price: 'S/ 12.90' };
+    const p = PL[id] || { name: 'Smart', price: '$3.49' };
     return `Tu plan <b>${p.name}</b> vence en 2 días. Renueva por <b>${p.price}/mes</b> para seguir usando a Lumen, tu planificador y tus retos sin interrupciones.`;
   }
 
