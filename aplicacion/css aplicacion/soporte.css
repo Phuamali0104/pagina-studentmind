@@ -1,0 +1,316 @@
+/* ==========================================================================
+   SOPORTE Y COMUNIDAD (postventa1-3, embajadores, referidos)
+   Aplica el mismo diseño de la app (etapa1.css + tema.css): marco Android,
+   fondo azul marino con luces cian/morado, cabeceras claras sobre oscuro,
+   contenido en tarjeta blanca y barra inferior de vidrio con el búho Lumen.
+   Se carga DESPUÉS del <style> propio de cada página.
+   ========================================================================== */
+:root {
+  /* Variables de la app (las usan navegacion.css y planes.css) */
+  --primary-purple: #6366F1;
+  --primary-purple-hover: #4F46E5;
+  --primary-purple-light: #7C3AED;
+  --soft-lavender-bg: #EEF2FF;
+  --soft-lavender-border: #C7D2FE;
+  --badge-lavender: #E0E7FF;
+  --text-light: #9CA3AF;
+  --surface-white: #FFFFFF;
+  --surface-gray: #F3F4F6;
+  --border-gray: #E5E7EB;
+  --danger-red: #EF4444;
+  --success-green: #10B981;
+  --smc-cyan: #38BDF8;
+  --smc-indigo: #6366F1;
+  --smc-violet: #8B5CF6;
+  --smc-grad: linear-gradient(135deg, #38BDF8 0%, #6366F1 55%, #8B5CF6 100%);
+  --smc-grad-soft: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(99, 102, 241, 0.10), rgba(139, 92, 246, 0.10));
+  --phone-width: 392px;
+  --phone-height: 824px;
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition-smooth: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* Variables propias de estas páginas, con la paleta de la app */
+  --purple-dark: #4338CA;
+  --purple-main: #6366F1;
+  --purple-vivid: #7C3AED;
+  --purple-btn: #6366F1;
+  --purple-light: #EEF2FF;
+  --purple-card: #F5F7FF;
+  --purple-border: #C7D2FE;
+  --green-main: #10B981;
+  --green-light: #ECFDF5;
+  --text-dark: #111827;
+  --text-muted: #6B7280;
+  --gold: #F59E0B;
+  --bg-outer: #E0E7FF;
+}
+
+/* ---------- Tipografía ---------- */
+body,
+.app-screen,
+.app-screen * {
+  font-family: var(--font-main) !important;
+}
+
+body {
+  background: radial-gradient(circle at top left, #E0E7FF 0%, #E5E7EB 55%, #D1D5DB 100%);
+  color: var(--text-dark);
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Marco Android (igual que la app) ---------- */
+.desktop-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.phone-frame {
+  position: relative;
+  width: var(--phone-width);
+  max-width: none;
+  height: var(--phone-height);
+  max-height: none;
+  background: #18181B;
+  border-radius: 48px;
+  padding: 12px;
+  overflow: visible;
+  box-shadow:
+    0 30px 60px -15px rgba(17, 24, 39, 0.35),
+    0 0 0 2px #3F3F46,
+    inset 0 0 4px rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.hardware-btn {
+  position: absolute;
+  right: -4px;
+  width: 4px;
+  background: #27272A;
+  border-radius: 0 4px 4px 0;
+}
+.volume-up { top: 130px; height: 42px; }
+.volume-down { top: 184px; height: 42px; }
+.power-btn { top: 252px; height: 56px; background: #3F3F46; }
+
+.app-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 38px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.32), transparent 45%),
+    radial-gradient(circle at 90% 92%, rgba(139, 92, 246, 0.34), transparent 45%),
+    linear-gradient(135deg, #0B1120, #111A33 60%, #1E1B4B);
+}
+
+/* ---------- Barra de estado: transparente, texto claro ---------- */
+.status-bar,
+.status-bar.purple-bar {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  height: 34px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.status-bar svg [fill]:not([fill="none"]) { fill: #FFFFFF; }
+.status-bar svg [stroke]:not([stroke="none"]) { stroke: #FFFFFF; }
+
+.dynamic-island {
+  width: 12px;
+  height: 12px;
+  top: 12px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Pantallas ---------- */
+.screen {
+  background: transparent !important;
+}
+
+/* Cabeceras: transparentes sobre el fondo oscuro */
+.screen > header {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  color: #FFFFFF;
+}
+
+.screen > header :is(h1, h2, h3, h4, p, strong, small, span, div):not([class*="badge"]):not([class*="avatar"]):not(.bell-dot) {
+  color: #FFFFFF;
+}
+
+.screen > header :is(p, small) { color: #CBD5E1; }
+
+/* Botones de icono de la cabecera (como en la app) */
+.screen > header .icon-btn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  color: #E2E8F0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: var(--transition-smooth);
+}
+.screen > header .icon-btn:hover {
+  color: #FFFFFF;
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38BDF8;
+}
+.screen > header .icon-btn svg { width: 18px; height: 18px; }
+.screen > header .icon-btn svg [stroke]:not([stroke="none"]) { stroke: currentColor; }
+.screen > header .icon-btn svg [fill]:not([fill="none"]) { fill: currentColor; }
+
+.bell-dot { background: #EF4444 !important; }
+
+/* Logo de la app: búho morado + "StudentMind / Connect" */
+.plat-mini-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.plat-mini-brand .brand-owl-svg { width: 32px; height: 28px; flex-shrink: 0; }
+.plat-mini-brand .brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  text-align: left;
+}
+.plat-mini-brand .brand-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF !important;
+}
+.plat-mini-brand .brand-subtitle {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #7DD3FC !important;
+}
+
+/* ---------- Contenido: tarjeta blanca con línea de degradado ---------- */
+.screen > :is(.scroll-area, .chat-body, .support-hero, .agent-banner-bar, .support-chat-body, .attach-bar, .chat-input-bar) {
+  margin-left: 12px;
+  margin-right: 12px;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.screen > header + :is(.scroll-area, .chat-body, .support-hero, .agent-banner-bar, .support-chat-body, .attach-bar, .chat-input-bar) {
+  margin-top: 6px;
+  border-radius: 24px 24px 0 0;
+  background:
+    linear-gradient(90deg, #38BDF8, #6366F1, #8B5CF6) top center / calc(100% - 48px) 4px no-repeat,
+    #FFFFFF;
+  padding-top: 18px;
+}
+
+.screen > :is(.scroll-area, .chat-body, .support-hero, .agent-banner-bar, .support-chat-body, .attach-bar, .chat-input-bar):is(:last-child, :has(+ .bottom-tab-bar), :has(+ .home-indicator)) {
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  box-shadow: 0 24px 50px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  margin-bottom: 8px;
+}
+
+/* ---------- Botones principales: degradado azul → morado ---------- */
+.btn-pink-cta,
+.btn-purple-cta,
+.btn-purple-pill,
+.btn-purple-copy,
+.btn-search,
+.circle-purple-btn,
+.send-circle-btn {
+  background: var(--smc-grad) !important;
+  background-size: 200% 200% !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 10px 24px rgba(99, 102, 241, 0.35) !important;
+  transition: transform .2s, box-shadow .2s, background-position .5s;
+}
+.btn-pink-cta,
+.btn-purple-cta,
+.btn-purple-pill,
+.btn-purple-copy,
+.btn-search { border-radius: 999px !important; }
+
+.btn-pink-cta:hover,
+.btn-purple-cta:hover,
+.btn-purple-pill:hover,
+.btn-purple-copy:hover,
+.btn-search:hover,
+.circle-purple-btn:hover,
+.send-circle-btn:hover {
+  background-position: 100% 0 !important;
+  box-shadow: 0 14px 30px rgba(139, 92, 246, 0.45) !important;
+}
+
+/* ---------- Stepper de embajadores (sobre fondo oscuro) ---------- */
+.flow-stepper { background: transparent !important; }
+.step-pill {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #94A3B8 !important;
+  border: 2px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+}
+.step-pill.active {
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  background: var(--smc-grad) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25), 0 0 16px rgba(56, 189, 248, 0.6) !important;
+}
+
+/* ---------- Barra de gestos ---------- */
+.home-indicator { background: transparent !important; }
+.home-indicator span { background: rgba(255, 255, 255, 0.55) !important; }
+
+/* ---------- Barra inferior común (navegacion.js): vidrio oscuro ---------- */
+.bottom-tab-bar.app-nav {
+  margin: 4px 10px 6px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.5);
+  backdrop-filter: blur(10px);
+}
+.app-nav .tab-item { color: #94A3B8; }
+.app-nav .tab-item:hover { color: #FFFFFF; }
+.app-nav .tab-item.active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(139, 92, 246, 0.30));
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.35);
+}
+.app-nav .lumen-owl-btn {
+  border: 3px solid transparent;
+  background:
+    radial-gradient(circle at 50% 40%, #FFFFFF 0%, #E0E7FF 70%) padding-box,
+    var(--smc-grad) border-box;
+  box-shadow: 0 0 0 4px #111A33, 0 0 22px rgba(56, 189, 248, 0.55);
+}
+
+/* ---------- Celulares reales: pantalla completa ---------- */
+@media (max-width: 520px) {
+  .desktop-stage { padding: 0; min-height: 100dvh; }
+  .phone-frame {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .hardware-btn { display: none; }
+  .app-screen { border-radius: 0; height: 100dvh; }
+}
