@@ -157,5 +157,24 @@
     </footer>
 
     <script src="chat.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('a,button');
+    if (!el) return;
+    var t = (el.innerText || el.textContent || '').trim().toLowerCase();
+    var ev = null;
+    if (/test/.test(t)) ev = 'test_click';
+    else if (/reg[ií]strate|crear cuenta|registro/.test(t)) ev = 'registro_click';
+    else if (/webinar/.test(t)) ev = 'webinar_click';
+    else if (/plan/.test(t)) ev = 'planes_click';
+    if (ev) gtag('event', ev, { boton: t.slice(0, 60), pagina: location.pathname });
+  });
+
+</script>
 </body>
 </html>
