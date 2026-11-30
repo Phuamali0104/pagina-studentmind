@@ -45,57 +45,32 @@
         window.ENCUESTA = {
             etapa: 5,
             botonInicio: '¡Continuemos! →',
-            vistas: [
-                `<h1>Apoyo académico y aprendizaje colaborativo</h1>
-                 <p>Ahora queremos conocer cómo te relacionas con el aprendizaje en equipo, si sueles pedir ayuda y qué tan dispuesto(a) estás a compartir y aprender con otros estudiantes.</p>
-                 <div class="sv-note">👥 Tu forma de aprender con otros también puede impulsar tus resultados.</div>`,
-                `<h2>¿Con qué frecuencia sueles pedir ayuda cuando tienes dudas en un curso?</h2>
-                 <p class="sv-hint">Selecciona una opción.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="radio" name="a"> Siempre, no tengo problema.</label>
-                    <label class="opt"><input type="radio" name="a"> Frecuentemente.</label>
-                    <label class="opt"><input type="radio" name="a"> A veces.</label>
-                    <label class="opt"><input type="radio" name="a"> Rara vez.</label>
-                    <label class="opt"><input type="radio" name="a"> Nunca, prefiero resolverlo solo(a).</label>
-                 </div>`,
-                `<h2>¿Cómo sueles resolver tus dudas actualmente?</h2>
-                 <p class="sv-hint">Selecciona una opción.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="radio" name="r"> Pregunto a mis compañeros.</label>
-                    <label class="opt"><input type="radio" name="r"> Consulto con el profesor(a).</label>
-                    <label class="opt"><input type="radio" name="r"> Busco en internet (videos, foros, etc.).</label>
-                    <label class="opt"><input type="radio" name="r"> Uso apuntes o materiales del curso.</label>
-                    <label class="opt"><input type="radio" name="r"> Otras.</label>
-                 </div>`,
-                `<h2>¿Qué tan dispuesto(a) estás a aprender y colaborar con otros estudiantes?</h2>
-                 <div class="sv-scale">
-                    <label><input type="radio" name="d"><span>1</span></label>
-                    <label><input type="radio" name="d"><span>2</span></label>
-                    <label><input type="radio" name="d"><span>3</span></label>
-                    <label><input type="radio" name="d"><span>4</span></label>
-                    <label><input type="radio" name="d"><span>5</span></label>
-                 </div>
-                 <div class="sv-scale-legend"><span>Nada dispuesto(a)</span><span>Muy dispuesto(a)</span></div>`,
-                `<h2>¿Qué tipo de apoyo te gustaría recibir de otros estudiantes?</h2>
-                 <p class="sv-hint">✨ Puedes seleccionar hasta 3.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="checkbox"> Resolución de dudas.</label>
-                    <label class="opt"><input type="checkbox"> Intercambio de apuntes y resúmenes.</label>
-                    <label class="opt"><input type="checkbox"> Estudio en grupo virtual.</label>
-                    <label class="opt"><input type="checkbox"> Explicaciones de temas difíciles.</label>
-                    <label class="opt"><input type="checkbox"> Preparación para exámenes.</label>
-                 </div>`,
-                `<h2>¿Y qué te gustaría aportar tú a la comunidad estudiantil?</h2>
-                 <p class="sv-hint">✨ Puedes seleccionar hasta 3.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="checkbox"> Compartir mis apuntes o resúmenes.</label>
-                    <label class="opt"><input type="checkbox"> Explicar temas que domino.</label>
-                    <label class="opt"><input type="checkbox"> Resolver dudas de otros.</label>
-                    <label class="opt"><input type="checkbox"> Participar en grupos de estudio.</label>
-                 </div>`
-            ]
+            vistas: function (a, T) {
+                return [
+                    `<h1>Apoyo académico y aprendizaje colaborativo</h1>
+                     <p>Ahora queremos conocer cómo te relacionas con el aprendizaje en equipo, si sueles pedir ayuda y qué tan dispuesto(a) estás a compartir y aprender con otros estudiantes.</p>
+                     <div class="sv-note">👥 Tu forma de aprender con otros también puede impulsar tus resultados.</div>`,
+                    { id: 'pedirAyuda', tipo: 'radio', titulo: '¿Con qué frecuencia sueles pedir ayuda cuando tienes dudas en un curso?', ayuda: 'Selecciona una opción.',
+                      opciones: ['Siempre, no tengo problema.', 'Frecuentemente.', 'A veces.', 'Rara vez.', 'Nunca, prefiero resolverlo solo(a).'] },
+                    { id: 'resolverDudas', tipo: 'radio', regla: 'resolverDudas', otro: 'Otras.', titulo: '¿Cómo sueles resolver tus dudas actualmente?',
+                      ayuda: 'Elige la forma que más usas.',
+                      opciones: ['Pregunto a mis compañeros.', 'Consulto con el profesor(a).', 'Busco en internet (videos, foros, etc.).',
+                                 'Uso apuntes o materiales del curso.', 'Otras.'] },
+                    { id: 'colaboracion', tipo: 'escala', titulo: '¿Qué tan dispuesto(a) estás a aprender y colaborar con otros estudiantes?',
+                      leyenda: ['Nada dispuesto(a)', 'Muy dispuesto(a)'] },
+                    { id: 'recibir', tipo: 'check', max: 3, titulo: '¿Qué tipo de apoyo te gustaría recibir de otros estudiantes?',
+                      ayuda: '✨ Puedes seleccionar hasta 3.',
+                      opciones: ['Resolución de dudas.', 'Intercambio de apuntes y resúmenes.', 'Estudio en grupo virtual.',
+                                 'Explicaciones de temas difíciles.', 'Preparación para exámenes.'] },
+                    { id: 'aportar', tipo: 'check', max: 3, regla: 'aportar', exclusiva: 'Por ahora prefiero solo aprender de otros.',
+                      titulo: '¿Y qué te gustaría aportar tú a la comunidad estudiantil?', ayuda: '✨ Puedes seleccionar hasta 3.',
+                      opciones: ['Compartir mis apuntes o resúmenes.', 'Explicar temas que domino.', 'Resolver dudas de otros.',
+                                 'Participar en grupos de estudio.', 'Motivar y apoyar a otros estudiantes.', 'Por ahora prefiero solo aprender de otros.'] }
+                ];
+            }
         };
     </script>
+    <script src="encuesta-catalogo.js"></script>
     <script src="encuesta.js"></script>
 </body>
 </html>

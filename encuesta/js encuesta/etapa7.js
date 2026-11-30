@@ -11,22 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_KEY_E7 = 'studentmind_diagnostic_stage7';
   let currentStep = parseInt(localStorage.getItem(STORAGE_KEY_E7) || '1', 10);
 
-  // Leer datos previos de Etapas 1..6 si existen en LocalStorage
-  function getSavedJSON(key) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  const dataE1 = getSavedJSON('studentmind_diagnostic_stage1');
-  const dataE2 = getSavedJSON('studentmind_diagnostic_stage2');
-  const dataE3 = getSavedJSON('studentmind_diagnostic_stage3');
-  const dataE4 = getSavedJSON('studentmind_diagnostic_stage4');
-  const dataE5 = getSavedJSON('studentmind_diagnostic_stage5');
-  const dataE6 = getSavedJSON('studentmind_diagnostic_stage6');
 
   // Toast
   const toastEl = document.getElementById('toastNotification');
@@ -88,100 +72,75 @@ document.addEventListener('DOMContentLoaded', () => {
   // CÁLCULO DINÁMICO DE RESULTADOS A PARTIR DE ETAPAS PREVIAS
   // ==========================================================================
   function hydratePersonalizedResults() {
+    const T = window.SMC_TEST;
+    if (!T) return;
+    const a = T.respuestasMovil();
+    const r = T.diagnosticar(a);
+
+    // Avisar si faltan etapas: los resultados solo usan lo que se respondió
+    const faltan = a.completas.map((ok, i) => ok ? null : i + 1).filter(Boolean);
+    if (faltan.length) {
+      setTimeout(() => showToast(`Te falta completar la${faltan.length > 1 ? 's etapas' : ' etapa'} ${faltan.join(', ')}: tus resultados aún son parciales.`, 'error'), 400);
+    }
+
     // 1. Panorama general (Pantalla 2)
-    let overallPct = 68;
-    if (dataE3 && typeof dataE3.effectivenessScore === 'number') {
-      overallPct = Math.min(92, Math.max(48, 44 + dataE3.effectivenessScore * 6));
-    }
-    document.getElementById('overallScorePercent').textContent = `${overallPct}%`;
-
-    // Ajustar arco SVG (360 es el arco completo de 270 grados)
-    const arcLength = Math.round((overallPct / 100) * 360);
+    document.getElementById('overallScorePercent').textContent = `${r.general}%`;
     const arcEl = document.getElementById('radialProgressArc');
-    if (arcEl) {
-      arcEl.setAttribute('stroke-dasharray', `${arcLength} 480`);
-    }
+    if (arcEl) arcEl.setAttribute('stroke-dasharray', `${Math.round((r.general / 100) * 360)} 480`);
+    document.getElementById('overallLevelLabel').textContent = r.nivel;
 
-    document.getElementById('overallLevelLabel').textContent =
-      overallPct >= 80 ? 'Avanzado' : overallPct >= 60 ? 'En progreso' : 'Inicial';
-
-    const strengthsCount = dataE3?.studyMethods?.length || 3;
-    const improveCount = dataE4?.difficultTopics?.length || 2;
-    const oppCount = dataE1?.goals?.length || 3;
-
-    document.getElementById('kpiStrengthsCount').textContent = strengthsCount;
-    document.getElementById('kpiImproveCount').textContent = improveCount;
-    document.getElementById('kpiOpportunitiesCount').textContent = oppCount;
+    document.getElementById('kpiStrengthsCount').textContent = r.fortalezas.length;
+    document.getElementById('kpiImproveCount').textContent = r.mejorar.length + r.reforzar.length;
+    document.getElementById('kpiOpportunitiesCount').textContent = r.oportunidades;
 
     // 2. Hábitos de estudio (Pantalla 3)
-    const orgMap = {
-      'Sí, siempre': 88,
-      'A veces': 62,
-      'Casi nunca': 42,
-      'Solo antes de exámenes': 35
+    const setBar = (barId, pctId, val) => {
+      const v = val === null || val === undefined ? 0 : val;
+      document.getElementById(barId).style.width = `${v}%`;
+      document.getElementById(pctId).textContent = val === null || val === undefined ? '—' : `${v}%`;
     };
-    const orgPct = dataE2?.planningHabit ? (orgMap[dataE2.planningHabit] || 62) : 62;
-    const methodsPct = dataE3?.effectivenessScore ? Math.min(95, 30 + dataE3.effectivenessScore * 10) : 70;
+    setBar('barOrgTime', 'pctOrgTime', r.dims.organizacion);
+    setBar('barStudyMethods', 'pctStudyMethods', r.dims.metodos);
+    setBar('barRestEnergy', 'pctRestEnergy', r.descanso);
+    document.getElementById('habitsTipText').innerHTML = `<strong>Tip:</strong> ${r.consejo}`;
 
-    const sleepMap = {
-      'Duermo 7–9 horas (descanso bien)': 85,
-      'Duermo 5–6 horas (me alcanza, pero podría mejorar)': 55,
-      'Duermo menos de 5 horas (suelo estar cansado(a))': 35,
-      'Tengo un horario irregular de sueño': 45
+    // 3. Vacíos de conocimiento (Pantalla 4): cursos elegidos en la Etapa 4, con su prioridad real
+    const ESTILO = {
+      alta: { card: 'high', icon: 'red', lucide: 'target', label: 'Prioridad alta' },
+      media: { card: 'medium', icon: 'orange', lucide: 'settings', label: 'Prioridad media' },
+      baja: { card: 'low', icon: 'yellow', lucide: 'box', label: 'Prioridad baja' }
     };
-    const restPct = dataE5?.sleepHabit ? (sleepMap[dataE5.sleepHabit] || 55) : 55;
-
-    document.getElementById('barOrgTime').style.width = `${orgPct}%`;
-    document.getElementById('pctOrgTime').textContent = `${orgPct}%`;
-
-    document.getElementById('barStudyMethods').style.width = `${methodsPct}%`;
-    document.getElementById('pctStudyMethods').textContent = `${methodsPct}%`;
-
-    document.getElementById('barRestEnergy').style.width = `${restPct}%`;
-    document.getElementById('pctRestEnergy').textContent = `${restPct}%`;
-
-    // 3. Vacíos de conocimiento y Ruta de 4 semanas (Pantallas 4 y 5)
-    const primaryCourse = (dataE4?.selectedCourses && dataE4.selectedCourses[0]) || 'Cálculo II';
-    const secondCourse = (dataE4?.selectedCourses && dataE4.selectedCourses[1]) || 'Estadística';
-    const thirdCourse = (dataE4?.selectedCourses && dataE4.selectedCourses[2]) || 'Física';
-
-    if (dataE4?.selectedCourses && dataE4.selectedCourses.length > 0) {
-      const listContainer = document.getElementById('priorityCoursesList');
-      listContainer.innerHTML = `
-        <div class="priority-course-card high">
+    const listContainer = document.getElementById('priorityCoursesList');
+    if (r.prioridades.length) {
+      listContainer.innerHTML = r.prioridades.map(p => {
+        const e = ESTILO[p.prioridad];
+        const nota = p.nota !== null ? ` (${p.nota}%)` : '';
+        return `
+        <div class="priority-course-card ${e.card}">
           <div class="p-course-left">
-            <div class="p-course-icon red"><i data-lucide="target"></i></div>
-            <span class="p-course-name">${primaryCourse}</span>
+            <div class="p-course-icon ${e.icon}"><i data-lucide="${e.lucide}"></i></div>
+            <span class="p-course-name">${p.curso}${nota}</span>
           </div>
-          <span class="priority-pill high">Prioridad alta</span>
-        </div>
-        <div class="priority-course-card medium">
-          <div class="p-course-left">
-            <div class="p-course-icon orange"><i data-lucide="settings"></i></div>
-            <span class="p-course-name">${secondCourse}</span>
-          </div>
-          <span class="priority-pill medium">Prioridad media</span>
-        </div>
-        <div class="priority-course-card low">
-          <div class="p-course-left">
-            <div class="p-course-icon yellow"><i data-lucide="box"></i></div>
-            <span class="p-course-name">${thirdCourse}</span>
-          </div>
-          <span class="priority-pill low">Prioridad media</span>
-        </div>
-      `;
-      if (window.lucide) lucide.createIcons();
+          <span class="priority-pill ${e.card}">${e.label}</span>
+        </div>`;
+      }).join('');
+    } else {
+      listContainer.innerHTML = '<p class="final-cta-sub">Completa la Etapa 4 para identificar tus vacíos de conocimiento.</p>';
     }
+    if (window.lucide) lucide.createIcons();
 
-    document.getElementById('priorityRecommendText').innerHTML =
-      `Te recomendamos enfocarte primero en <strong>${primaryCourse}</strong> para mejorar tu rendimiento general.`;
+    const temas = r.reforzar.length ? ` Empieza por: <strong>${r.reforzar.slice(0, 3).join(', ')}</strong>.` : '';
+    document.getElementById('priorityRecommendText').innerHTML = r.cursoPrincipal
+      ? `Te recomendamos enfocarte primero en <strong>${r.cursoPrincipal}</strong>.${temas}`
+      : 'Elige en la Etapa 4 los cursos que más te cuestan para darte una recomendación.';
 
-    const mainTopics = (dataE4?.difficultTopics && dataE4.difficultTopics.length > 0)
-      ? dataE4.difficultTopics.slice(0, 2).join(' y ').toLowerCase()
-      : 'integrales y derivadas';
-
-    document.getElementById('week1Desc').textContent =
-      `Reforzar bases de ${primaryCourse} (${mainTopics}).`;
+    // 4. Ruta de 4 semanas (Pantalla 5)
+    document.getElementById('roadmapTimelineList').innerHTML = r.semanas.map((txt, i) => `
+      <div class="timeline-week-item">
+        <div class="week-num-circle">${i + 1}</div>
+        <div class="week-text"><strong>Semana ${i + 1}:</strong> <span>${txt}</span></div>
+      </div>`).join('');
+    document.getElementById('roadmapGoalText').innerHTML = `<strong>Objetivo:</strong> ${r.objetivo}.`;
   }
 
   // ==========================================================================
@@ -191,28 +150,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const fullReportDetails = document.getElementById('fullReportDetails');
 
   document.getElementById('btnExplorePlatform').addEventListener('click', () => {
-    const career = dataE1?.career || 'Ingeniería de Sistemas de Información';
-    const cycle = dataE1?.cycle || '3° - 4° ciclo';
-    const weeklyTime = dataE2?.weeklyTime || '5–10 horas';
-    const mainCourse = (dataE4?.selectedCourses && dataE4.selectedCourses[0]) || 'Cálculo II';
-    const collabScore = dataE6?.collaborationScore || 4;
+    const a = window.SMC_TEST ? SMC_TEST.respuestasMovil() : {};
+    const r = window.SMC_TEST ? SMC_TEST.diagnosticar(a) : null;
+    const sinDato = '<em>Sin responder</em>';
+    const mainCourse = r && r.cursoPrincipal
+      ? `${r.cursoPrincipal}${r.evaluacion ? ` (${r.evaluacion.pct}% en la mini evaluación)` : ''}`
+      : sinDato;
 
     fullReportDetails.innerHTML = `
       <div class="summary-item">
         <strong>Perfil Académico (Etapa 1)</strong>
-        <span>${career} • ${cycle}</span>
+        <span>${a.carrera ? `${a.carrera} • ${a.ciclo || ''}` : sinDato}</span>
       </div>
       <div class="summary-item">
         <strong>Disponibilidad Semanal (Etapa 2)</strong>
-        <span>${weeklyTime} por semana</span>
+        <span>${a.tiempo ? `${a.tiempo} por semana` : sinDato}</span>
       </div>
       <div class="summary-item">
         <strong>Curso Prioritario (Etapa 4)</strong>
-        <span>${mainCourse} (Prioridad alta)</span>
+        <span>${mainCourse}</span>
       </div>
       <div class="summary-item">
         <strong>Aprendizaje Colaborativo (Etapa 6)</strong>
-        <span>Disposición ${collabScore}/5 en comunidad P2P</span>
+        <span>${a.colaboracion ? `Disposición ${a.colaboracion}/5 para aprender en comunidad` : sinDato}</span>
+      </div>
+      <div class="summary-item">
+        <strong>Nivel general</strong>
+        <span>${r ? `${r.general}% · ${r.nivel}` : sinDato}</span>
       </div>
     `;
     fullReportModal.classList.add('open');

@@ -180,3 +180,15 @@ body { color: #1e1e2f; min-height: 100vh; display: flex; flex-direction: column;
     .sv-options.grid { grid-template-columns: 1fr; }
     .sv-kpis { grid-template-columns: 1fr; }
 }
+
+/* ---------- Validación y coherencia de respuestas ---------- */
+.sv-error { display: none; margin-top: 14px; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; color: #9f1239; background: #fff1f2; border: 1px solid #fecdd3; }
+.sv-error.show { display: block; animation: svIn .25s ease-out; }
+.opt.blocked { opacity: .5; border-style: dashed; }
+.opt.blocked:hover { transform: none; border-color: #e2e8f0; }
+.sv-input { width: 100%; margin-top: 12px; padding: 13px 16px; border-radius: 14px; border: 1.5px solid #e2e8f0; font-size: 14px; color: #334155; outline: none; transition: border-color .2s, box-shadow .2s; }
+.sv-input:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99,102,241,.15); }
+.sv-hidden { display: none; }
+.sv-counter { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff; background: var(--smc-grad); }
+.sv-badge.low { background: #dcfce7; color: #166534; }
+.sv-formula { font-size: clamp(15px, 2.6vw, 22px); }

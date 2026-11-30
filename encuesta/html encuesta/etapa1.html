@@ -208,12 +208,14 @@
                 <ul class="custom-select-options" id="careerOptionsList" role="listbox">
                   <li role="option" data-value="Ingeniería de Sistemas de Información">Ingeniería de Sistemas de Información</li>
                   <li role="option" data-value="Ingeniería de Software">Ingeniería de Software</li>
-                  <li role="option" data-value="Administración y Negocios Internacionales">Administración y Negocios Internacionales</li>
-                  <li role="option" data-value="Psicología">Psicología</li>
-                  <li role="option" data-value="Derecho">Derecho</li>
+                  <li role="option" data-value="Ingeniería Civil">Ingeniería Civil</li>
                   <li role="option" data-value="Ingeniería Industrial">Ingeniería Industrial</li>
+                  <li role="option" data-value="Administración y Negocios Internacionales">Administración y Negocios Internacionales</li>
                   <li role="option" data-value="Contabilidad y Finanzas">Contabilidad y Finanzas</li>
+                  <li role="option" data-value="Economía">Economía</li>
+                  <li role="option" data-value="Psicología">Psicología</li>
                   <li role="option" data-value="Medicina Humana">Medicina Humana</li>
+                  <li role="option" data-value="Derecho">Derecho</li>
                   <li role="option" data-value="Arquitectura">Arquitectura</li>
                   <li role="option" data-value="Comunicación y Marketing">Comunicación y Marketing</li>
                 </ul>
@@ -269,7 +271,7 @@
                   <span class="radio-card-text">1° - 2° ciclo</span>
                   <span class="radio-indicator"><i data-lucide="check"></i></span>
                 </button>
-                <button type="button" class="radio-card selected" data-cycle="3° - 4° ciclo">
+                <button type="button" class="radio-card" data-cycle="3° - 4° ciclo">
                   <span class="radio-card-text">3° - 4° ciclo</span>
                   <span class="radio-indicator"><i data-lucide="check"></i></span>
                 </button>
@@ -315,49 +317,9 @@
                 </div>
               </div>
 
+              <p class="question-subtitle" id="coursesCareerHint"></p>
               <div class="checkbox-list" id="coursesList">
-                <label class="checkbox-row checked">
-                  <input type="checkbox" value="Matemáticas" checked />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Matemáticas</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Programación" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Programación</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Estadística" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Estadística</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Administración" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Administración</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Inglés" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Inglés</span>
-                </label>
-
-                <label class="checkbox-row checked">
-                  <input type="checkbox" value="Bases de datos" checked />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Bases de datos</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Economía" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Economía</span>
-                </label>
-
+                <!-- Se llena con los cursos de la carrera elegida (encuesta-catalogo.js) -->
                 <label class="checkbox-row" id="otherCourseRow">
                   <input type="checkbox" value="Otros" id="otherCourseCheck" />
                   <span class="custom-checkbox"><i data-lucide="check"></i></span>
@@ -367,7 +329,7 @@
 
               <!-- Input dinámico cuando se marca "Otros" -->
               <div class="other-input-box hidden" id="otherCourseInputBox">
-                <input type="text" id="otherCourseText" placeholder="Escribe tus otros cursos (ej. Física, Cálculo)..." maxlength="60" />
+                <input type="text" id="otherCourseText" placeholder="Escribe el nombre de tus otros cursos..." maxlength="60" />
               </div>
             </div>
 
@@ -394,13 +356,13 @@
                 </div>
                 <div class="question-title-group">
                   <h2 class="question-title">¿Cuáles son tus principales<br>objetivos académicos?</h2>
-                  <p class="question-subtitle">Puedes seleccionar hasta 3. <span class="counter-badge" id="goalsCounter">3/3</span></p>
+                  <p class="question-subtitle">Puedes seleccionar hasta 3. <span class="counter-badge" id="goalsCounter">0/3</span></p>
                 </div>
               </div>
 
               <div class="checkbox-list" id="goalsList">
-                <label class="checkbox-row checked">
-                  <input type="checkbox" value="Aprobar mis cursos" checked />
+                <label class="checkbox-row">
+                  <input type="checkbox" value="Aprobar mis cursos" />
                   <span class="custom-checkbox"><i data-lucide="check"></i></span>
                   <span class="checkbox-label">Aprobar mis cursos</span>
                 </label>
@@ -411,14 +373,14 @@
                   <span class="checkbox-label">Mejorar mis notas</span>
                 </label>
 
-                <label class="checkbox-row checked">
-                  <input type="checkbox" value="Comprender mejor los temas" checked />
+                <label class="checkbox-row">
+                  <input type="checkbox" value="Comprender mejor los temas" />
                   <span class="custom-checkbox"><i data-lucide="check"></i></span>
                   <span class="checkbox-label">Comprender mejor los temas</span>
                 </label>
 
-                <label class="checkbox-row checked">
-                  <input type="checkbox" value="Desarrollar habilidades para mi carrera" checked />
+                <label class="checkbox-row">
+                  <input type="checkbox" value="Desarrollar habilidades para mi carrera" />
                   <span class="custom-checkbox"><i data-lucide="check"></i></span>
                   <span class="checkbox-label">Desarrollar habilidades para mi carrera</span>
                 </label>
@@ -576,6 +538,7 @@
     </div>
   </main>
 
+  <script src="../../encuesta-catalogo.js"></script>
   <script src="../js%20encuesta/etapa1.js"></script>
 </body>
 </html>

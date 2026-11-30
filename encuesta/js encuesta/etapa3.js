@@ -23,6 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   let stateE3 = loadStateE3();
+  // Respuesta de la Etapa 2 (para mantener la coherencia entre etapas)
+  let planningE2 = '';
+  try { planningE2 = (JSON.parse(localStorage.getItem('studentmind_diagnostic_stage2') || '{}') || {}).planningHabit || ''; } catch (e) {}
 
   function loadStateE3() {
     try {
@@ -139,6 +142,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       stateE3.studyMethods = checked.map(item => item.value);
+      if (window.SMC_TEST && SMC_TEST.conflicto('practica', { metodos: stateE3.studyMethods }, stateE3.practiceFrequency)) {
+        stateE3.practiceFrequency = '';
+        syncDualRadio('practiceFreqList', 'practiceFrequency');
+      }
       methodsCounter.textContent = `${stateE3.studyMethods.length}/3`;
       saveStateE3();
     });
@@ -180,7 +187,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = document.querySelectorAll(`#${containerId} .dual-radio-card`);
     cards.forEach(card => {
       card.addEventListener('click', () => {
-        stateE3[stateKey] = card.getAttribute('data-value');
+        const value = card.getAttribute('data-value');
+        // Evitar respuestas contradictorias con la Etapa 2 o con los métodos elegidos
+        if (window.SMC_TEST) {
+          const regla = stateKey === 'examPreparation' ? 'preparacion' : 'practica';
+          const msg = SMC_TEST.conflicto(regla, { planificacion: planningE2, metodos: stateE3.studyMethods }, value);
+          if (msg) { showToast(msg, 'error'); return; }
+        }
+        stateE3[stateKey] = value;
         saveStateE3();
         syncDualRadio(containerId, stateKey);
       });
@@ -351,6 +365,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Sincronización inicial
+  if (window.SMC_TEST && SMC_TEST.conflicto('preparacion', { planificacion: planningE2 }, stateE3.examPreparation)) {
+    stateE3.examPreparation = '';
+  }
+
   function syncAllE3() {
     syncMethodsUI();
     syncDualRadio('examPrepList', 'examPreparation');

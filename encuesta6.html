@@ -46,55 +46,74 @@
             etapa: 'resultados',
             botonInicio: 'Ver mis resultados →',
             botonFinal: 'Conocer los planes de StudentMind Connect →',
-            vistas: [
-                `<h1>¡Tu diagnóstico está listo!</h1>
-                 <p>Analizamos tus respuestas y hemos preparado un resumen personalizado con tus fortalezas, oportunidades de mejora y una ruta de estudio ideal para ti.</p>
-                 <div class="sv-note">✨ Todo listo para potenciar tu rendimiento académico.</div>`,
-                `<h2>Tu panorama académico</h2>
-                 <p class="sv-lead">Este es un resumen general de tu situación actual:</p>
-                 <div class="sv-score">
-                    <div class="sv-score-num">68%</div>
-                    <div class="sv-score-text"><strong>Nivel: En progreso</strong><br>Vas por buen camino, pero aún hay áreas que puedes fortalecer.</div>
-                 </div>
-                 <div class="sv-kpis">
-                    <div class="sv-kpi ok">✅ Fortalezas: 3</div>
-                    <div class="sv-kpi warn">⚠️ Por mejorar: 2</div>
-                    <div class="sv-kpi info">🎯 Oportunidades: 3</div>
-                 </div>`,
-                `<h2>Tus hábitos de estudio</h2>
-                 <p class="sv-lead">Así estás gestionando tu tiempo y métodos de estudio:</p>
-                 <div class="sv-stack" style="gap:14px">
-                    <div class="sv-metric"><div class="sv-metric-row"><span>Organización del tiempo</span><span>62%</span></div><div class="sv-bar"><div style="width:62%"></div></div></div>
-                    <div class="sv-metric"><div class="sv-metric-row"><span>Métodos de estudio</span><span>70%</span></div><div class="sv-bar"><div style="width:70%"></div></div></div>
-                    <div class="sv-metric"><div class="sv-metric-row"><span>Descanso y energía</span><span>55%</span></div><div class="sv-bar"><div style="width:55%"></div></div></div>
-                 </div>
-                 <div class="sv-note warn" style="margin-top:18px">💡 Tip: Tienes buenos métodos, pero podrías planificar mejor tu semana y descansar un poco más.</div>`,
-                `<h2>Tus principales vacíos de conocimiento</h2>
-                 <p class="sv-lead">Según tus respuestas y la mini evaluación, estas son las áreas que necesitas reforzar:</p>
-                 <div class="sv-stack">
-                    <div class="sv-row"><strong>🎯 Cálculo II</strong><span class="sv-badge high">Prioridad alta</span></div>
-                    <div class="sv-row"><strong>⚙️ Estadística</strong><span class="sv-badge mid">Prioridad media</span></div>
-                    <div class="sv-row"><strong>📦 Física</strong><span class="sv-badge mid">Prioridad media</span></div>
-                 </div>`,
-                `<h2>Tu ruta de mejora personal</h2>
-                 <p class="sv-lead">Un plan inicial (4 semanas) pensado en ti:</p>
-                 <div class="sv-stack sm">
-                    <div class="sv-row"><span><strong>Semana 1:</strong> Reforzar bases de Cálculo II (integrales y derivadas).</span></div>
-                    <div class="sv-row"><span><strong>Semana 2:</strong> Practicar con ejercicios guiados y quizzes.</span></div>
-                    <div class="sv-row"><span><strong>Semana 3:</strong> Aplicar en problemas mixtos y exámenes pasados.</span></div>
-                    <div class="sv-row"><span><strong>Semana 4:</strong> Evaluar tu progreso y seguir con Estadística o Física.</span></div>
-                 </div>`,
-                `<h2>¡No lo hagas solo!</h2>
-                 <p class="sv-lead">Lleva tu plan al siguiente nivel con StudentMind Connect:</p>
-                 <div class="sv-stack">
-                    <div class="sv-check">Rutas de estudio personalizadas con IA.</div>
-                    <div class="sv-check">Comunidad P2P para resolver dudas.</div>
-                    <div class="sv-check">Recursos, resúmenes y ejercicios.</div>
-                    <div class="sv-check">Seguimiento de tu progreso.</div>
-                 </div>`
-            ]
+            vistas: function (a, T) {
+                var esc = function (t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+                var r = T.diagnosticar(a);
+                var faltan = [1, 2, 3, 4, 5].filter(function (n) { return !(a.etapas || {})[n]; });
+                var barra = function (nombre, v) {
+                    return '<div class="sv-metric"><div class="sv-metric-row"><span>' + nombre + '</span><span>' + (v == null ? '—' : v + '%') + '</span></div>' +
+                           '<div class="sv-bar"><div style="width:' + (v || 0) + '%"></div></div></div>';
+                };
+                var BADGE = { alta: ['high', 'Prioridad alta'], media: ['mid', 'Prioridad media'], baja: ['low', 'Prioridad baja'] };
+
+                return [
+                    `<h1>¡Tu diagnóstico está listo!</h1>
+                     <p>Analizamos tus respuestas y preparamos un resumen personalizado con tus fortalezas, oportunidades de mejora y una ruta de estudio para ti.</p>
+                     ${faltan.length
+                        ? '<div class="sv-note warn">⚠️ Te falta completar la' + (faltan.length > 1 ? 's etapas ' : ' etapa ') + faltan.join(', ') + '. Los resultados solo usan lo que ya respondiste.</div>'
+                        : '<div class="sv-note">✨ Completaste las 5 etapas. Todo listo para potenciar tu rendimiento académico.</div>'}`,
+                    `<h2>Tu panorama académico</h2>
+                     <p class="sv-lead">${a.carrera ? esc(a.carrera) + ' · ' + esc(a.ciclo || '') : 'Resumen general de tu situación actual'}</p>
+                     <div class="sv-score">
+                        <div class="sv-score-num">${r.general}%</div>
+                        <div class="sv-score-text"><strong>Nivel: ${r.nivel}</strong><br>${
+                            r.general >= 80 ? 'Tienes una base sólida; sigue así y apunta a tus metas más altas.' :
+                            r.general >= 60 ? 'Vas por buen camino, pero aún hay áreas que puedes fortalecer.' :
+                            'Hay varias áreas por fortalecer; con un plan constante verás mejoras rápido.'}</div>
+                     </div>
+                     <div class="sv-kpis">
+                        <div class="sv-kpi ok">✅ Fortalezas: ${r.fortalezas.length}</div>
+                        <div class="sv-kpi warn">⚠️ Por mejorar: ${r.mejorar.length + r.reforzar.length}</div>
+                        <div class="sv-kpi info">🎯 Objetivos: ${r.oportunidades}</div>
+                     </div>
+                     ${r.fortalezas.length ? '<p class="sv-lead" style="margin-top:14px">✅ ' + esc(r.fortalezas.join(' · ')) + '</p>' : ''}`,
+                    `<h2>Tus hábitos y bienestar</h2>
+                     <p class="sv-lead">Así estás gestionando tu tiempo, tus métodos de estudio y tu energía:</p>
+                     <div class="sv-stack" style="gap:14px">
+                        ${barra('Organización del tiempo', r.dims.organizacion)}
+                        ${barra('Métodos de estudio', r.dims.metodos)}
+                        ${barra('Descanso y energía', r.descanso)}
+                        ${barra('Aprendizaje colaborativo', r.dims.colaboracion)}
+                     </div>
+                     <div class="sv-note warn" style="margin-top:18px">💡 ${esc(r.consejo)}</div>`,
+                    `<h2>Tus principales vacíos de conocimiento</h2>
+                     <p class="sv-lead">Según los cursos que elegiste y tu mini evaluación:</p>
+                     <div class="sv-stack">
+                        ${r.prioridades.length ? r.prioridades.map(function (p) {
+                            return '<div class="sv-row"><strong>📘 ' + esc(p.curso) + (p.nota != null ? ' (' + p.nota + '%)' : '') + '</strong>' +
+                                   '<span class="sv-badge ' + BADGE[p.prioridad][0] + '">' + BADGE[p.prioridad][1] + '</span></div>';
+                        }).join('') : '<div class="sv-note warn">Completa la Etapa 3 para identificar tus vacíos de conocimiento.</div>'}
+                     </div>
+                     ${r.reforzar.length ? '<div class="sv-note" style="margin-top:14px">🎯 <strong>Temas por reforzar:</strong> ' + esc(r.reforzar.join(', ')) + '</div>' : ''}`,
+                    `<h2>Tu ruta de mejora personal</h2>
+                     <p class="sv-lead">Un plan inicial de 4 semanas, ajustado a tu tiempo disponible:</p>
+                     <div class="sv-stack sm">
+                        ${r.semanas.map(function (s, i) { return '<div class="sv-row"><span><strong>Semana ' + (i + 1) + ':</strong> ' + esc(s) + '</span></div>'; }).join('')}
+                     </div>
+                     <div class="sv-note" style="margin-top:14px">🎯 <strong>Objetivo:</strong> ${esc(r.objetivo)}.</div>`,
+                    `<h2>¡No lo hagas solo!</h2>
+                     <p class="sv-lead">Lleva tu plan al siguiente nivel con StudentMind Connect:</p>
+                     <div class="sv-stack">
+                        <div class="sv-check">Rutas de estudio personalizadas con IA.</div>
+                        <div class="sv-check">Comunidad para resolver dudas con otros estudiantes.</div>
+                        <div class="sv-check">Recursos, resúmenes y ejercicios.</div>
+                        <div class="sv-check">Seguimiento de tu progreso.</div>
+                     </div>`
+                ];
+            }
         };
     </script>
+    <script src="encuesta-catalogo.js"></script>
     <script src="encuesta.js"></script>
 </body>
 </html>

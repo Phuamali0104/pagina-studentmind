@@ -44,52 +44,49 @@
     <script>
         window.ENCUESTA = {
             etapa: 2,
-            vistas: [
-                `<h1>Ahora cuéntanos cómo estudias en tu semana</h1>
-                 <p>Queremos conocer tus hábitos y disponibilidad para darte recomendaciones.</p>
-                 <div class="sv-note">💡 <strong>¡Es muy valioso!</strong> Tus respuestas nos ayudarán a proponerte una rutina más efectiva.</div>`,
-                `<h2>¿Cuánto tiempo tienes disponible para estudiar cada semana?</h2>
-                 <p class="sv-hint">ℹ️ No hay respuestas correctas o incorrectas.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="radio" name="t"> Menos de 5 horas</label>
-                    <label class="opt"><input type="radio" name="t"> 5-10 horas</label>
-                    <label class="opt"><input type="radio" name="t"> 11-15 horas</label>
-                    <label class="opt"><input type="radio" name="t"> Más de 15 horas</label>
-                 </div>`,
-                `<h2>¿Sueles planificar tus sesiones de estudio?</h2>
-                 <p class="sv-hint">✨ Esto nos ayudará a darte una ruta de estudio más útil.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="radio" name="p"> Sí, siempre</label>
-                    <label class="opt"><input type="radio" name="p"> A veces</label>
-                    <label class="opt"><input type="radio" name="p"> Casi nunca</label>
-                    <label class="opt"><input type="radio" name="p"> Solo antes de exámenes</label>
-                 </div>`,
-                `<h2>¿Cómo organizas tus tareas y entregas?</h2>
-                 <p class="sv-hint">ℹ️ Puedes elegir la opción que más uses actualmente.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="radio" name="o"> Agenda o planner</label>
-                    <label class="opt"><input type="radio" name="o"> Calendario digital</label>
-                    <label class="opt"><input type="radio" name="o"> Notas sueltas</label>
-                    <label class="opt"><input type="radio" name="o"> No llevo un control fijo</label>
-                 </div>`,
-                `<h2>¿Qué te dificulta más estudiar?</h2>
-                 <p class="sv-hint">✨ Puedes seleccionar una o más opciones, según tu experiencia.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="checkbox"> Falta de tiempo</label>
-                    <label class="opt"><input type="checkbox"> Distracciones</label>
-                    <label class="opt"><input type="checkbox"> No sé por dónde empezar</label>
-                    <label class="opt"><input type="checkbox"> Cansancio o estrés</label>
-                 </div>`,
-                `<h1>¡Listo! Ya entendemos mejor tu organización</h1>
-                 <p>Con esta información podremos recomendarte estrategias y una ruta de estudio más personalizada.</p>
-                 <div class="sv-note sv-stack sm">
-                    <div>⏱️ <strong>Tiempo disponible:</strong> Tu disponibilidad semanal para estudiar.</div>
-                    <div>📅 <strong>Nivel de planificación:</strong> Con qué frecuencia organizas tus sesiones.</div>
-                    <div>🎯 <strong>Principales obstáculos:</strong> Los factores que más te dificultan estudiar.</div>
-                 </div>`
-            ]
+            vistas: function (a, T) {
+                var esc = function (t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+                var metodos = (a.metodos || []).map(function (m) { return m === 'Otros' && a.metodosOtro ? 'Otros (' + a.metodosOtro + ')' : m; });
+                return [
+                    `<h1>Ahora cuéntanos cómo estudias en tu semana</h1>
+                     <p>Queremos conocer tus hábitos, tu organización y tus métodos de estudio para darte recomendaciones.</p>
+                     <div class="sv-note">💡 <strong>¡Es muy valioso!</strong> Tus respuestas nos ayudarán a proponerte una rutina más efectiva.</div>`,
+                    { id: 'tiempo', tipo: 'radio', titulo: '¿Cuánto tiempo tienes disponible para estudiar cada semana?',
+                      ayuda: 'ℹ️ Cuenta solo el tiempo fuera de clases.',
+                      opciones: ['Menos de 5 horas', '5–10 horas', '11–15 horas', 'Más de 15 horas'] },
+                    { id: 'planificacion', tipo: 'radio', titulo: '¿Sueles planificar tus sesiones de estudio?',
+                      ayuda: '✨ Esto nos ayudará a darte una ruta de estudio más útil.',
+                      opciones: ['Sí, siempre', 'A veces', 'Casi nunca', 'Solo antes de exámenes'] },
+                    { id: 'organizacion', tipo: 'radio', regla: 'organizacion', titulo: '¿Cómo organizas tus tareas y entregas?',
+                      ayuda: 'ℹ️ Elige la opción que más uses actualmente.',
+                      opciones: ['Agenda o planner', 'Calendario digital', 'Notas sueltas', 'No llevo un control fijo'] },
+                    { id: 'obstaculos', tipo: 'check', max: 3, titulo: '¿Qué te dificulta más estudiar?',
+                      ayuda: '✨ Elige hasta 3, según tu experiencia.',
+                      opciones: ['Falta de tiempo', 'Distracciones', 'No sé por dónde empezar', 'Cansancio o estrés', 'Demasiados cursos a la vez'] },
+                    { id: 'metodos', tipo: 'check', max: 3, otro: 'Otros', titulo: '¿Qué métodos de estudio usas con mayor frecuencia?',
+                      ayuda: '✨ Puedes seleccionar hasta 3.',
+                      opciones: ['Resúmenes', 'Mapas mentales', 'Ejercicios o práctica', 'Flashcards', 'Videos o clases en línea', 'Repetición / memorización', 'Otros'] },
+                    { id: 'preparacion', tipo: 'radio', regla: 'preparacion', titulo: '¿Cómo sueles prepararte para una evaluación (parcial, práctica o final)?',
+                      ayuda: 'Selecciona una opción.',
+                      opciones: ['Estudio con anticipación y un plan.', 'Estudio unos días antes.', 'Estudio el día anterior.', 'Suelo improvisar.'] },
+                    { id: 'practica', tipo: 'radio', regla: 'practica', titulo: '¿Con qué frecuencia practicas o resuelves ejercicios de tus cursos?',
+                      ayuda: 'Selecciona una opción.',
+                      opciones: ['Siempre (casi todos los días)', 'Frecuentemente (2–3 veces por semana)', 'A veces (1 vez por semana)', 'Rara vez.', 'Nunca.'] },
+                    { id: 'efectividad', tipo: 'escala', titulo: '¿Qué tan efectivo sientes que es tu método de estudio actual?',
+                      leyenda: ['Nada efectivo', 'Muy efectivo'] },
+                    `<h1>¡Listo! Ya entendemos mejor tu organización</h1>
+                     <p>Esto es lo que nos contaste. Lo usaremos para recomendarte estrategias y una ruta de estudio más personalizada.</p>
+                     <div class="sv-note sv-stack sm">
+                        <div>⏱️ <strong>Tiempo disponible:</strong> ${esc(a.tiempo || '—')} por semana.</div>
+                        <div>📅 <strong>Planificación:</strong> ${esc(a.planificacion || '—')} · ${esc(a.organizacion || '—')}.</div>
+                        <div>🎯 <strong>Principales obstáculos:</strong> ${esc((a.obstaculos || []).join(', ') || '—')}.</div>
+                        <div>📚 <strong>Métodos:</strong> ${esc(metodos.join(', ') || '—')} · efectividad ${a.efectividad || '—'}/5.</div>
+                     </div>`
+                ];
+            }
         };
     </script>
+    <script src="encuesta-catalogo.js"></script>
     <script src="encuesta.js"></script>
 </body>
 </html>

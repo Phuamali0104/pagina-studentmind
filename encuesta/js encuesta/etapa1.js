@@ -146,9 +146,16 @@ document.addEventListener('DOMContentLoaded', () => {
   optionsItems.forEach(item => {
     item.addEventListener('click', () => {
       const value = item.getAttribute('data-value');
+      if (value !== appState.career) {
+        // Al cambiar de carrera, solo se conservan los cursos que también existen en la nueva carrera
+        const valid = window.SMC_TEST ? SMC_TEST.cursosDeCarrera(value) : [];
+        appState.courses = appState.courses.filter(c => c === 'Otros' || valid.includes(c));
+        appState.stage1Completed = false; // hay que revisar de nuevo los cursos
+      }
       appState.career = value;
       saveDiagnosticState();
       syncCareerUI();
+      renderCourseOptions();
       selectWrapper.classList.remove('open');
       selectTrigger.setAttribute('aria-expanded', 'false');
     });
@@ -214,27 +221,51 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // 6. PANTALLA 4: CURSOS ACTUALES (SELECCIÓN MÚLTIPLE + CAMPO "OTROS")
   // ==========================================================================
-  const courseCheckboxes = document.querySelectorAll('#coursesList input[type="checkbox"]');
+  const coursesListEl = document.getElementById('coursesList');
+  const coursesCareerHint = document.getElementById('coursesCareerHint');
+  const otherCourseRow = document.getElementById('otherCourseRow');
   const otherCourseCheck = document.getElementById('otherCourseCheck');
   const otherCourseBox = document.getElementById('otherCourseInputBox');
   const otherCourseText = document.getElementById('otherCourseText');
+  let courseCheckboxes = [];
 
-  courseCheckboxes.forEach(cb => {
-    cb.addEventListener('change', () => {
-      const row = cb.closest('.checkbox-row');
-      row.classList.toggle('checked', cb.checked);
-
-      if (cb === otherCourseCheck) {
-        otherCourseBox.classList.toggle('hidden', !cb.checked);
-        if (cb.checked) otherCourseText.focus();
-      }
-
-      appState.courses = Array.from(courseCheckboxes)
-        .filter(item => item.checked)
-        .map(item => item.value);
-      saveDiagnosticState();
+  // Los cursos dependen de la carrera elegida en la pantalla 2
+  function renderCourseOptions() {
+    coursesListEl.querySelectorAll('.checkbox-row[data-course]').forEach(row => row.remove());
+    const list = window.SMC_TEST ? SMC_TEST.cursosDeCarrera(appState.career) : [];
+    coursesCareerHint.textContent = appState.career
+      ? `Cursos frecuentes de ${appState.career}. Si llevas otro, márcalo en "Otros".`
+      : 'Primero selecciona tu carrera.';
+    list.forEach(course => {
+      const label = document.createElement('label');
+      label.className = 'checkbox-row';
+      label.setAttribute('data-course', course);
+      label.innerHTML = `
+        <input type="checkbox" value="${course}" />
+        <span class="custom-checkbox"><i data-lucide="check"></i></span>
+        <span class="checkbox-label">${course}</span>`;
+      coursesListEl.insertBefore(label, otherCourseRow);
     });
-  });
+    courseCheckboxes = Array.from(coursesListEl.querySelectorAll('input[type="checkbox"]'));
+    courseCheckboxes.forEach(cb => {
+      if (cb === otherCourseCheck) return;
+      cb.addEventListener('change', onCourseChange);
+    });
+    if (window.lucide) lucide.createIcons();
+    syncCoursesUI();
+  }
+
+  function onCourseChange(e) {
+    const cb = e.target;
+    cb.closest('.checkbox-row').classList.toggle('checked', cb.checked);
+    if (cb === otherCourseCheck) {
+      otherCourseBox.classList.toggle('hidden', !cb.checked);
+      if (cb.checked) otherCourseText.focus();
+    }
+    appState.courses = courseCheckboxes.filter(item => item.checked).map(item => item.value);
+    saveDiagnosticState();
+  }
+  otherCourseCheck.addEventListener('change', onCourseChange);
 
   otherCourseText.addEventListener('input', (e) => {
     appState.otherCourseText = e.target.value;
@@ -254,6 +285,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnNext4').addEventListener('click', () => {
     if (appState.courses.length === 0) {
       showToast('Selecciona al menos un curso que estés llevando.', 'error');
+      return;
+    }
+    if (appState.courses.length > 6) {
+      showToast('Selecciona como máximo 6 cursos: los que llevas este ciclo.', 'error');
       return;
     }
     if (otherCourseCheck.checked && !appState.otherCourseText.trim()) {
@@ -541,7 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function syncAllUI() {
     syncCareerUI();
     syncCycleUI();
-    syncCoursesUI();
+    renderCourseOptions();
     syncGoalsUI();
   }
 

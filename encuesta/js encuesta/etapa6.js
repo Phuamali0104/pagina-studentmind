@@ -118,6 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
   askHelpCards.forEach(card => {
     card.addEventListener('click', () => {
       stateE6.askHelpFrequency = card.getAttribute('data-value');
+      if (window.SMC_TEST && SMC_TEST.conflicto('resolverDudas', { pedirAyuda: stateE6.askHelpFrequency }, stateE6.solveDoubtsMethod)) {
+        stateE6.solveDoubtsMethod = '';
+        syncSolveDoubtsUI();
+      }
       saveStateE6();
       syncAskHelpUI();
     });
@@ -138,6 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   solveCards.forEach(card => {
     card.addEventListener('click', () => {
+      const msg = window.SMC_TEST ? SMC_TEST.conflicto('resolverDudas', { pedirAyuda: stateE6.askHelpFrequency }, card.getAttribute('data-value')) : '';
+      if (msg) { showToast(msg, 'error'); return; }
       stateE6.solveDoubtsMethod = card.getAttribute('data-value');
       saveStateE6();
       syncSolveDoubtsUI();
@@ -179,6 +185,11 @@ document.addEventListener('DOMContentLoaded', () => {
   collabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       stateE6.collaborationScore = parseInt(btn.getAttribute('data-score'), 10);
+      if (window.SMC_TEST) {
+        stateE6.contributeCommunity = stateE6.contributeCommunity.filter(v =>
+          !SMC_TEST.conflicto('aportar', { colaboracion: stateE6.collaborationScore }, v));
+        syncContributeUI();
+      }
       saveStateE6();
       syncCollabScaleUI();
     });
@@ -193,15 +204,31 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // PANTALLAS 5 Y 6: CHECKBOXES CON LÍMITE MÁXIMO DE 3 + CAMPO "OTROS."
   // ==========================================================================
-  function setupMaxThreeCheckboxes(listId, stateKey, counterId, otherCheckId, otherBoxId, otherInputId, otherTextKey, maxErrorMsg) {
+  function setupMaxThreeCheckboxes(listId, stateKey, counterId, otherCheckId, otherBoxId, otherInputId, otherTextKey, maxErrorMsg, rule, exclusiveId) {
     const checkboxes = document.querySelectorAll(`#${listId} input[type="checkbox"]`);
     const counterEl = document.getElementById(counterId);
     const otherCheck = document.getElementById(otherCheckId);
     const otherBox = document.getElementById(otherBoxId);
     const otherInput = document.getElementById(otherInputId);
 
+    const exclusive = exclusiveId ? document.getElementById(exclusiveId) : null;
+
     checkboxes.forEach(cb => {
       cb.addEventListener('change', () => {
+        if (cb.checked && rule && window.SMC_TEST) {
+          const msg = SMC_TEST.conflicto(rule, { colaboracion: stateE6.collaborationScore }, cb.value);
+          if (msg) { cb.checked = false; showToast(msg, 'error'); return; }
+        }
+        // La opción exclusiva ("solo aprender de otros") no se combina con aportes
+        if (exclusive && cb.checked) {
+          checkboxes.forEach(other => {
+            if ((cb === exclusive) !== (other === exclusive)) {
+              other.checked = false;
+              other.closest('.checkbox-row').classList.remove('checked');
+            }
+          });
+          if (cb === exclusive && otherBox) otherBox.classList.add('hidden');
+        }
         const checked = Array.from(checkboxes).filter(item => item.checked);
         if (checked.length > 3) {
           cb.checked = false;
@@ -257,7 +284,9 @@ document.addEventListener('DOMContentLoaded', () => {
     'otherContributeInputBox',
     'otherContributeText',
     'otherContributeText',
-    'Puedes seleccionar hasta 3 formas de aportar.'
+    'Puedes seleccionar hasta 3 formas de aportar.',
+    'aportar',
+    'noContributeCheck'
   );
 
   document.getElementById('btnNextE6_5').addEventListener('click', () => {

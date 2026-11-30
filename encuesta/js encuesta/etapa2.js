@@ -125,7 +125,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const buttons = document.querySelectorAll(`#${containerId} .option-row-btn`);
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        stateE2[stateKey] = btn.getAttribute('data-value');
+        const value = btn.getAttribute('data-value');
+        // Evitar respuestas contradictorias (ver REGLAS en encuesta-catalogo.js)
+        if (stateKey === 'taskOrganization' && window.SMC_TEST) {
+          const msg = SMC_TEST.conflicto('organizacion', { planificacion: stateE2.planningHabit }, value);
+          if (msg) { showToast(msg, 'error'); return; }
+        }
+        stateE2[stateKey] = value;
+        if (stateKey === 'planningHabit' && window.SMC_TEST &&
+            SMC_TEST.conflicto('organizacion', { planificacion: value }, stateE2.taskOrganization)) {
+          stateE2.taskOrganization = '';
+          syncRadioGroup('organizationList', 'taskOrganization');
+        }
         saveStateE2();
         syncRadioGroup(containerId, stateKey);
       });

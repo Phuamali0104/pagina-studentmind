@@ -162,51 +162,15 @@
                   <i data-lucide="book-open"></i>
                 </div>
                 <div class="question-title-group">
-                  <h2 class="question-title">¿Sobre qué curso quieres realizar el diagnóstico?</h2>
-                  <p class="question-subtitle">Puedes elegir uno o más cursos.</p>
+                  <h2 class="question-title">¿Qué cursos te están costando más?</h2>
+                  <p class="question-subtitle">Elige hasta 3, empezando por el más difícil. <span class="counter-badge" id="diagCounter">0/3</span></p>
                 </div>
               </div>
 
+              <p class="field-hint" id="diagCoursesHint">Te mostramos los cursos que indicaste en la Etapa 1. Haremos una mini evaluación del primero que elijas.</p>
+
               <div class="checkbox-list" id="diagCoursesList">
-                <label class="checkbox-row checked">
-                  <input type="checkbox" value="Cálculo II" checked />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Cálculo II</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Física" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Física</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Mecánica de Suelos" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Mecánica de Suelos</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Construcción I" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Construcción I</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Estadística" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Estadística</span>
-                </label>
-
-                <label class="checkbox-row">
-                  <input type="checkbox" value="Otro" id="otherDiagCourseCheck" />
-                  <span class="custom-checkbox"><i data-lucide="check"></i></span>
-                  <span class="checkbox-label">Otro</span>
-                </label>
-              </div>
-
-              <div class="other-input-box hidden" id="otherDiagCourseBox">
-                <input type="text" id="otherDiagCourseText" placeholder="Escribe el nombre del curso..." maxlength="50" />
+                <!-- Se llena con los cursos de la Etapa 1 (encuesta-catalogo.js) -->
               </div>
             </div>
 
@@ -489,6 +453,7 @@
     </div>
   </main>
 
+  <script src="../../encuesta-catalogo.js"></script>
   <script src="../js%20encuesta/etapa4.js"></script>
 </body>
 </html>

@@ -45,49 +45,63 @@
         window.ENCUESTA = {
             etapa: 3,
             botonInicio: '¡Empecemos! →',
-            vistas: [
-                `<h1>Descubramos tus vacíos de conocimiento</h1>
-                 <p>Ahora identificaremos en qué temas tienes más dificultades con algunas preguntas rápidas.</p>
-                 <div class="sv-note">🎯 Es un diagnóstico breve, no es un examen. Nos ayudará a recomendarte qué reforzar.</div>`,
-                `<h2>¿Sobre qué curso quieres realizar el diagnóstico?</h2>
-                 <p class="sv-hint">Puedes elegir uno o más cursos.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="checkbox"> Cálculo II</label>
-                    <label class="opt"><input type="checkbox"> Física</label>
-                    <label class="opt"><input type="checkbox"> Mecánica de Suelos</label>
-                    <label class="opt"><input type="checkbox"> Estadística</label>
-                 </div>`,
-                `<h2>¿Qué temas de Cálculo II te resultan más difíciles?</h2>
-                 <p class="sv-hint">✨ Puedes seleccionar hasta 3.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="checkbox"> Integrales dobles y triples</label>
-                    <label class="opt"><input type="checkbox"> Cambio de coordenadas</label>
-                    <label class="opt"><input type="checkbox"> Superficies y cuádricas</label>
-                    <label class="opt"><input type="checkbox"> Series de Fourier</label>
-                 </div>`,
-                `<div class="sv-quiz-meta"><span>Mini evaluación: Cálculo II</span><span>Pregunta 1 de 3</span></div>
-                 <h2>¿Cuál es el resultado de la siguiente integral?</h2>
-                 <div class="sv-formula">∫ x dx = ?</div>
-                 <div class="sv-options">
-                    <label class="opt"><input type="radio" name="q"> x² + C</label>
-                    <label class="opt"><input type="radio" name="q"> x² / 2 + C</label>
-                    <label class="opt"><input type="radio" name="q"> 2x + C</label>
-                 </div>`,
-                `<h2>📊 Resultado en Cálculo II</h2>
-                 <div class="sv-metric" style="margin:14px 0 18px">
-                    <div class="sv-metric-row"><span>Nivel alcanzado</span><span>68%</span></div>
-                    <div class="sv-bar"><div style="width:68%"></div></div>
-                 </div>
-                 <div class="sv-stack">
-                    <div class="sv-note ok">✅ <strong>Fortalezas:</strong> Integrales simples, Conceptos básicos</div>
-                    <div class="sv-note warn">⚠️ <strong>Por reforzar:</strong> Integrales dobles y triples, Superficies y cuádricas</div>
-                 </div>`,
-                `<h1>¡Listo!</h1>
-                 <p>Ya identificamos tus principales dificultades y tu nivel en Cálculo II.</p>
-                 <div class="sv-note">💡 Con esta información, podremos sugerirte temas y recursos personalizados más adelante.</div>`
-            ]
+            requiere: function (a) {
+                if (!a.carrera || !(a.cursos || []).length)
+                    return 'Para diagnosticar tus cursos necesitamos saber tu carrera y los cursos que llevas. Completa primero la <strong>Etapa 1: Perfil</strong>.';
+                return '';
+            },
+            vistas: function (a, T) {
+                var esc = function (t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+                var disponibles = T.cursosDiagnosticables(a.carrera, a.cursos);
+                a.cursosDiag = (a.cursosDiag || []).filter(function (c) { return disponibles.indexOf(c) >= 0; });
+                var curso = a.cursosDiag[0];
+                // Si cambia el curso que se evalúa, sus temas y respuestas anteriores ya no aplican
+                if (a.quizCurso !== curso) { a.quizCurso = curso; a.quiz = []; a.temasDificiles = []; }
+                var soloOtros = !(a.cursos || []).some(T.tieneEvaluacion);
+
+                var v = [
+                    `<h1>Descubramos tus vacíos de conocimiento</h1>
+                     <p>Elige los cursos que más te cuestan, marca los temas difíciles y responde una mini evaluación de 3 preguntas.</p>
+                     <div class="sv-note">🎯 Es un diagnóstico breve, no es un examen. Nos ayudará a recomendarte qué reforzar.</div>`,
+                    { id: 'cursosDiag', tipo: 'check', max: 3,
+                      titulo: '¿Qué cursos te están costando más?',
+                      ayuda: soloOtros
+                        ? 'Los cursos que escribiste en "Otros" aún no tienen mini evaluación; elige entre los de ' + esc(a.carrera) + '. Empieza por el más difícil.'
+                        : 'Elige hasta 3 de los cursos que llevas, empezando por el más difícil. Evaluaremos el primero.',
+                      opciones: function () { return disponibles; } }
+                ];
+                if (!curso) return v;
+
+                var d = T.datosCurso(curso);
+                v.push({ id: 'temasDificiles', tipo: 'check', max: 3,
+                         titulo: '¿Qué temas de ' + esc(curso) + ' te resultan más difíciles?',
+                         ayuda: '✨ Puedes seleccionar hasta 3.', opciones: d.temas });
+                d.preguntas.forEach(function (p, i) { v.push({ tipo: 'quiz', curso: curso, indice: i }); });
+
+                var ev = T.evaluar(curso, a.quiz);
+                var fuertes = ev.temasBien.filter(function (t) { return (a.temasDificiles || []).indexOf(t) < 0; });
+                var reforzar = (a.temasDificiles || []).slice();
+                ev.temasMal.forEach(function (t) { if (reforzar.indexOf(t) < 0) reforzar.push(t); });
+                v.push(
+                    `<h2>📊 Resultado en ${esc(curso)}</h2>
+                     <p class="sv-lead">Respondiste <strong>${ev.correctas} de ${ev.total}</strong> preguntas correctamente.</p>
+                     <div class="sv-metric" style="margin:14px 0 18px">
+                        <div class="sv-metric-row"><span>Nivel alcanzado</span><span>${ev.pct}%</span></div>
+                        <div class="sv-bar"><div style="width:${ev.pct}%"></div></div>
+                     </div>
+                     <div class="sv-stack">
+                        <div class="sv-note ok">✅ <strong>Fortalezas:</strong> ${esc(fuertes.join(', ') || 'aún no identificamos fortalezas claras en este curso')}</div>
+                        <div class="sv-note warn">⚠️ <strong>Por reforzar:</strong> ${esc(reforzar.join(', ') || '¡nada urgente! Mantén la práctica')}</div>
+                     </div>`,
+                    `<h1>¡Listo!</h1>
+                     <p>Ya identificamos tus principales dificultades y tu nivel en ${esc(curso)}.</p>
+                     <div class="sv-note">💡 Con esta información armaremos tu ruta de estudio en los resultados.</div>`
+                );
+                return v;
+            }
         };
     </script>
+    <script src="encuesta-catalogo.js"></script>
     <script src="encuesta.js"></script>
 </body>
 </html>

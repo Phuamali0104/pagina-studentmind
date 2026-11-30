@@ -45,48 +45,29 @@
         window.ENCUESTA = {
             etapa: 4,
             botonInicio: '¡Continuemos! →',
-            vistas: [
-                `<h1>Estrés, confianza y bienestar académico</h1>
-                 <p>Ahora queremos conocer cómo te sientes en tu vida universitaria, tu nivel de estrés y algunos hábitos.</p>
-                 <div class="sv-note">❤️ No hay respuestas buenas ni malas. Queremos entenderte para apoyarte mejor.</div>`,
-                `<h2>¿Con qué frecuencia sueles sentirte estresado(a) por tus estudios?</h2>
-                 <p class="sv-hint">Selecciona una opción.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="radio" name="e"> Muy frecuentemente</label>
-                    <label class="opt"><input type="radio" name="e"> Frecuentemente</label>
-                    <label class="opt"><input type="radio" name="e"> A veces</label>
-                    <label class="opt"><input type="radio" name="e"> Rara vez</label>
-                    <label class="opt"><input type="radio" name="e"> Nunca</label>
-                 </div>`,
-                `<h2>¿Qué tan motivado(a) te sientes actualmente con tu carrera?</h2>
-                 <div class="sv-scale">
-                    <label><input type="radio" name="m"><span>1</span></label>
-                    <label><input type="radio" name="m"><span>2</span></label>
-                    <label><input type="radio" name="m"><span>3</span></label>
-                    <label><input type="radio" name="m"><span>4</span></label>
-                    <label><input type="radio" name="m"><span>5</span></label>
-                 </div>
-                 <div class="sv-scale-legend"><span>Nada motivado(a)</span><span>Muy motivado(a)</span></div>`,
-                `<h2>¿Cómo es tu descanso en una semana regular?</h2>
-                 <p class="sv-hint">Selecciona una opción.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="radio" name="s"> Duermo 7-9 horas (descanso bien)</label>
-                    <label class="opt"><input type="radio" name="s"> Duermo 5-6 horas (me alcanza, pero podría mejorar)</label>
-                    <label class="opt"><input type="radio" name="s"> Duermo menos de 5 horas (suelo estar cansado(a))</label>
-                    <label class="opt"><input type="radio" name="s"> Tengo un horario irregular de sueño</label>
-                 </div>`,
-                `<h2>¿Qué actividades sueles hacer para manejar el estrés y sentirte mejor?</h2>
-                 <p class="sv-hint">✨ Puedes seleccionar varias.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="checkbox"> Hacer ejercicio / deporte</label>
-                    <label class="opt"><input type="checkbox"> Escuchar música</label>
-                    <label class="opt"><input type="checkbox"> Leer o ver series / películas</label>
-                    <label class="opt"><input type="checkbox"> Pasar tiempo con amigos/familia</label>
-                    <label class="opt"><input type="checkbox"> Meditar o técnicas de relajación</label>
-                 </div>`
-            ]
+            vistas: function (a, T) {
+                return [
+                    `<h1>Estrés, confianza y bienestar académico</h1>
+                     <p>Ahora queremos conocer cómo te sientes en tu vida universitaria, tu nivel de estrés y algunos hábitos.</p>
+                     <div class="sv-note">❤️ No hay respuestas buenas ni malas. Queremos entenderte para apoyarte mejor.</div>`,
+                    { id: 'estres', tipo: 'radio', titulo: '¿Con qué frecuencia sueles sentirte estresado(a) por tus estudios?', ayuda: 'Selecciona una opción.',
+                      opciones: ['Muy frecuentemente', 'Frecuentemente', 'A veces', 'Rara vez', 'Nunca'] },
+                    { id: 'motivacion', tipo: 'escala', titulo: '¿Qué tan motivado(a) te sientes actualmente con tu carrera?',
+                      leyenda: ['Nada motivado(a)', 'Muy motivado(a)'] },
+                    { id: 'sueno', tipo: 'radio', titulo: '¿Cómo es tu descanso en una semana regular?', ayuda: 'Selecciona una opción.',
+                      opciones: ['Duermo 7–9 horas (descanso bien)', 'Duermo 5–6 horas (me alcanza, pero podría mejorar)',
+                                 'Duermo menos de 5 horas (suelo estar cansado(a))', 'Tengo un horario irregular de sueño'] },
+                    { id: 'confianza', tipo: 'escala', titulo: '¿Qué tan seguro(a) te sientes de tu rendimiento en las próximas evaluaciones?',
+                      leyenda: ['Nada seguro(a)', 'Muy seguro(a)'] },
+                    { id: 'actividades', tipo: 'check', exclusiva: 'Ninguna', titulo: '¿Qué actividades sueles hacer para manejar el estrés y sentirte mejor?',
+                      ayuda: '✨ Puedes seleccionar varias. Si no haces ninguna, marca "Ninguna".',
+                      opciones: ['Hacer ejercicio / deporte', 'Escuchar música', 'Leer o ver series / películas',
+                                 'Pasar tiempo con amigos/familia', 'Meditar o técnicas de relajación', 'Ninguna'] }
+                ];
+            }
         };
     </script>
+    <script src="encuesta-catalogo.js"></script>
     <script src="encuesta.js"></script>
 </body>
 </html>

@@ -9,125 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const STORAGE_KEY_E4 = 'studentmind_diagnostic_stage4';
 
-  // Banco de temas y mini-evaluaciones por curso
-  const COURSE_CATALOG = {
-    'Cálculo II': {
-      topics: [
-        'Integrales dobles y triples',
-        'Cambio de coordenadas (cilíndricas / esféricas)',
-        'Superficies y cuádricas',
-        'Series de Fourier',
-        'Aplicaciones de la integral'
-      ],
-      strengths: ['Integrales simples', 'Conceptos básicos'],
-      questions: [
-        {
-          prompt: '¿Cuál es el resultado de la siguiente integral?',
-          formula: '∫ x dx = ?',
-          options: ['x² + C', 'x² / 2 + C', '2x + C', 'ln(x) + C'],
-          correctIndex: 1
-        },
-        {
-          prompt: '¿Qué representa geométricamente una integral definida positiva ∫ₐᵇ f(x) dx?',
-          formula: 'A = ∫ₐᵇ f(x) dx',
-          options: [
-            'La pendiente de la recta tangente',
-            'El área bajo la curva entre a y b',
-            'El punto de inflexión de f(x)',
-            'La derivada segunda en el intervalo'
-          ],
-          correctIndex: 1
-        },
-        {
-          prompt: 'En coordenadas polares, ¿a qué equivale x² + y²?',
-          formula: 'x = r·cos(θ),  y = r·sen(θ)',
-          options: ['r', 'r²', '2r·cos(θ)', 'tan(θ)'],
-          correctIndex: 1
-        }
-      ]
-    },
-    'Física': {
-      topics: [
-        'Dinámica rotacional y torque',
-        'Conservación de la energía mecánica',
-        'Campos eléctricos y Ley de Gauss',
-        'Movimiento armónico simple',
-        'Termodinámica y entropía'
-      ],
-      strengths: ['Cinemática lineal', 'Análisis vectorial básico'],
-      questions: [
-        {
-          prompt: 'Según la segunda ley de Newton, ¿cómo se calcula la fuerza neta?',
-          formula: 'F = ?',
-          options: ['m / a', 'm · a', 'm · v²', '½ m · a'],
-          correctIndex: 1
-        },
-        {
-          prompt: '¿Cuál es la unidad de trabajo y energía en el Sistema Internacional?',
-          formula: 'W = F · d · cos(θ)',
-          options: ['Watt (W)', 'Joule (J)', 'Pascal (Pa)', 'Newton (N)'],
-          correctIndex: 1
-        },
-        {
-          prompt: 'En un movimiento rectilíneo uniforme (MRU), la aceleración es:',
-          formula: 'v = constante',
-          options: ['Positiva y constante', 'Igual a cero', 'Igual a la gravedad', 'Variable en el tiempo'],
-          correctIndex: 1
-        }
-      ]
-    },
-    'Default': {
-      topics: [
-        'Resolución de problemas aplicados',
-        'Comprensión de fundamentos teóricos',
-        'Interpretación de modelos y fórmulas',
-        'Análisis de casos complejos',
-        'Síntesis para evaluaciones'
-      ],
-      strengths: ['Conceptos introductorios', 'Identificación de variables'],
-      questions: [
-        {
-          prompt: '¿Cuál es el primer paso recomendado al resolver un problema técnico?',
-          formula: 'Datos → Planteamiento → Solución',
-          options: [
-            'Aplicar una fórmula al azar',
-            'Identificar variables conocidas e incógnitas',
-            'Omitir las unidades de medida',
-            'Memorizar el resultado final'
-          ],
-          correctIndex: 1
-        },
-        {
-          prompt: '¿Qué estrategia ayuda más a detectar vacíos de conocimiento?',
-          formula: 'Autoevaluación activa',
-          options: [
-            'Releer sin practicar',
-            'Resolver ejercicios sin mirar el solucionario',
-            'Subrayar todo el texto',
-            'Estudiar solo el día anterior'
-          ],
-          correctIndex: 1
-        },
-        {
-          prompt: 'Cuando un tema resulta complejo, lo más efectivo es:',
-          formula: 'Divide y vencerás',
-          options: [
-            'Abandonar el tema',
-            'Dividirlo en subtemas y practicar paso a paso',
-            'Memorizar sin comprender',
-            'Saltar directamente al examen'
-          ],
-          correctIndex: 1
-        }
-      ]
-    }
-  };
+  // Temas y mini evaluaciones: vienen de encuesta-catalogo.js (compartido con la web)
+  const T = window.SMC_TEST;
+
+  // Respuestas de la Etapa 1: los cursos a diagnosticar salen de lo que la persona lleva
+  let stage1 = {};
+  try { stage1 = JSON.parse(localStorage.getItem('studentmind_diagnostic_stage1') || '{}') || {}; } catch (e) {}
+  const availableCourses = T ? T.cursosDiagnosticables(stage1.career, stage1.courses) : [];
 
   const defaultStateE4 = {
-    v: 2,
+    v: 3,
     currentStep: 1,
     selectedCourses: [],
-    otherCourseText: '',
     difficultTopics: [],
     quizAnswers: [null, null, null],
     currentQuizIndex: 0,
@@ -140,10 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_E4);
       const parsed = saved ? JSON.parse(saved) : null;
-      if (!parsed || (!parsed.v && !parsed.stage4Completed)) return JSON.parse(JSON.stringify(defaultStateE4));
-      return saved ? { ...defaultStateE4, ...JSON.parse(saved) } : JSON.parse(JSON.stringify(defaultStateE4));
+      if (!parsed || parsed.v !== 3) return JSON.parse(JSON.stringify(defaultStateE4));
+      return { ...defaultStateE4, ...parsed };
     } catch (e) {
-      return { ...defaultStateE4 };
+      return JSON.parse(JSON.stringify(defaultStateE4));
     }
   }
 
@@ -151,17 +44,25 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem(STORAGE_KEY_E4, JSON.stringify(stateE4));
   }
 
-  function getActiveCourseName() {
-    const first = stateE4.selectedCourses[0] || 'Cálculo II';
-    if (first === 'Otro' && stateE4.otherCourseText.trim()) {
-      return stateE4.otherCourseText.trim();
+  // Si en la Etapa 1 cambiaron los cursos, se descartan los que ya no aplican
+  (function keepCoherentWithStage1() {
+    const before = stateE4.selectedCourses[0];
+    stateE4.selectedCourses = stateE4.selectedCourses.filter(c => availableCourses.includes(c));
+    if (stateE4.selectedCourses[0] !== before) {
+      stateE4.difficultTopics = [];
+      stateE4.quizAnswers = [null, null, null];
+      stateE4.currentQuizIndex = 0;
+      stateE4.stage4Completed = false;
     }
-    return first;
+    saveStateE4();
+  })();
+
+  function getActiveCourseName() {
+    return stateE4.selectedCourses[0] || '';
   }
 
   function getCourseData() {
-    const name = getActiveCourseName();
-    return COURSE_CATALOG[name] || COURSE_CATALOG['Default'];
+    return (T && T.datosCurso(getActiveCourseName())) || { temas: [], preguntas: [] };
   }
 
   // Toast
@@ -181,6 +82,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function goToStepE4(step) {
     if (step < 1 || step > 6) return;
+    // Las pantallas 3 a 6 dependen del curso elegido: no se puede saltar a ellas sin curso
+    if (step >= 3 && !getActiveCourseName()) {
+      showToast('Primero elige el curso que quieres diagnosticar.', 'error');
+      step = 2;
+    }
 
     const currentScreen = document.querySelector('.screen.active');
     const nextScreen = document.getElementById(`e4-screen-${step}`);
@@ -228,57 +134,63 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // PANTALLA 2: SELECCIÓN DE CURSO(S)
   // ==========================================================================
-  const diagCourseCheckboxes = document.querySelectorAll('#diagCoursesList input[type="checkbox"]');
-  const otherDiagCourseCheck = document.getElementById('otherDiagCourseCheck');
-  const otherDiagCourseBox = document.getElementById('otherDiagCourseBox');
-  const otherDiagCourseText = document.getElementById('otherDiagCourseText');
+  const diagListEl = document.getElementById('diagCoursesList');
+  const diagCounterEl = document.getElementById('diagCounter');
+  const diagHintEl = document.getElementById('diagCoursesHint');
 
-  diagCourseCheckboxes.forEach(cb => {
-    cb.addEventListener('change', () => {
-      cb.closest('.checkbox-row').classList.toggle('checked', cb.checked);
-      if (cb === otherDiagCourseCheck) {
-        otherDiagCourseBox.classList.toggle('hidden', !cb.checked);
-        if (cb.checked) otherDiagCourseText.focus();
-      }
-
-      const prevCourse = getActiveCourseName();
-      stateE4.selectedCourses = Array.from(diagCourseCheckboxes)
-        .filter(item => item.checked)
-        .map(item => item.value);
-
-      // Si cambió el curso principal, reiniciar temas difíciles al set del nuevo curso
-      if (getActiveCourseName() !== prevCourse) {
-        stateE4.difficultTopics = [];
-        stateE4.quizAnswers = [null, null, null];
-        stateE4.currentQuizIndex = 0;
-      }
-      saveStateE4();
+  function renderCoursesE4() {
+    diagListEl.innerHTML = '';
+    if (!stage1.career) {
+      diagHintEl.textContent = 'Primero completa la Etapa 1 para saber qué cursos llevas.';
+    } else if (!(stage1.courses || []).length) {
+      diagHintEl.textContent = `Aún no marcaste tus cursos en la Etapa 1; te mostramos los cursos de ${stage1.career}.`;
+    } else if (!(stage1.courses || []).some(c => T && T.tieneEvaluacion(c))) {
+      diagHintEl.textContent = `Los cursos que escribiste en "Otros" aún no tienen mini evaluación; elige entre los cursos de ${stage1.career}.`;
+    }
+    availableCourses.forEach(course => {
+      const order = stateE4.selectedCourses.indexOf(course);
+      const label = document.createElement('label');
+      label.className = `checkbox-row ${order >= 0 ? 'checked' : ''}`;
+      label.innerHTML = `
+        <input type="checkbox" value="${course}" ${order >= 0 ? 'checked' : ''} />
+        <span class="custom-checkbox"><i data-lucide="check"></i></span>
+        <span class="checkbox-label">${course}${order === 0 ? ' · se evaluará' : order > 0 ? ` · ${order + 1}°` : ''}</span>`;
+      const input = label.querySelector('input');
+      input.addEventListener('change', () => {
+        const prevMain = getActiveCourseName();
+        if (input.checked) {
+          if (stateE4.selectedCourses.length >= 3) {
+            input.checked = false;
+            showToast('Puedes elegir hasta 3 cursos.', 'error');
+            return;
+          }
+          stateE4.selectedCourses.push(course);
+        } else {
+          stateE4.selectedCourses = stateE4.selectedCourses.filter(c => c !== course);
+        }
+        // Si cambió el curso que se evalúa, se reinician sus temas y respuestas
+        if (getActiveCourseName() !== prevMain) {
+          stateE4.difficultTopics = [];
+          stateE4.quizAnswers = [null, null, null];
+          stateE4.currentQuizIndex = 0;
+        }
+        saveStateE4();
+        renderCoursesE4();
+      });
+      diagListEl.appendChild(label);
     });
-  });
-
-  otherDiagCourseText.addEventListener('input', (e) => {
-    stateE4.otherCourseText = e.target.value;
-    saveStateE4();
-  });
-
-  function syncCoursesE4UI() {
-    diagCourseCheckboxes.forEach(cb => {
-      const active = stateE4.selectedCourses.includes(cb.value);
-      cb.checked = active;
-      cb.closest('.checkbox-row').classList.toggle('checked', active);
-    });
-    otherDiagCourseText.value = stateE4.otherCourseText || '';
-    otherDiagCourseBox.classList.toggle('hidden', !otherDiagCourseCheck.checked);
+    diagCounterEl.textContent = `${stateE4.selectedCourses.length}/3`;
+    if (window.lucide) lucide.createIcons();
   }
 
   document.getElementById('btnNextE4_2').addEventListener('click', () => {
-    if (stateE4.selectedCourses.length === 0) {
-      showToast('Selecciona al menos un curso para diagnosticar.', 'error');
+    if (!stage1.career) {
+      showToast('Completa primero la Etapa 1 (perfil académico).', 'error');
+      setTimeout(() => { window.location.href = 'etapa1.html'; }, 1200);
       return;
     }
-    if (otherDiagCourseCheck.checked && !stateE4.otherCourseText.trim()) {
-      showToast('Escribe el nombre del curso en "Otro".', 'error');
-      otherDiagCourseText.focus();
+    if (stateE4.selectedCourses.length === 0) {
+      showToast('Selecciona al menos un curso para diagnosticar.', 'error');
       return;
     }
     goToStepE4(3);
@@ -296,9 +208,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const courseData = getCourseData();
 
     topicsTitleEl.textContent = `¿Qué temas de ${courseName} te resultan más difíciles?`;
+    stateE4.difficultTopics = stateE4.difficultTopics.filter(t => courseData.temas.includes(t));
     topicsListEl.innerHTML = '';
 
-    courseData.topics.forEach(topic => {
+    courseData.temas.forEach(topic => {
       const isChecked = stateE4.difficultTopics.includes(topic);
       const label = document.createElement('label');
       label.className = `checkbox-row ${isChecked ? 'checked' : ''}`;
@@ -349,17 +262,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderQuizQuestion() {
     const courseName = getActiveCourseName();
-    const questions = getCourseData().questions;
+    const questions = getCourseData().preguntas;
     const idx = stateE4.currentQuizIndex;
     const currentQ = questions[idx];
 
     quizCourseBadge.textContent = `Mini evaluación: ${courseName}`;
     quizProgressText.textContent = `Pregunta ${idx + 1} de ${questions.length}`;
-    quizQuestionText.textContent = currentQ.prompt;
-    quizFormulaBox.textContent = currentQ.formula;
+    quizQuestionText.textContent = currentQ.p;
+    quizFormulaBox.textContent = currentQ.f;
 
     quizOptionsList.innerHTML = '';
-    currentQ.options.forEach((optText, optIdx) => {
+    currentQ.o.forEach((optText, optIdx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       const isSelected = stateE4.quizAnswers[idx] === optIdx;
@@ -389,7 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btnQuizNext').addEventListener('click', () => {
     const idx = stateE4.currentQuizIndex;
-    const questions = getCourseData().questions;
+    const questions = getCourseData().preguntas;
 
     if (stateE4.quizAnswers[idx] === null || stateE4.quizAnswers[idx] === undefined) {
       showToast('Selecciona una alternativa para continuar.', 'error');
@@ -410,27 +323,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   function renderResultScreen() {
     const courseName = getActiveCourseName();
-    const courseData = getCourseData();
-    const questions = courseData.questions;
+    const ev = T && courseName ? T.evaluar(courseName, stateE4.quizAnswers) : null;
+    if (!ev) return;
 
-    let correctCount = 0;
-    questions.forEach((q, i) => {
-      if (stateE4.quizAnswers[i] === q.correctIndex) correctCount++;
-    });
+    document.getElementById('resultCourseTitle').textContent =
+      `Resultado en ${courseName}: ${ev.correctas} de ${ev.total} correctas`;
+    document.getElementById('scoreProgressFill').style.width = `${ev.pct}%`;
+    document.getElementById('scorePercentLabel').textContent = `${ev.pct}%`;
 
-    // Calcular porcentaje realista (68% cuando acierta 2 de 3 o base inicial)
-    const percentMap = { 0: 34, 1: 52, 2: 68, 3: 92 };
-    const scorePercent = percentMap[correctCount] ?? 68;
+    // Fortalezas: temas que respondió bien y que no marcó como difíciles
+    const strengths = ev.temasBien.filter(t => !stateE4.difficultTopics.includes(t));
+    // Por reforzar: temas que marcó como difíciles + temas que falló en la mini evaluación
+    const reinforce = stateE4.difficultTopics.slice();
+    ev.temasMal.forEach(t => { if (!reinforce.includes(t)) reinforce.push(t); });
 
-    document.getElementById('resultCourseTitle').textContent = `Resultado en ${courseName}`;
-    document.getElementById('scoreProgressFill').style.width = `${scorePercent}%`;
-    document.getElementById('scorePercentLabel').textContent = `${scorePercent}%`;
-
-    const strengthsEl = document.getElementById('strengthsList');
-    strengthsEl.innerHTML = courseData.strengths.map(s => `<li>${s}</li>`).join('');
-
-    const reinforceEl = document.getElementById('reinforceList');
-    reinforceEl.innerHTML = stateE4.difficultTopics.map(t => `<li>${t}</li>`).join('');
+    document.getElementById('strengthsList').innerHTML = strengths.length
+      ? strengths.map(x => `<li>${x}</li>`).join('')
+      : '<li>Aún no identificamos fortalezas claras en este curso.</li>';
+    document.getElementById('reinforceList').innerHTML = reinforce.length
+      ? reinforce.map(t => `<li>${t}</li>`).join('')
+      : '<li>¡Nada urgente! Mantén la práctica.</li>';
   }
 
   // ==========================================================================
@@ -470,20 +382,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('resetE4Btn').addEventListener('click', () => {
     stateE4 = JSON.parse(JSON.stringify(defaultStateE4));
     saveStateE4();
-    syncCoursesE4UI();
-    renderTopicsScreen();
-    renderQuizQuestion();
+    renderCoursesE4();
     drawerOverlay.classList.remove('open');
     goToStepE4(1);
     showToast('Etapa 4 reiniciada.', 'success');
   });
 
-  // Sincronización inicial
-  syncCoursesE4UI();
-  renderTopicsScreen();
-  renderQuizQuestion();
-  renderResultScreen();
-  renderDoneScreen();
+  // Sincronización inicial (las pantallas 3 a 6 se dibujan al entrar en ellas)
+  renderCoursesE4();
 
   screens.forEach(s => s.classList.remove('active'));
   // Siempre empezar desde la primera pantalla, pregunta por pregunta

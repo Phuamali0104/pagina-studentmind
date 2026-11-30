@@ -45,50 +45,29 @@
         window.ENCUESTA = {
             etapa: 1,
             botonInicio: '¡Comencemos! →',
-            vistas: [
-                `<h1>Conozcamos tu perfil académico</h1>
-                 <p>Cuéntanos sobre tu vida universitaria para personalizar tu diagnóstico.</p>
-                 <div class="sv-tags"><span class="sv-tag">⚡ Rápido</span><span class="sv-tag">🔒 Confidencial</span><span class="sv-tag">🎯 Personalizado</span></div>`,
-                `<h2>¿Cuál es tu carrera?</h2>
-                 <p class="sv-hint">Elige la opción más cercana a tu carrera.</p>
-                 <select class="sv-select">
-                    <option value="">Selecciona tu carrera</option>
-                    <option>Ingeniería de Sistemas</option>
-                    <option>Ingeniería Civil</option>
-                    <option>Ingeniería Industrial</option>
-                    <option>Administración</option>
-                    <option>Ciencias Económicas</option>
-                    <option>Psicología</option>
-                    <option>Medicina</option>
-                    <option>Derecho</option>
-                    <option>Otra</option>
-                 </select>`,
-                `<h2>¿En qué ciclo te encuentras?</h2>
-                 <p class="sv-hint">Selecciona una opción.</p>
-                 <div class="sv-options grid">
-                    <label class="opt"><input type="radio" name="ciclo"> 1° - 2° ciclo</label>
-                    <label class="opt"><input type="radio" name="ciclo"> 3° - 4° ciclo</label>
-                    <label class="opt"><input type="radio" name="ciclo"> 5° - 6° ciclo</label>
-                    <label class="opt"><input type="radio" name="ciclo"> 7° - 8° ciclo</label>
-                 </div>`,
-                `<h2>¿Qué cursos estás llevando actualmente?</h2>
-                 <p class="sv-hint">✨ Puedes seleccionar varios.</p>
-                 <div class="sv-options grid">
-                    <label class="opt"><input type="checkbox"> Matemáticas</label>
-                    <label class="opt"><input type="checkbox"> Inglés</label>
-                    <label class="opt"><input type="checkbox"> Programación</label>
-                    <label class="opt"><input type="checkbox"> Bases de datos</label>
-                 </div>`,
-                `<h2>¿Cuáles son tus principales objetivos académicos?</h2>
-                 <p class="sv-hint">✨ Puedes seleccionar hasta 3.</p>
-                 <div class="sv-options">
-                    <label class="opt"><input type="checkbox"> Aprobar mis cursos</label>
-                    <label class="opt"><input type="checkbox"> Mejorar mis notas</label>
-                    <label class="opt"><input type="checkbox"> Comprender mejor los temas</label>
-                 </div>`
-            ]
+            vistas: function (a, T) {
+                return [
+                    `<h1>Conozcamos tu perfil académico</h1>
+                     <p>Cuéntanos sobre tu vida universitaria para personalizar tu diagnóstico. Las preguntas de las siguientes etapas se adaptan a lo que respondas aquí.</p>
+                     <div class="sv-tags"><span class="sv-tag">⚡ Rápido</span><span class="sv-tag">🔒 Confidencial</span><span class="sv-tag">🎯 Personalizado</span></div>`,
+                    { id: 'carrera', tipo: 'select', titulo: '¿Cuál es tu carrera?', ayuda: 'Elige la carrera que cursas actualmente.',
+                      vacio: 'Selecciona tu carrera', opciones: Object.keys(T.CARRERAS),
+                      alCambiar: function (a) { a.etapas[1] = false; } },
+                    { id: 'ciclo', tipo: 'radio', grid: true, titulo: '¿En qué ciclo te encuentras?', ayuda: 'Selecciona una opción.',
+                      opciones: T.CICLOS },
+                    { id: 'cursos', tipo: 'check', grid: true, max: 6, otro: 'Otros',
+                      titulo: '¿Qué cursos estás llevando actualmente?',
+                      ayuda: '✨ Cursos frecuentes de ' + (a.carrera || 'tu carrera') + '. Marca los que llevas este ciclo.',
+                      opciones: function (a) { return T.cursosDeCarrera(a.carrera).concat('Otros'); } },
+                    { id: 'objetivos', tipo: 'check', max: 3, otro: 'Otros',
+                      titulo: '¿Cuáles son tus principales objetivos académicos?', ayuda: '✨ Puedes seleccionar hasta 3.',
+                      opciones: ['Aprobar mis cursos', 'Mejorar mis notas', 'Comprender mejor los temas',
+                                 'Desarrollar habilidades para mi carrera', 'Tener más tiempo libre', 'Otros'] }
+                ];
+            }
         };
     </script>
+    <script src="encuesta-catalogo.js"></script>
     <script src="encuesta.js"></script>
 </body>
 </html>
