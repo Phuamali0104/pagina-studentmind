@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>StudentMind Connect — Tu Ruta Personalizada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../../encuesta/css%20encuesta/etapa1.css" />
+  <link rel="stylesheet" href="../css%20aplicacion/ruta.css" />
+  <link rel="stylesheet" href="../css%20aplicacion/navegacion.css" />
+  <link rel="stylesheet" href="../css%20aplicacion/tema.css" />
+  <link rel="stylesheet" href="../css%20aplicacion/planes.css" />
+  <script src="../js%20aplicacion/planes.js"></script>
+</head>
+<body>
+
+  <main class="desktop-stage">
+    <div class="phone-frame" id="phoneFrame">
+      <div class="hardware-btn volume-up"></div>
+      <div class="hardware-btn volume-down"></div>
+      <div class="hardware-btn power-btn"></div>
+
+      <div class="app-screen" id="appScreen">
+
+        <!-- Barra de estado superior -->
+        <header class="status-bar">
+          <span class="status-time" id="statusTime">9:41</span>
+          <div class="camera-punch"></div>
+          <div class="status-icons">
+            <i data-lucide="signal" class="status-icon"></i>
+            <i data-lucide="wifi" class="status-icon"></i>
+            <i data-lucide="battery-full" class="status-icon"></i>
+          </div>
+        </header>
+
+        <!-- Header Superior con Flecha Atrás y Logo -->
+        <div class="ruta-top-header">
+          <button type="button" class="icon-btn" id="rutaBackBtn" aria-label="Volver">
+            <i data-lucide="chevron-left"></i>
+          </button>
+
+          <div class="plat-mini-brand">
+            <svg class="brand-owl-svg" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="8" width="52" height="42" rx="20" fill="#5B21B6"/>
+              <path d="M12 10L6 2L20 8Z" fill="#5B21B6"/>
+              <path d="M52 10L58 2L44 8Z" fill="#5B21B6"/>
+              <circle cx="23" cy="28" r="11" fill="#F3E8FF" stroke="#3B0764" stroke-width="2.5"/>
+              <circle cx="41" cy="28" r="11" fill="#F3E8FF" stroke="#3B0764" stroke-width="2.5"/>
+              <circle cx="23" cy="28" r="6" fill="#1E1B4B"/>
+              <circle cx="41" cy="28" r="6" fill="#1E1B4B"/>
+              <path d="M23 26.5C22.2 25.5 20.5 25.8 20.5 27.3C20.5 28.8 23 30.5 23 30.5C23 30.5 25.5 28.8 25.5 27.3C25.5 25.8 23.8 25.5 23 26.5Z" fill="#F43F5E"/>
+              <path d="M38.5 28.5C39.8 27 42.2 27 43.5 28.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M29 34L32 39L35 34H29Z" fill="#F59E0B"/>
+            </svg>
+            <div class="brand-text"><span class="brand-title">StudentMind</span><span class="brand-subtitle">Connect</span></div>
+          </div>
+
+          <div style="width: 36px;"></div>
+        </div>
+
+        <!-- Viewport de las 3 Pantallas de Ruta -->
+        <div class="screens-viewport">
+
+          <!-- ==========================================
+               PANTALLA 1: TU RUTA PERSONALIZADA
+               ========================================== -->
+          <section class="screen active" id="ruta-screen-1" data-step="1">
+            <div class="screen-body ruta-body">
+              <div class="ruta-hero-split">
+                <div class="ruta-hero-copy">
+                  <h1>Tu ruta personalizada,<br><span id="rutaStudentName">Valeria</span> <i data-lucide="route" class="inline-route-icon"></i></h1>
+                  <p>Según tu diagnóstico, hemos diseñado un plan de 4 semanas para que mejores tu rendimiento académico.</p>
+                </div>
+
+                <!-- Búho con birrete -->
+                <svg class="ruta-grad-owl" viewBox="0 0 130 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 32L6 24M14 44L2 42" stroke="#FACC15" stroke-width="2.8" stroke-linecap="round"/>
+                  <ellipse cx="70" cy="84" rx="34" ry="27" fill="#6D28D9"/>
+                  <ellipse cx="70" cy="88" rx="24" ry="19" fill="#EDE9FE"/>
+                  <rect x="36" y="28" width="68" height="52" rx="25" fill="#7C3AED"/>
+                  <circle cx="58" cy="54" r="14" fill="#FAF5FF" stroke="#4C1D95" stroke-width="2.5"/>
+                  <circle cx="82" cy="54" r="14" fill="#FAF5FF" stroke="#4C1D95" stroke-width="2.5"/>
+                  <circle cx="58" cy="54" r="9" fill="#0F172A"/>
+                  <circle cx="82" cy="54" r="9" fill="#0F172A"/>
+                  <path d="M58 52C56.8 50.5 54 51 54 53.2C54 55.4 58 58 58 58C58 58 62 55.4 62 53.2C62 51 59.2 50.5 58 52Z" fill="#F43F5E"/>
+                  <path d="M78 55C80 52.5 84 52.5 86 55" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M66 63L70 69L74 63H66Z" fill="#F59E0B"/>
+                  <!-- Birrete -->
+                  <path d="M32 24L70 10L108 24L70 38L32 24Z" fill="#3B0764" stroke="#4C1D95" stroke-width="2"/>
+                  <path d="M98 26V42" stroke="#FACC15" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <!-- 2 Tarjetas de Duración y Enfoque -->
+              <div class="plan-meta-cards">
+                <div class="plan-meta-card">
+                  <div class="pm-icon purple"><i data-lucide="calendar-days"></i></div>
+                  <div class="pm-text">
+                    <span>Duración del plan</span>
+                    <strong>4 semanas</strong>
+                  </div>
+                </div>
+
+                <div class="plan-meta-card">
+                  <div class="pm-icon pink"><i data-lucide="target"></i></div>
+                  <div class="pm-text">
+                    <span>Enfoque principal</span>
+                    <strong>Priorización de contenidos</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sección ¿Qué lograrás con tu ruta? -->
+              <div class="achieve-section">
+                <h2>¿Qué lograrás con tu ruta?</h2>
+
+                <div class="achieve-list">
+                  <div class="achieve-row">
+                    <div class="ach-left">
+                      <span class="ach-icon"><i data-lucide="bar-chart-2"></i></span>
+                      <span>Organizar mejor tu tiempo</span>
+                    </div>
+                    <span class="ach-green-check"><i data-lucide="check"></i></span>
+                  </div>
+
+                  <div class="achieve-row">
+                    <div class="ach-left">
+                      <span class="ach-icon"><i data-lucide="book-open"></i></span>
+                      <span>Reforzar tus cursos clave</span>
+                    </div>
+                    <span class="ach-green-check"><i data-lucide="check"></i></span>
+                  </div>
+
+                  <div class="achieve-row">
+                    <div class="ach-left">
+                      <span class="ach-icon gold"><i data-lucide="zap"></i></span>
+                      <span>Mantener la constancia</span>
+                    </div>
+                    <span class="ach-green-check"><i data-lucide="check"></i></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tarjeta Resultado Esperado -->
+              <div class="expected-result-banner">
+                <div class="yellow-bulb-badge"><i data-lucide="lightbulb"></i></div>
+                <p><strong>Resultado esperado:</strong> Avanzar de forma constante y mejorar tu rendimiento académico.</p>
+              </div>
+            </div>
+
+            <div class="screen-footer single-btn">
+              <button type="button" class="btn-primary full-width" id="btnViewWeekPlan">
+                <span>Ver plan de la semana</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </section>
+
+          <!-- ==========================================
+               PANTALLA 2: SEMANA 1 DE TU RUTA (CHECKLIST)
+               ========================================== -->
+          <section class="screen" id="ruta-screen-2" data-step="2">
+            <div class="screen-body ruta-body">
+              <div class="week-title-header">
+                <div class="week-cal-badge"><i data-lucide="calendar"></i></div>
+                <div>
+                  <h1>Semana 1 de <span>tu ruta</span></h1>
+                  <p>Estas son tus acciones recomendadas para esta semana.</p>
+                </div>
+              </div>
+
+              <!-- Barra de Progreso Semanal -->
+              <div class="weekly-progress-card">
+                <span class="wp-title">Progreso semanal</span>
+                <div class="wp-bar-row">
+                  <div class="wp-track">
+                    <div class="wp-fill" id="weekProgressFill" style="width: 40%;"></div>
+                  </div>
+                  <span class="wp-count" id="weekProgressCount">2 de 5</span>
+                </div>
+              </div>
+
+              <!-- Lista Interactiva de 5 Acciones -->
+              <div class="week-tasks-list" id="weekTasksList">
+                <label class="week-task-row" data-task-id="0">
+                  <input type="checkbox" />
+                  <span class="task-box"><i data-lucide="check"></i></span>
+                  <span class="task-icon"><i data-lucide="calendar-plus"></i></span>
+                  <span class="task-label">Agendar 3 bloques de estudio de 45 min.</span>
+                </label>
+
+                <label class="week-task-row completed" data-task-id="1">
+                  <input type="checkbox" checked />
+                  <span class="task-box"><i data-lucide="check"></i></span>
+                  <span class="task-icon"><i data-lucide="layers"></i></span>
+                  <span class="task-label">Revisar 2 temas prioritarios.</span>
+                </label>
+
+                <label class="week-task-row" data-task-id="2">
+                  <input type="checkbox" />
+                  <span class="task-box"><i data-lucide="check"></i></span>
+                  <span class="task-icon pink"><i data-lucide="target"></i></span>
+                  <span class="task-label">Completar 1 microreto de enfoque.</span>
+                </label>
+
+                <label class="week-task-row" data-task-id="3">
+                  <input type="checkbox" />
+                  <span class="task-box"><i data-lucide="check"></i></span>
+                  <span class="task-icon"><i data-lucide="sparkles"></i></span>
+                  <span class="task-label">Usar IA Lumen para resolver dudas.</span>
+                </label>
+
+                <label class="week-task-row" data-task-id="4">
+                  <input type="checkbox" />
+                  <span class="task-box"><i data-lucide="check"></i></span>
+                  <span class="task-icon"><i data-lucide="file-check"></i></span>
+                  <span class="task-label">Hacer 1 autoevaluación corta.</span>
+                </label>
+              </div>
+
+              <!-- Tip de la semana -->
+              <div class="expected-result-banner">
+                <div class="yellow-bulb-badge"><i data-lucide="lightbulb"></i></div>
+                <p><strong>Tip de la semana</strong><br>Aplica la técnica Pomodoro (25 min de estudio + 5 min de pausa).</p>
+              </div>
+            </div>
+
+            <div class="screen-footer single-btn">
+              <button type="button" class="btn-primary full-width" id="btnSaveWeekProgress">
+                <span>Marcar avance</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </section>
+
+          <!-- ==========================================
+               PANTALLA 3: TU PROGRESO EN LA RUTA
+               ========================================== -->
+          <section class="screen" id="ruta-screen-3" data-step="3">
+            <div class="screen-body ruta-body">
+              <div class="week-title-header">
+                <div class="week-cal-badge"><i data-lucide="bar-chart-2"></i></div>
+                <div>
+                  <h1>Tu progreso <span>en la ruta</span></h1>
+                  <p>Así va tu avance hacia tus metas.</p>
+                </div>
+              </div>
+
+              <!-- Tarjeta Superior: Medidor Circular Verde + Estadísticas -->
+              <div class="route-gauge-card">
+                <div class="green-ring-wrap">
+                  <svg viewBox="0 0 120 120" class="green-ring-svg">
+                    <circle cx="60" cy="60" r="48" fill="none" stroke="#DCFCE7" stroke-width="11" />
+                    <circle
+                      id="greenProgressCircle"
+                      cx="60"
+                      cy="60"
+                      r="48"
+                      fill="none"
+                      stroke="#22C55E"
+                      stroke-width="11"
+                      stroke-dasharray="120 302"
+                      stroke-linecap="round"
+                      transform="rotate(-90 60 60)"
+                    />
+                  </svg>
+                  <div class="green-ring-center">
+                    <strong id="routePercentLabel">40%</strong>
+                    <span>Avance del plan</span>
+                  </div>
+                </div>
+
+                <div class="route-stats-col">
+                  <div class="r-stat-line">
+                    <i data-lucide="calendar" class="purple-i"></i>
+                    <span>Semana 1 de 4</span>
+                  </div>
+                  <div class="r-stat-line">
+                    <i data-lucide="check" class="green-i"></i>
+                    <span id="routeActionsStat">2 de 5 acciones</span>
+                  </div>
+                  <div class="r-stat-line">
+                    <i data-lucide="flame" class="orange-i"></i>
+                    <span>Racha: 3 días</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sección: Tu evolución por áreas -->
+              <div class="area-evolution-section">
+                <h2>Tu evolución por áreas</h2>
+
+                <div class="area-cards-stack">
+                  <div class="area-progress-card">
+                    <div class="area-icon"><i data-lucide="calendar"></i></div>
+                    <div class="area-bar-info">
+                      <span>Organización del tiempo</span>
+                      <div class="area-bar-flex">
+                        <div class="area-track"><div class="area-fill" id="areaOrgFill" style="width: 70%;"></div></div>
+                        <strong id="areaOrgPct">70%</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="area-progress-card">
+                    <div class="area-icon"><i data-lucide="book-open"></i></div>
+                    <div class="area-bar-info">
+                      <span>Comprensión de cursos</span>
+                      <div class="area-bar-flex">
+                        <div class="area-track"><div class="area-fill" id="areaCompFill" style="width: 80%;"></div></div>
+                        <strong id="areaCompPct">80%</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="area-progress-card">
+                    <div class="area-icon pink"><i data-lucide="heart"></i></div>
+                    <div class="area-bar-info">
+                      <span>Constancia y hábitos</span>
+                      <div class="area-bar-flex">
+                        <div class="area-track"><div class="area-fill amber-fill" id="areaConstFill" style="width: 60%;"></div></div>
+                        <strong id="areaConstPct">60%</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tarjeta Siguiente Paso -->
+              <button type="button" class="next-step-banner" id="btnNextStepContinue">
+                <div class="flag-badge"><i data-lucide="flag"></i></div>
+                <div class="ns-copy">
+                  <strong>Siguiente paso</strong>
+                  <span>Continúa con las acciones de la Semana 1 y completa tu plan.</span>
+                </div>
+                <i data-lucide="chevron-right" class="ns-arrow"></i>
+              </button>
+            </div>
+
+            <!-- Barra de Navegación Inferior (Bottom Tab Bar) -->
+            <nav class="bottom-tab-bar" aria-label="Navegación principal">
+              <a href="../../inicio.html" class="tab-item active">
+                <i data-lucide="home"></i>
+                <span></span>
+              </a>
+              <button type="button" class="tab-item" data-tab-jump="2">
+                <i data-lucide="calendar-days"></i>
+                <span>Planificador</span>
+              </button>
+              <button type="button" class="tab-item" id="tabLumenBtn">
+                <i data-lucide="bot"></i>
+                <span>IA Lumen</span>
+              </button>
+              <button type="button" class="tab-item" data-tab-jump="3">
+                <i data-lucide="bar-chart-2"></i>
+                <span>Progreso</span>
+              </button>
+              <a href="biblioteca.html" class="tab-item">
+                <i data-lucide="book-open"></i>
+                <span></span>
+              </a>
+            </nav>
+          </section>
+
+        </div>
+
+        <!-- Barra de gestos inferior -->
+        <div class="gesture-bar-container">
+          <div class="gesture-pill" id="gestureHomeBtn" title="Inicio Ruta"></div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast-notification" id="toastNotification" role="alert">
+          <i data-lucide="check-circle-2"></i>
+          <span id="toastMessage">Mensaje</span>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../js%20aplicacion/navegacion.js"></script>
+  <script src="../js%20aplicacion/ruta.js"></script>
+</body>
+</html>

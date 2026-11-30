@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentMindConnect - Tienda</title>
+    <link rel="icon" href="LOGO%20TECHNICAL.jpg">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Roboto, "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; min-height: 100vh; background: #fff; color: #202124; }
+
+        /* ---------- Barra superior ---------- */
+        .topbar { display: flex; align-items: center; gap: 14px; padding: 12px 24px; border-bottom: 1px solid #e8eaed; position: sticky; top: 0; background: #fff; z-index: 5; }
+        .back { border: 0; background: none; font-size: 22px; cursor: pointer; color: inherit; padding: 4px 8px; border-radius: 50%; text-decoration: none; }
+        .back:hover { background: rgba(0,0,0,.06); }
+        .store-brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; color: #5f6368; }
+        .store-brand svg { width: 28px; height: 28px; }
+        .search { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 24px; background: #f1f3f4; color: #5f6368; font-size: 14px; min-width: 220px; }
+
+        /* ---------- Contenido ---------- */
+        .page { max-width: 980px; margin: 0 auto; padding: 36px 24px 60px; }
+        .app-head { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+        .app-icon { width: 120px; height: 120px; border-radius: 26px; object-fit: cover; box-shadow: 0 2px 10px rgba(0,0,0,.18); flex: 0 0 auto; }
+        .app-info { flex: 1; min-width: 240px; }
+        .app-info h1 { font-size: 34px; font-weight: 500; line-height: 1.15; }
+        .dev { color: #01875f; font-weight: 500; margin: 6px 0 2px; }
+        .sub { color: #5f6368; font-size: 13px; }
+
+        .meta { display: flex; gap: 0; margin: 24px 0; }
+        .meta div { padding: 0 24px; text-align: center; border-left: 1px solid #e8eaed; }
+        .meta div:first-child { padding-left: 0; border-left: 0; }
+        .meta strong { display: block; font-size: 15px; }
+        .meta small { color: #5f6368; font-size: 12px; }
+
+        /* ---------- Botón de descarga ---------- */
+        .actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .btn-get { position: relative; overflow: hidden; min-width: 220px; height: 44px; border: 0; border-radius: 8px; background: #01875f; color: #fff; font-size: 15px; font-weight: 500; cursor: pointer; transition: background .2s, transform .1s; }
+        .btn-get:hover { background: #056449; }
+        .btn-get:active { transform: scale(.98); }
+        .btn-get:disabled { cursor: default; }
+        .btn-get .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(255,255,255,.28); transition: width .25s linear; }
+        .btn-get span { position: relative; }
+        .btn-get.downloading { background: #a8c7bb; }
+
+        .progress-wrap { display: none; width: 100%; max-width: 460px; margin-top: 18px; }
+        .progress-wrap.show { display: block; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 13px; color: #5f6368; margin-bottom: 8px; }
+        .bar { height: 6px; border-radius: 6px; background: #e8eaed; overflow: hidden; }
+        .bar i { display: block; height: 100%; width: 0; background: #01875f; transition: width .25s linear; }
+        .ok { display: none; margin-top: 14px; color: #01875f; font-weight: 500; font-size: 14px; }
+        .ok.show { display: block; }
+
+        /* ---------- Capturas y descripción ---------- */
+        .shots { display: flex; gap: 14px; overflow-x: auto; margin: 36px 0 30px; padding-bottom: 8px; }
+        .shot { flex: 0 0 180px; height: 320px; border-radius: 16px; padding: 22px 16px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; font-weight: 700; font-size: 18px; line-height: 1.2; }
+        .shot small { display: block; font-weight: 400; font-size: 12px; opacity: .85; margin-top: 6px; }
+        .shot:nth-child(1) { background: linear-gradient(160deg, #3a86ff, #1e3a8a); }
+        .shot:nth-child(2) { background: linear-gradient(160deg, #a855f7, #4c1d95); }
+        .shot:nth-child(3) { background: linear-gradient(160deg, #22d3ee, #0e7490); }
+        .shot:nth-child(4) { background: linear-gradient(160deg, #f59e0b, #b45309); }
+        .shot .emoji { font-size: 42px; margin-bottom: auto; }
+        h2 { font-size: 20px; font-weight: 500; margin-bottom: 12px; }
+        .desc { color: #3c4043; line-height: 1.6; font-size: 15px; max-width: 760px; }
+        .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+        .tags span { border: 1px solid #dadce0; border-radius: 16px; padding: 6px 14px; font-size: 13px; color: #3c4043; }
+
+        /* ---------- Variante estilo iOS ---------- */
+        body.apple { font-family: -apple-system, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; color: #1d1d1f; }
+        body.apple .topbar { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); }
+        body.apple .store-brand { color: #1d1d1f; font-weight: 600; }
+        body.apple .back { color: #0071e3; }
+        body.apple .search { background: #f2f2f7; color: #8e8e93; border-radius: 10px; }
+        body.apple .app-icon { border-radius: 27px; }
+        body.apple .app-info h1 { font-weight: 700; }
+        body.apple .dev { color: #0071e3; }
+        body.apple .btn-get { min-width: 120px; border-radius: 999px; background: #0071e3; font-weight: 700; letter-spacing: .3px; }
+        body.apple .btn-get:hover { background: #0062c4; }
+        body.apple .btn-get.downloading { background: #9ec5f0; }
+        body.apple .bar i { background: #0071e3; }
+        body.apple .ok { color: #0071e3; }
+        body.apple .meta div { border-left-color: #d2d2d7; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="back" href="planes.html#descargar" title="Volver" aria-label="Volver">←</a>
+        <div class="store-brand" id="storeBrand"></div>
+        <div class="search">🔍 <span>Buscar apps</span></div>
+    </header>
+
+    <main class="page">
+        <section class="app-head">
+            <img class="app-icon" src="LOGO%20TECHNICAL.jpg" alt="Icono de StudentMindConnect">
+            <div class="app-info">
+                <h1>StudentMindConnect</h1>
+                <p class="dev">StudentMindConnect · Lumen</p>
+                <p class="sub">Contiene compras en la app · Educación</p>
+
+                <div class="meta">
+                    <div><strong>4.8 ★</strong><small>12 mil reseñas</small></div>
+                    <div><strong>50 mil+</strong><small>Descargas</small></div>
+                    <div><strong>38 MB</strong><small>Tamaño</small></div>
+                    <div><strong>Apto</strong><small>Para todos</small></div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn-get" id="btnGet"><i class="fill" id="btnFill"></i><span id="btnText">Descargar</span></button>
+                </div>
+
+                <div class="progress-wrap" id="progressWrap">
+                    <div class="progress-label"><span id="progressState">Descargando…</span><span id="progressPct">0%</span></div>
+                    <div class="bar"><i id="progressBar"></i></div>
+                </div>
+                <p class="ok" id="okMsg">✔ StudentMindConnect se instaló correctamente</p>
+            </div>
+        </section>
+
+        <div class="shots">
+            <div class="shot"><span class="emoji">🧠</span>Test de aprendizaje<small>Descubre cómo aprendes mejor</small></div>
+            <div class="shot"><span class="emoji">📊</span>Tu progreso<small>Métricas de tu ciclo universitario</small></div>
+            <div class="shot"><span class="emoji">✨</span>Lumen, tu tutor<small>Consejos personalizados</small></div>
+            <div class="shot"><span class="emoji">🎓</span>Programas<small>Webinars y rutas de estudio</small></div>
+        </div>
+
+        <h2>Acerca de esta app</h2>
+        <p class="desc">StudentMindConnect te acompaña durante tu vida universitaria: identifica tu estilo de aprendizaje, organiza tus estudios, sigue tu progreso y recibe recomendaciones de Lumen para rendir mejor cada ciclo. Empieza gratis y mejora tu plan cuando lo necesites.</p>
+        <div class="tags"><span>Educación</span><span>Productividad</span><span>Universitarios</span></div>
+    </main>
+
+    <script>
+        (function () {
+            var store = new URLSearchParams(location.search).get('store') === 'apple' ? 'apple' : 'play';
+            var brand = document.getElementById('storeBrand');
+
+            if (store === 'apple') {
+                document.body.classList.add('apple');
+                document.title = 'StudentMindConnect en App Store';
+                brand.innerHTML = '<svg viewBox="0 0 24 24" fill="#1d1d1f"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.38-.91-2.4-3.67ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27Z"/></svg>App Store';
+            } else {
+                document.title = 'StudentMindConnect en Google Play';
+                brand.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#00d7fe" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#ff3a44" d="M15.2 13.4l2.6 2.6L6.6 22.4l8.6-9Z"/><path fill="#00f076" d="M15.2 10.6 6.6 1.6 17.8 8l-2.6 2.6Z"/><path fill="#ffd500" d="M19.2 12c.6.4.6 1.6 0 2l-2 1.2-2.8-2.8 2.8-2.8 2 1.2Z"/></svg>Google Play';
+            }
+
+            var btn = document.getElementById('btnGet');
+            var txt = document.getElementById('btnText');
+            var fill = document.getElementById('btnFill');
+            var wrap = document.getElementById('progressWrap');
+            var bar = document.getElementById('progressBar');
+            var pct = document.getElementById('progressPct');
+            var state = document.getElementById('progressState');
+            var ok = document.getElementById('okMsg');
+            var phase = 'idle';
+            var TOTAL_MB = 38;
+
+            btn.addEventListener('click', function () {
+                if (phase === 'idle') startDownload();
+                else if (phase === 'done') location.href = 'inicio.html';
+            });
+
+            function startDownload() {
+                phase = 'downloading';
+                btn.disabled = true;
+                btn.classList.add('downloading');
+                txt.textContent = 'Pendiente…';
+                wrap.classList.add('show');
+                state.textContent = 'Pendiente…';
+
+                var p = 0;
+                setTimeout(function tick() {
+                    p = Math.min(100, p + Math.random() * 7 + 2);
+                    var shown = Math.floor(p);
+                    bar.style.width = p + '%';
+                    fill.style.width = p + '%';
+                    pct.textContent = shown + '%';
+                    state.textContent = 'Descargando… ' + (TOTAL_MB * p / 100).toFixed(1) + ' MB de ' + TOTAL_MB + ' MB';
+                    txt.textContent = shown + '%';
+
+                    if (p < 100) {
+                        setTimeout(tick, 180 + Math.random() * 220);
+                    } else {
+                        state.textContent = 'Instalando…';
+                        txt.textContent = 'Instalando…';
+                        setTimeout(finish, 1400);
+                    }
+                }, 900);
+            }
+
+            function finish() {
+                phase = 'done';
+                btn.disabled = false;
+                btn.classList.remove('downloading');
+                fill.style.width = '0';
+                txt.textContent = 'Abrir';
+                wrap.classList.remove('show');
+                ok.classList.add('show');
+            }
+        })();
+    </script>
+</body>
+</html>

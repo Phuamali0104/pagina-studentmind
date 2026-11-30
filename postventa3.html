@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentMind Connect - Tutoriales y Preguntas Frecuentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-dark: #5b0eb8;
+      --purple-main: #7b1fa2;
+      --purple-vivid: #8e24aa;
+      --purple-btn: #7e1ce6;
+      --purple-light: #f3e8ff;
+      --purple-card: #f6eeff;
+      --purple-border: #e0c7ff;
+      --green-main: #18b54a;
+      --gold: #f5b700;
+      --text-dark: #25163a;
+      --text-muted: #5e5073;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #f7f2ff 0%, #e4d9f5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: var(--text-dark);
+    }
+
+    /* Phone Shell */
+    .phone-frame {
+      width: 100%;
+      max-width: 395px;
+      height: 825px;
+      max-height: 94vh;
+      background: #ffffff;
+      border-radius: 46px;
+      box-shadow: 0 24px 60px rgba(61, 16, 117, 0.22), 0 0 0 10px #1e1b24, 0 0 0 13px #4b4458;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      height: 36px;
+      padding: 8px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1c1824;
+      background: #fff;
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .dynamic-island {
+      width: 106px;
+      height: 24px;
+      background: #0d0c10;
+      border-radius: 16px;
+      position: absolute;
+      left: 50%;
+      top: 7px;
+      transform: translateX(-50%);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      overflow: hidden;
+      background: #ffffff;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Header */
+    .app-header {
+      padding: 7px 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: #f4ebff;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #3f0e82;
+    }
+
+    .user-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .user-avatar-sm {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd4b8, #d99b78);
+      border: 1.5px solid #8e24aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #3f0e82;
+      flex-shrink: 0;
+    }
+
+    .greeting-txt {
+      font-size: 11px;
+      font-weight: 800;
+      color: #2d1d46;
+    }
+
+    .plan-badge {
+      background: linear-gradient(135deg, #8e24aa, #5a0fc8);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 2px 6px rgba(110, 20, 200, 0.3);
+    }
+
+    .plan-badge span {
+      color: #ffd54f;
+    }
+
+    .bell-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .bell-dot {
+      width: 7px;
+      height: 7px;
+      background: #ff2a5f;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      border: 1.5px solid #fff;
+    }
+
+    /* Subscreen Header */
+    .sub-header {
+      padding: 7px 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .sub-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-title-wrap h2 {
+      font-size: 19px;
+      font-weight: 900;
+      color: #5b0eb8;
+    }
+
+    /* Scroll Area */
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 14px 10px;
+      scrollbar-width: none;
+    }
+
+    .scroll-area::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Title Banner */
+    .hero-titles {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .hero-titles h1 {
+      font-size: 23px;
+      font-weight: 900;
+      color: #5b0eb8;
+      line-height: 1.1;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-titles p {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #8e24aa;
+      margin-top: 1px;
+    }
+
+    /* Mascot Row */
+    .mascot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mascot-svg-wrap {
+      width: 132px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .speech-bubble {
+      background: linear-gradient(145deg, #f3e7ff, #e8d3ff);
+      border: 1.5px solid #dcc0ff;
+      border-radius: 24px;
+      padding: 10px 12px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #341d54;
+      line-height: 1.25;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(123, 31, 162, 0.08);
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 8px 9px 8px 0;
+      border-style: solid;
+      border-color: transparent #ebd9ff transparent transparent;
+    }
+
+    /* 4 Feature Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .action-card {
+      background: #ffffff;
+      border: 1.5px solid #e6d6fa;
+      border-radius: 16px;
+      padding: 10px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      position: relative;
+      text-align: left;
+      box-shadow: 0 3px 10px rgba(91, 14, 184, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-card:hover {
+      transform: translateY(-2px);
+      border-color: #9c4dcc;
+      box-shadow: 0 6px 15px rgba(91, 14, 184, 0.14);
+    }
+
+    .action-card.tinted {
+      background: linear-gradient(145deg, #f8f1ff, #efe1ff);
+    }
+
+    .action-card.highlight-pink {
+      background: linear-gradient(145deg, #fff5fb, #f7e6ff);
+      border-color: #e4bff7;
+    }
+
+    .card-text h3 {
+      font-size: 12px;
+      font-weight: 900;
+      color: #4f129e;
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+
+    .card-text.green h3 {
+      color: #138a38;
+    }
+
+    .card-text p {
+      font-size: 9.6px;
+      font-weight: 700;
+      color: #534368;
+      line-height: 1.18;
+      padding-right: 10px;
+    }
+
+    .mini-arrow {
+      position: absolute;
+      right: 7px;
+      bottom: 7px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .mini-arrow.green { background: #1cb84b; }
+    .mini-arrow.purple { background: #7e1ce6; }
+
+    /* FAQ Banner */
+    .faq-banner {
+      background: linear-gradient(135deg, #fbf7ff 0%, #f1e3ff 100%);
+      border: 1.5px solid #e1c8ff;
+      border-radius: 18px;
+      padding: 11px 12px 0 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(102, 23, 196, 0.07);
+      overflow: hidden;
+    }
+
+    .faq-left {
+      padding-bottom: 11px;
+      flex: 1;
+    }
+
+    .faq-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .faq-title-row h3 {
+      font-size: 14px;
+      font-weight: 900;
+      color: #5b0eb8;
+    }
+
+    .faq-left p {
+      font-size: 10.3px;
+      font-weight: 700;
+      color: #463759;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .btn-purple-pill {
+      background: linear-gradient(90deg, #8e24aa, #651fff);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 8px rgba(101, 31, 255, 0.3);
+      transition: transform 0.15s;
+    }
+
+    .btn-purple-pill:hover {
+      transform: scale(1.03);
+    }
+
+    .family-art {
+      width: 98px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+
+    /* Contact Section */
+    .contact-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .contact-header h3 {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #169c40;
+      line-height: 1.1;
+    }
+
+    .contact-header p {
+      font-size: 10.3px;
+      font-weight: 700;
+      color: #4f4163;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+
+    .contact-btn {
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1.5px solid;
+      transition: transform 0.15s;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-btn.wa {
+      background: #e9f9ee;
+      border-color: #b7ebc7;
+      color: #118235;
+    }
+
+    .contact-btn.mail {
+      background: #f4ebff;
+      border-color: #dec4ff;
+      color: #5b0eb8;
+    }
+
+    .contact-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.2px;
+      font-weight: 900;
+      line-height: 1.12;
+      text-align: left;
+    }
+
+    .contact-sub {
+      display: block;
+      font-size: 7.8px;
+      font-weight: 700;
+      color: #5b4973;
+      margin-top: 1px;
+    }
+
+    .footer-motto {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #47395c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding-top: 1px;
+    }
+
+    /* =========================================================
+       SCREEN 2: TUTORIALES EN VIDEO
+       ========================================================= */
+    .sub-hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .sub-hero-desc {
+      font-size: 12.2px;
+      font-weight: 800;
+      color: #4e1599;
+      line-height: 1.28;
+    }
+
+    .search-pill-box {
+      background: #f8f4ff;
+      border: 1.5px solid #dfc8ff;
+      border-radius: 999px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+
+    .search-pill-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #2d1b49;
+    }
+
+    .section-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #5b0eb8;
+      margin-bottom: 8px;
+    }
+
+    .featured-video-card {
+      background: linear-gradient(135deg, #f7eeff 0%, #ebd8ff 100%);
+      border: 1.5px solid #dcbfff;
+      border-radius: 18px;
+      padding: 9px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(91, 14, 184, 0.08);
+      transition: transform 0.15s;
+    }
+
+    .featured-video-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .video-thumb-lg {
+      width: 144px;
+      height: 82px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #e5ccff, #cba3ff);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .play-circle-lg {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(45, 19, 82, 0.75);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+    }
+
+    .duration-tag {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(32, 13, 61, 0.85);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+
+    .featured-info h4 {
+      font-size: 12.2px;
+      font-weight: 900;
+      color: #3f0e82;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #e6f8ec;
+      color: #138a38;
+      font-size: 9.8px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .tutorials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .tut-card {
+      background: #f9f4ff;
+      border: 1.5px solid #e4ceff;
+      border-radius: 14px;
+      padding: 7px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .tut-card:hover {
+      transform: translateY(-2px);
+      border-color: #8e24aa;
+      background: #f1e3ff;
+    }
+
+    .tut-thumb {
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #efe0ff, #e0c4ff);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+
+    .tut-time {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      background: rgba(38, 16, 71, 0.8);
+      color: #fff;
+      font-size: 8.2px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 5px;
+    }
+
+    .tut-card span {
+      font-size: 10.2px;
+      font-weight: 900;
+      color: #2f1a4d;
+      line-height: 1.15;
+    }
+
+    .suggest-banner {
+      background: linear-gradient(135deg, #f5eaff, #ead6ff);
+      border: 1.5px solid #dcbfff;
+      border-radius: 16px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .suggest-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .suggest-left h5 {
+      font-size: 11px;
+      font-weight: 900;
+      color: #4f129e;
+      line-height: 1.15;
+    }
+
+    .suggest-left p {
+      font-size: 9.2px;
+      font-weight: 700;
+      color: #56456e;
+      line-height: 1.15;
+    }
+
+    .btn-gold-pill {
+      background: linear-gradient(135deg, #ffd54f, #ffb300);
+      color: #361366;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(255, 179, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       SCREEN 3: PREGUNTAS FRECUENTES
+       ========================================================= */
+    .faq-hero-desc h4 {
+      font-size: 12.8px;
+      font-weight: 900;
+      color: #4f129e;
+      margin-bottom: 2px;
+    }
+
+    .faq-hero-desc p {
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #4e3f66;
+      line-height: 1.24;
+    }
+
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+
+    .cat-tab {
+      background: #f7f0ff;
+      border: 1.5px solid #e2caff;
+      border-radius: 13px;
+      padding: 6px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 8.8px;
+      font-weight: 800;
+      color: #473661;
+      line-height: 1.1;
+      transition: all 0.15s;
+    }
+
+    .cat-tab.active {
+      background: linear-gradient(145deg, #9c27b0, #651fff);
+      border-color: #651fff;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(101, 31, 255, 0.28);
+    }
+
+    .faq-accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .acc-item {
+      background: #f9f5ff;
+      border: 1.5px solid #e5d2ff;
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .acc-header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.4px;
+      font-weight: 800;
+      color: #2b1847;
+    }
+
+    .q-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9c27b0, #651fff);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .acc-chevron {
+      color: #7e1ce6;
+      font-weight: 900;
+      font-size: 13px;
+      transition: transform 0.2s;
+    }
+
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 12px 9px 38px;
+      font-size: 10.8px;
+      font-weight: 600;
+      color: #54446b;
+      line-height: 1.32;
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
+    }
+
+    .faq-bottom-box {
+      background: #f6eeff;
+      border: 1.5px solid #e0c7ff;
+      border-radius: 16px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .faq-bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .faq-bottom-left h5 {
+      font-size: 10.8px;
+      font-weight: 900;
+      color: #4f129e;
+      line-height: 1.15;
+    }
+
+    .faq-bottom-left p {
+      font-size: 9px;
+      font-weight: 700;
+      color: #56456e;
+    }
+
+    .mini-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-ch-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 9.2px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-ch-btn.wa {
+      background: #18b54a;
+      color: #fff;
+    }
+
+    .mini-ch-btn.mail {
+      background: #ffffff;
+      border: 1px solid #d5b6ff;
+      color: #5b0eb8;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      height: 62px;
+      background: #ffffff;
+      border-top: 1.5px solid #efe4ff;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      padding: 2px 4px 5px;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: #6d5f82;
+      font-family: inherit;
+      font-size: 9.2px;
+      font-weight: 800;
+      padding: 3px 1px;
+    }
+
+    .nav-item.active {
+      color: #7e1ce6;
+    }
+
+    .nav-item.green-icon {
+      color: #16a34a;
+    }
+
+    .lumen-tab-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff7e6;
+      border: 2px solid #8e24aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -8px;
+      box-shadow: 0 3px 8px rgba(126, 28, 230, 0.22);
+    }
+
+    /* Home Indicator */
+    .home-indicator {
+      height: 13px;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .home-indicator span {
+      width: 124px;
+      height: 4px;
+      background: #1d1a22;
+      border-radius: 999px;
+    }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(31, 14, 58, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 14px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 12px 35px rgba(31, 14, 58, 0.3);
+      max-height: 75%;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 900;
+      color: #5b0eb8;
+    }
+
+    .close-modal {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #f2e6ff;
+      color: #5b0eb8;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #2b144d;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 15px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="dynamic-island"></div>
+    <div class="status-icons">
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+        <rect x="0" y="7" width="2.5" height="4" rx="0.8" fill="#1c1824"/>
+        <rect x="4" y="5" width="2.5" height="6" rx="0.8" fill="#1c1824"/>
+        <rect x="8" y="2.5" width="2.5" height="8.5" rx="0.8" fill="#1c1824"/>
+        <rect x="12" y="0" width="2.5" height="11" rx="0.8" fill="#1c1824"/>
+      </svg>
+      <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
+        <path d="M7 10.5C7.8 10.5 8.5 9.8 8.5 9C8.5 8.2 7.8 7.5 7 7.5C6.2 7.5 5.5 8.2 5.5 9C5.5 9.8 6.2 10.5 7 10.5Z" fill="#1c1824"/>
+        <path d="M3.6 6.7C5.5 5.1 8.5 5.1 10.4 6.7" stroke="#1c1824" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M1.2 4.1C4.5 1.4 9.5 1.4 12.8 4.1" stroke="#1c1824" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <svg width="21" height="11" viewBox="0 0 21 11" fill="none">
+        <rect x="0.7" y="0.7" width="17.6" height="9.6" rx="2.5" stroke="#1c1824" stroke-width="1.2"/>
+        <rect x="2.5" y="2.5" width="14" height="6" rx="1.2" fill="#1c1824"/>
+        <path d="M19.5 3.7V7.3" stroke="#1c1824" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">Acción completada</div>
+
+  <!-- =========================================================
+       PANTALLA 1: SISTEMA DE AYUDA (HOME)
+       ========================================================= -->
+  <section id="screen-home" class="screen active">
+    <header class="app-header">
+      <div class="brand-group">
+        <button class="icon-btn" onclick="location.href='inicio.html#dashboard'" aria-label="Menú">
+          <svg width="19" height="15" viewBox="0 0 19 15" fill="none">
+            <path d="M1.5 2H17.5M1.5 7.5H17.5M1.5 13H17.5" stroke="#3f0e82" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="34" r="24" fill="#d8829d"/>
+          <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+          <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+          <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+          <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+          <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+        </svg>
+        <div class="brand-title">StudentMind<br>Connect</div>
+      </div>
+
+      <div class="user-pill-group">
+        <div class="user-avatar-sm">M</div>
+        <span class="greeting-txt">¡Hola, María!</span>
+        <span class="plan-badge"><span>👑</span> Élite</span>
+        <button class="icon-btn bell-wrap" onclick="showToast('No tienes notificaciones nuevas')" aria-label="Notificaciones">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="#3f0e82" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+          <span class="bell-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="scroll-area">
+      <div class="hero-titles">
+        <h1>Sistema de Ayuda</h1>
+        <p>Estamos aquí para ti</p>
+      </div>
+
+      <!-- Mascot + Speech Bubble -->
+      <div class="mascot-row">
+        <div class="mascot-svg-wrap">
+          <!-- Pink Owl Lumen with Cap & Laptop -->
+          <svg width="130" height="112" viewBox="0 0 200 170" fill="none">
+            <path d="M24 28L28 38L38 42L28 46L24 56L20 46L10 42L20 38Z" fill="#ffd54f"/>
+            <path d="M148 24L150 30L156 32L150 34L148 40L146 34L140 32L146 30Z" fill="#ffd54f"/>
+            <ellipse cx="76" cy="110" rx="46" ry="42" fill="#e58ca8"/>
+            <ellipse cx="76" cy="117" rx="33" ry="29" fill="#ffe6ee"/>
+            <ellipse cx="76" cy="68" rx="48" ry="39" fill="#d97594"/>
+            <circle cx="57" cy="68" r="22" fill="#fff8e1"/>
+            <circle cx="95" cy="68" r="22" fill="#fff8e1"/>
+            <!-- Heart Left Eye -->
+            <path d="M57 77C57 77 45 69 45 61C45 57 48 54 52 54C55 54 57 56 57 58C57 56 59 54 62 54C66 54 69 57 69 61C69 69 57 77 57 77Z" fill="#e91e63"/>
+            <circle cx="95" cy="68" r="13" fill="#23103a"/>
+            <circle cx="91" cy="63" r="4.5" fill="#ffffff"/>
+            <path d="M71 75L76 84L81 75Z" fill="#ffb300"/>
+            <!-- Purple Cap -->
+            <path d="M43 40C47 19 103 17 111 39Z" fill="#9575cd"/>
+            <path d="M73 36C94 33 121 38 127 44C113 47 87 45 73 41Z" fill="#b39ddb"/>
+            <ellipse cx="55" cy="152" rx="11" ry="5" fill="#ff9800"/>
+            <ellipse cx="92" cy="152" rx="11" ry="5" fill="#ff9800"/>
+            <!-- Laptop -->
+            <path d="M96 105L162 96L152 142L86 149Z" fill="#8e24aa" stroke="#4a148c" stroke-width="3"/>
+            <circle cx="125" cy="121" r="7" fill="#e1bee7"/>
+            <path d="M72 147H152L144 153H66Z" fill="#ba68c8"/>
+          </svg>
+        </div>
+
+        <div class="speech-bubble">
+          <strong>¿Necesitas ayuda?</strong><br>
+          Encuentra guías, tutoriales y respuestas rápidas aquí.
+        </div>
+      </div>
+
+      <!-- 4 Feature Cards -->
+      <div class="cards-grid">
+        <!-- Card 1: Chat con Lumen -->
+        <button class="action-card" onclick="openModal('lumen-chat')">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" style="flex-shrink:0">
+            <circle cx="32" cy="34" r="24" fill="#d97594"/>
+            <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+            <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+          <div class="card-text green">
+            <h3>Chat con Lumen</h3>
+            <p>Pregunta lo que necesites.</p>
+          </div>
+          <span class="mini-arrow green">›</span>
+        </button>
+
+        <!-- Card 2: Centro de Ayuda -->
+        <button class="action-card tinted" onclick="showToast('Abriendo Centro de Ayuda y Guías')">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" style="flex-shrink:0">
+            <rect x="6" y="4" width="36" height="40" rx="8" fill="#8e24aa"/>
+            <rect x="10" y="8" width="28" height="32" rx="5" fill="#ab47bc"/>
+            <text x="24" y="31" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">?</text>
+          </svg>
+          <div class="card-text">
+            <h3>Centro de Ayuda</h3>
+            <p>Resuelve tus dudas con nuestras guías y preguntas frecuentes.</p>
+          </div>
+        </button>
+
+        <!-- Card 3: Tutoriales en Video (Opens Screen 2) -->
+        <button class="action-card highlight-pink" onclick="navigateTo('tutorials')">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" style="flex-shrink:0">
+            <circle cx="32" cy="34" r="24" fill="#d97594"/>
+            <circle cx="23" cy="33" r="9" fill="#fff"/>
+            <circle cx="41" cy="33" r="9" fill="#fff"/>
+            <circle cx="24" cy="33" r="4" fill="#231238"/>
+            <circle cx="40" cy="33" r="4" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+          <div class="card-text">
+            <h3>Tutoriales en Video</h3>
+            <p>Aprende a paso a paso las funcionalidades.</p>
+          </div>
+        </button>
+
+        <!-- Card 4: Soporte Personalizado -->
+        <button class="action-card" onclick="location.href='postventa2.html'">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none" style="flex-shrink:0">
+            <circle cx="24" cy="24" r="21" fill="#f3e5f5"/>
+            <circle cx="24" cy="19" r="8" fill="#ffccbc"/>
+            <path d="M15 19C15 11 33 11 33 19" stroke="#4a148c" stroke-width="3.5"/>
+            <path d="M11 40C13 31 35 31 37 40" fill="#8e24aa"/>
+            <path d="M14 19V24M34 19V24L28 27" stroke="#ff9800" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="card-text">
+            <h3>Soporte Personalizado</h3>
+            <p>¿Aún necesitas ayuda? Escríbenos y te ayudamos de inmediato.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- FAQ Banner (Opens Screen 3) -->
+      <div class="faq-banner">
+        <div class="faq-left">
+          <div class="faq-title-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.5 1.5 2.4h4.6c.2-.9.8-1.8 1.5-2.4A6 6 0 0 0 12 3Z" fill="#ffd54f" stroke="#f57f17" stroke-width="1.6"/>
+            </svg>
+            <h3>Preguntas Frecuentes</h3>
+          </div>
+          <p>Consulta las dudas más comunes sobre la app, sus funciones y servicios.</p>
+          <button class="btn-purple-pill" onclick="navigateTo('faq')">Ver preguntas frecuentes ›</button>
+        </div>
+
+        <div class="family-art">
+          <svg width="96" height="92" viewBox="0 0 110 105" fill="none">
+            <!-- Mom -->
+            <path d="M35 35C34 16 70 16 69 35C71 49 74 62 70 68H34C30 62 33 49 35 35Z" fill="#3e2723"/>
+            <circle cx="52" cy="35" r="13" fill="#f5c6a5"/>
+            <circle cx="48" cy="34" r="1.6" fill="#2b192e"/>
+            <circle cx="56" cy="34" r="1.6" fill="#2b192e"/>
+            <path d="M48 40Q52 44 56 40" stroke="#b5485d" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M24 105C26 72 78 72 80 105Z" fill="#f48fb1"/>
+            <!-- Child -->
+            <circle cx="82" cy="56" r="10" fill="#f5c6a5"/>
+            <path d="M72 55C72 44 92 44 92 55Z" fill="#4e342e"/>
+            <path d="M66 105C68 82 96 82 98 105Z" fill="#81d4fa"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="contact-header">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="16" fill="#18b54a"/>
+          <path d="M10 16C10 12.5 13.6 10 18 10C22.4 10 26 12.5 26 16C26 19.5 22.4 22 18 22H13L10 25V16Z" fill="#fff"/>
+        </svg>
+        <div>
+          <h3>Contáctanos</h3>
+          <p>Elige tu canal de atención y te responderemos.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <button class="contact-btn wa" onclick="showToast('Abriendo chat directo en WhatsApp...')">
+          <div class="contact-btn-left">
+            <svg width="25" height="25" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="14" fill="#18b54a"/>
+              <path d="M11.5 10.5C12.2 10.5 13 12.2 13.2 12.7C13.4 13.2 12.6 13.9 12.4 14.3C13.2 15.8 14.5 17 16 17.8C16.4 17.6 17.1 16.8 17.6 17C18.1 17.2 19.8 18 19.8 18.7C19.8 19.6 18.9 20.6 17.8 20.6C14.3 20.6 9.8 16.1 9.8 12.5C9.8 11.4 10.7 10.5 11.5 10.5Z" fill="#fff"/>
+            </svg>
+            <span>WhatsApp</span>
+          </div>
+          <span class="mini-arrow green" style="position:static">›</span>
+        </button>
+
+        <button class="contact-btn mail" onclick="showToast('Redactando correo a soporte@studentmindconnect.com')">
+          <div class="contact-btn-left">
+            <svg width="25" height="25" viewBox="0 0 32 32" fill="none">
+              <rect x="3" y="6" width="26" height="20" rx="5" fill="#7e1ce6"/>
+              <path d="M5 9L16 17L27 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <span>Correo electrónico</span>
+              <span class="contact-sub">soporte@studentmindconnect.com</span>
+            </div>
+          </div>
+          <span class="mini-arrow purple" style="position:static">›</span>
+        </button>
+      </div>
+
+      <div class="footer-motto">
+        <span>💚</span> Juntos hacemos grandes cambios <span>🤍</span>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item green-icon" onclick="location.href='inicio.html#dashboard'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#18b54a"><path d="M12 3L3 10h3v10h5v-6h2v6h5V10h3L12 3z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-item" onclick="location.href='inicio.html#planes'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 17h16v2H4v-2zm1-3l-2-7 5 3 4-5 4 5 5-3-2 7H5z"/></svg>
+        <span>Mis Planes</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/microretos.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 4h16l1 5H3l1-5zm0 7h16v9H4v-9z"/></svg>
+        <span>Marketplace</span>
+      </button>
+      <button class="nav-item active" onclick="navigateTo('home')">
+        <div class="lumen-tab-badge">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="24" fill="#d97594"/>
+            <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+            <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+        </div>
+        <span>Lumen</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/comunidad.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        <span>Comunidad</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/progreso.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+        <span>Logros</span>
+      </button>
+    </nav>
+    <div class="home-indicator"><span></span></div>
+  </section>
+
+  <!-- =========================================================
+       PANTALLA 2: TUTORIALES EN VIDEO
+       ========================================================= -->
+  <section id="screen-tutorials" class="screen">
+    <header class="sub-header">
+      <div class="sub-title-wrap">
+        <button class="icon-btn" onclick="navigateTo('home')" aria-label="Volver">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="#3f0e82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="34" r="24" fill="#d97594"/>
+          <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+          <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+          <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+          <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+          <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+        </svg>
+        <h2>Tutoriales en Video</h2>
+      </div>
+
+      <button class="icon-btn bell-wrap" onclick="showToast('Notificaciones al día')" aria-label="Notificaciones">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="#3f0e82" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+        <span class="bell-dot"></span>
+      </button>
+    </header>
+
+    <div class="scroll-area">
+      <!-- Mascot with Headphones + Text -->
+      <div class="sub-hero-row">
+        <svg width="112" height="90" viewBox="0 0 180 145" fill="none" style="flex-shrink:0">
+          <ellipse cx="68" cy="95" rx="40" ry="36" fill="#e58ca8"/>
+          <ellipse cx="68" cy="100" rx="28" ry="25" fill="#ffe6ee"/>
+          <ellipse cx="68" cy="58" rx="42" ry="34" fill="#d97594"/>
+          <!-- Headphones -->
+          <path d="M23 56C23 22 113 22 113 56" stroke="#6a1b9a" stroke-width="6"/>
+          <rect x="17" y="45" width="11" height="22" rx="5" fill="#8e24aa"/>
+          <rect x="108" y="45" width="11" height="22" rx="5" fill="#8e24aa"/>
+          <circle cx="52" cy="58" r="18" fill="#fff8e1"/>
+          <circle cx="84" cy="58" r="18" fill="#fff8e1"/>
+          <!-- Heart Left Eye -->
+          <path d="M52 65C52 65 42 58 42 52C42 49 44 46 48 46C50 46 52 48 52 50C52 48 54 46 56 46C60 46 62 49 62 52C62 58 52 65 52 65Z" fill="#e91e63"/>
+          <circle cx="84" cy="58" r="11" fill="#23103a"/>
+          <circle cx="81" cy="54" r="3.8" fill="#fff"/>
+          <path d="M64 64L68 72L72 64Z" fill="#ffb300"/>
+          <!-- Laptop -->
+          <path d="M84 90L142 82L134 122L76 128Z" fill="#8e24aa" stroke="#4a148c" stroke-width="2.5"/>
+          <circle cx="109" cy="104" r="6" fill="#e1bee7"/>
+        </svg>
+
+        <div class="sub-hero-desc">
+          Aprende paso a paso cómo aprovechar todas las funciones de StudentMind Connect.
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-pill-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="#7e1ce6" stroke-width="2.4"/>
+          <path d="M20 20l-3.5-3.5" stroke="#7e1ce6" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <input id="tut-search" type="text" placeholder="Buscar tutorial (ej. Plan, Retos, Calendario...)" oninput="filterTutorials()" />
+      </div>
+
+      <!-- Tutoriales Destacados -->
+      <div class="section-title-bar">
+        <svg width="20" height="18" viewBox="0 0 24 20" fill="#7e1ce6">
+          <rect x="1" y="1" width="22" height="18" rx="5"/>
+          <polygon points="10,6 10,14 16,10" fill="#fff"/>
+        </svg>
+        <span>Tutoriales Destacados</span>
+      </div>
+
+      <div class="featured-video-card" onclick="playVideoModal('¡Comienza aquí! Conoce StudentMind Connect', '03:12', 'Descubre el recorrido completo por tu panel principal, cómo interactuar con Lumen IA y cómo activar tus metas académicas.')">
+        <div class="video-thumb-lg">
+          <svg width="74" height="74" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="54" r="34" fill="#d97594"/>
+            <circle cx="38" cy="50" r="14" fill="#fff"/>
+            <circle cx="62" cy="50" r="14" fill="#fff"/>
+            <path d="M38 56C38 56 30 50 30 45C30 42 32 40 35 40C37 40 38 42 38 43C38 42 39 40 41 40C44 40 46 42 46 45C46 50 38 56 38 56Z" fill="#e91e63"/>
+            <circle cx="62" cy="50" r="8" fill="#23103a"/>
+            <path d="M47 58L50 64L53 58Z" fill="#ffb300"/>
+          </svg>
+          <div class="play-circle-lg">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="#fff"><polygon points="4,2 14,8 4,14"/></svg>
+          </div>
+          <span class="duration-tag">3:12</span>
+        </div>
+        <div class="featured-info">
+          <h4>¡Comienza aquí!<br>Conoce StudentMind Connect</h4>
+          <span class="rec-badge">✔ Video recomendado</span>
+        </div>
+      </div>
+
+      <!-- Todos los Tutoriales -->
+      <div class="section-title-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#7e1ce6">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <path d="M7 9h10M7 13h10M7 17h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Todos los Tutoriales</span>
+      </div>
+
+      <div id="tutorials-grid" class="tutorials-grid">
+        <div class="tut-card" data-tut="1. cómo crear mi plan de estudio" onclick="playVideoModal('1. Cómo crear mi plan de estudio', '02:45', 'Aprende a definir tus materias, fechas de examen y bloques diarios de estudio asistidos por IA.')">
+          <div class="tut-thumb">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <rect x="7" y="5" width="22" height="26" rx="4" fill="#9c27b0"/>
+              <path d="M12 13h12M12 18h12M12 23h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span class="tut-time">2:45</span>
+          </div>
+          <span>1. Cómo crear mi plan de estudio</span>
+        </div>
+
+        <div class="tut-card" data-tut="2. usar el calendario" onclick="playVideoModal('2. Usar el calendario', '03:08', 'Sincroniza tus clases y activa recordatorios automáticos para no olvidar ninguna entrega.')">
+          <div class="tut-thumb">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <rect x="6" y="7" width="24" height="23" rx="5" fill="#29b6f6"/>
+              <rect x="6" y="7" width="24" height="7" rx="3" fill="#0288d1"/>
+              <circle cx="18" cy="21" r="4" fill="#fff"/>
+            </svg>
+            <span class="tut-time">3:08</span>
+          </div>
+          <span>2. Usar el calendario</span>
+        </div>
+
+        <div class="tut-card" data-tut="3. unirme a retos y ganar puntos" onclick="playVideoModal('3. Unirme a retos y ganar puntos', '02:37', 'Participa en retos semanales de concentración y canjea tus puntos en el Marketplace.')">
+          <div class="tut-thumb">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <rect x="5" y="8" width="26" height="20" rx="5" fill="#ffb300"/>
+              <polygon points="15,13 15,23 23,18" fill="#fff"/>
+            </svg>
+            <span class="tut-time">2:37</span>
+          </div>
+          <span>3. Unirme a retos y ganar puntos</span>
+        </div>
+
+        <div class="tut-card" data-tut="4. gestionar mis hábitos" onclick="playVideoModal('4. Gestionar mis hábitos', '02:29', 'Crea rutinas saludables de descanso, lectura y repaso espaciado.')">
+          <div class="tut-thumb">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="20" r="10" fill="#ec407a"/>
+              <path d="M18 10C19 6 23 6 24 8" stroke="#43a047" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="tut-time">2:29</span>
+          </div>
+          <span>4. Gestionar mis hábitos</span>
+        </div>
+
+        <div class="tut-card" data-tut="5. invitar amigos y referidos" onclick="playVideoModal('5. Invitar amigos y referidos', '02:07', 'Comparte tu enlace de invitación y obtén días adicionales de Plan Élite.')">
+          <div class="tut-thumb">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <circle cx="14" cy="14" r="5" fill="#7e1ce6"/>
+              <circle cx="23" cy="15" r="4" fill="#ab47bc"/>
+              <path d="M7 27C8 21 20 21 21 27" fill="#7e1ce6"/>
+              <path d="M19 27C20 22 28 22 29 27" fill="#ab47bc"/>
+            </svg>
+            <span class="tut-time">2:07</span>
+          </div>
+          <span>5. Invitar amigos y referidos</span>
+        </div>
+
+        <div class="tut-card" data-tut="6. renovar o cambiar mi plan" onclick="playVideoModal('6. Renovar o cambiar mi plan', '02:15', 'Administra tu suscripción, métodos de pago y beneficios exclusivos de tu cuenta.')">
+          <div class="tut-thumb">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <path d="M7 25h22v3H7v-3zm1-4L6 11l6 4 6-7 6 7 6-4-2 10H8z" fill="#ffb300"/>
+            </svg>
+            <span class="tut-time">2:15</span>
+          </div>
+          <span>6. Renovar o cambiar mi plan</span>
+        </div>
+      </div>
+
+      <!-- Suggest Tutorial Banner -->
+      <div class="suggest-banner">
+        <div class="suggest-left">
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none" style="flex-shrink:0">
+            <circle cx="32" cy="34" r="24" fill="#d97594"/>
+            <circle cx="23" cy="33" r="9" fill="#fff"/>
+            <circle cx="41" cy="33" r="9" fill="#fff"/>
+            <circle cx="24" cy="33" r="4" fill="#231238"/>
+            <circle cx="40" cy="33" r="4" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+          <div>
+            <h5>¿Qué más quieres aprender?</h5>
+            <p>Dinos qué tutorial te gustaría ver.</p>
+          </div>
+        </div>
+        <button class="btn-gold-pill" onclick="openSuggestModal()">Sugerir tutorial ›</button>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item green-icon" onclick="location.href='inicio.html#dashboard'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#18b54a"><path d="M12 3L3 10h3v10h5v-6h2v6h5V10h3L12 3z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-item" onclick="location.href='inicio.html#planes'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 17h16v2H4v-2zm1-3l-2-7 5 3 4-5 4 5 5-3-2 7H5z"/></svg>
+        <span>Mis Planes</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/microretos.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 4h16l1 5H3l1-5zm0 7h16v9H4v-9z"/></svg>
+        <span>Marketplace</span>
+      </button>
+      <button class="nav-item active" onclick="navigateTo('home')">
+        <div class="lumen-tab-badge">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="24" fill="#d97594"/>
+            <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+            <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+        </div>
+        <span>Lumen</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/comunidad.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        <span>Comunidad</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/progreso.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+        <span>Logros</span>
+      </button>
+    </nav>
+    <div class="home-indicator"><span></span></div>
+  </section>
+
+  <!-- =========================================================
+       PANTALLA 3: PREGUNTAS FRECUENTES
+       ========================================================= -->
+  <section id="screen-faq" class="screen">
+    <header class="sub-header">
+      <div class="sub-title-wrap">
+        <button class="icon-btn" onclick="navigateTo('home')" aria-label="Volver">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="#3f0e82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2>Preguntas Frecuentes</h2>
+      </div>
+
+      <button class="icon-btn bell-wrap" onclick="showToast('Notificaciones al día')" aria-label="Notificaciones">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="#3f0e82" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+        <span class="bell-dot"></span>
+      </button>
+    </header>
+
+    <div class="scroll-area">
+      <!-- Owl with Checklist + Text -->
+      <div class="sub-hero-row">
+        <svg width="108" height="86" viewBox="0 0 175 140" fill="none" style="flex-shrink:0">
+          <ellipse cx="62" cy="90" rx="38" ry="34" fill="#e58ca8"/>
+          <ellipse cx="62" cy="95" rx="26" ry="23" fill="#ffe6ee"/>
+          <ellipse cx="62" cy="54" rx="40" ry="32" fill="#d97594"/>
+          <circle cx="47" cy="54" r="17" fill="#fff8e1"/>
+          <circle cx="77" cy="54" r="17" fill="#fff8e1"/>
+          <path d="M47 61C47 61 38 55 38 49C38 46 40 44 43 44C45 44 47 46 47 47C47 46 49 44 51 44C54 44 56 46 56 49C56 55 47 61 47 61Z" fill="#e91e63"/>
+          <circle cx="77" cy="54" r="10" fill="#23103a"/>
+          <circle cx="74" cy="50" r="3.5" fill="#fff"/>
+          <path d="M58 60L62 67L66 60Z" fill="#ffb300"/>
+          <!-- Checklist Clipboard -->
+          <rect x="96" y="45" width="54" height="72" rx="10" fill="#8e24aa"/>
+          <rect x="103" y="53" width="40" height="56" rx="6" fill="#ffffff"/>
+          <rect x="115" y="40" width="16" height="9" rx="4" fill="#ba68c8"/>
+          <rect x="108" y="62" width="10" height="10" rx="2" fill="#43a047"/>
+          <path d="M122 67h16" stroke="#7e1ce6" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="108" y="78" width="10" height="10" rx="2" fill="#43a047"/>
+          <path d="M122 83h16" stroke="#7e1ce6" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="108" y="94" width="10" height="10" rx="2" fill="#ce93d8"/>
+          <path d="M122 99h14" stroke="#7e1ce6" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <div class="faq-hero-desc">
+          <h4>Resuelve tus dudas de manera rápida</h4>
+          <p>Encuentra aquí las respuestas a las consultas más comunes sobre StudentMind Connect.</p>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-pill-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="#7e1ce6" stroke-width="2.4"/>
+          <path d="M20 20l-3.5-3.5" stroke="#7e1ce6" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <input id="faq-search" type="text" placeholder="Buscar una pregunta (ej. registro, plan, retos...)" oninput="filterFaqs()" />
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="cat-tabs">
+        <button class="cat-tab active" onclick="selectFaqCat('all', this)">
+          <span>⭐</span>
+          <span>Todas</span>
+        </button>
+        <button class="cat-tab" onclick="selectFaqCat('registro', this)">
+          <span>👤</span>
+          <span>Registro y cuenta</span>
+        </button>
+        <button class="cat-tab" onclick="selectFaqCat('planes', this)">
+          <span>👑</span>
+          <span>Planes y pagos</span>
+        </button>
+        <button class="cat-tab" onclick="selectFaqCat('estudio', this)">
+          <span>📅</span>
+          <span>Estudio y hábitos</span>
+        </button>
+        <button class="cat-tab" onclick="selectFaqCat('retos', this)">
+          <span>🎮</span>
+          <span>Retos y gamificación</span>
+        </button>
+      </div>
+
+      <!-- Preguntas más consultadas -->
+      <div class="section-title-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffb300">
+          <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/>
+        </svg>
+        <span>Preguntas más consultadas</span>
+      </div>
+
+      <div id="faq-accordion-list" class="faq-accordion-list">
+        <div class="acc-item" data-cat="registro">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            <span class="acc-left"><span class="q-circle">?</span> ¿Cómo me registro en la app?</span>
+            <span class="acc-chevron">⌄</span>
+          </button>
+          <div class="acc-body">Descarga StudentMind Connect, pulsa en "Crear cuenta" e ingresa tu correo institucional o personal para activar tu perfil académico.</div>
+        </div>
+
+        <div class="acc-item" data-cat="planes">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            <span class="acc-left"><span class="q-circle">?</span> ¿Qué incluye mi plan PRO o ELITE?</span>
+            <span class="acc-chevron">⌄</span>
+          </button>
+          <div class="acc-body">El plan ELITE te ofrece consultas ilimitadas con Lumen IA, planes de estudio adaptativos, sincronización de calendarios y soporte prioritario 24/7.</div>
+        </div>
+
+        <div class="acc-item" data-cat="planes">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            <span class="acc-left"><span class="q-circle">?</span> ¿Cómo cambio o renuevo mi plan?</span>
+            <span class="acc-chevron">⌄</span>
+          </button>
+          <div class="acc-body">Ve a la pestaña "Mis Planes" en la barra inferior y selecciona "Administrar suscripción" para cambiar de modalidad o renovar.</div>
+        </div>
+
+        <div class="acc-item" data-cat="retos">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            <span class="acc-left"><span class="q-circle">?</span> ¿Cómo funcionan los retos y los puntos?</span>
+            <span class="acc-chevron">⌄</span>
+          </button>
+          <div class="acc-body">Cada sesión de estudio completada y cada racha diaria suma puntos que puedes canjear por recompensas en el Marketplace.</div>
+        </div>
+
+        <div class="acc-item" data-cat="registro">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            <span class="acc-left"><span class="q-circle">?</span> ¿Puedo usar la app en más de un dispositivo?</span>
+            <span class="acc-chevron">⌄</span>
+          </button>
+          <div class="acc-body">Sí, inicia sesión con la misma cuenta en tu smartphone, tablet o computadora y todo tu progreso se sincronizará en la nube.</div>
+        </div>
+
+        <div class="acc-item" data-cat="estudio">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            <span class="acc-left"><span class="q-circle">?</span> ¿Cómo sincronizo mi calendario de estudios?</span>
+            <span class="acc-chevron">⌄</span>
+          </button>
+          <div class="acc-body">Ingresa a Perfil > Ajustes > Integraciones y vincula tu Google Calendar o Apple Calendar en un toque.</div>
+        </div>
+
+        <div class="acc-item" data-cat="estudio">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            <span class="acc-left"><span class="q-circle">?</span> ¿Qué hago si tengo un problema con la app?</span>
+            <span class="acc-chevron">⌄</span>
+          </button>
+          <div class="acc-body">Contáctanos desde "Soporte Personalizado" o envíanos un mensaje por WhatsApp y nuestro equipo técnico te atenderá de inmediato.</div>
+        </div>
+      </div>
+
+      <!-- Bottom Contact Box -->
+      <div class="faq-bottom-box">
+        <div class="faq-bottom-left">
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none" style="flex-shrink:0">
+            <circle cx="32" cy="34" r="24" fill="#d97594"/>
+            <circle cx="23" cy="33" r="9" fill="#fff"/>
+            <circle cx="41" cy="33" r="9" fill="#fff"/>
+            <circle cx="24" cy="33" r="4" fill="#231238"/>
+            <circle cx="40" cy="33" r="4" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+          <div>
+            <h5>¿No encontraste la respuesta?</h5>
+            <p>Escríbenos y te ayudamos.</p>
+          </div>
+        </div>
+        <div class="mini-channels">
+          <button class="mini-ch-btn wa" onclick="showToast('Abriendo chat directo en WhatsApp...')">💬 WhatsApp</button>
+          <button class="mini-ch-btn mail" onclick="showToast('Abriendo correo electrónico...')">✉️ Correo electrónico</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item green-icon" onclick="location.href='inicio.html#dashboard'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#18b54a"><path d="M12 3L3 10h3v10h5v-6h2v6h5V10h3L12 3z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-item" onclick="location.href='inicio.html#planes'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 17h16v2H4v-2zm1-3l-2-7 5 3 4-5 4 5 5-3-2 7H5z"/></svg>
+        <span>Mis Planes</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/microretos.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 4h16l1 5H3l1-5zm0 7h16v9H4v-9z"/></svg>
+        <span>Marketplace</span>
+      </button>
+      <button class="nav-item active" onclick="navigateTo('home')">
+        <div class="lumen-tab-badge">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="24" fill="#d97594"/>
+            <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+            <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+        </div>
+        <span>Lumen</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/comunidad.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        <span>Comunidad</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/progreso.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+        <span>Logros</span>
+      </button>
+    </nav>
+    <div class="home-indicator"><span></span></div>
+  </section>
+
+  <!-- Modal Sheet -->
+  <div id="modal-overlay" class="modal-overlay" onclick="closeModalOnBg(event)">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modal-title">Detalle</h3>
+        <button class="close-modal" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const screens = {
+    home: document.getElementById('screen-home'),
+    tutorials: document.getElementById('screen-tutorials'),
+    faq: document.getElementById('screen-faq')
+  };
+
+  function navigateTo(key) {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    screens[key].classList.add('active');
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  // Filter Tutorials
+  function filterTutorials() {
+    const q = document.getElementById('tut-search').value.toLowerCase().trim();
+    document.querySelectorAll('#tutorials-grid .tut-card').forEach(card => {
+      const txt = card.getAttribute('data-tut');
+      card.style.display = txt.includes(q) ? 'flex' : 'none';
+    });
+  }
+
+  // Play Video Modal
+  function playVideoModal(title, duration, desc) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').innerHTML = `
+      <div style="background:linear-gradient(135deg,#4a148c,#8e24aa);border-radius:16px;height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;margin-bottom:12px;">
+        <div style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:6px;">▶</div>
+        <span style="font-size:11px;font-weight:800;">Reproduciendo tutorial (${duration})</span>
+      </div>
+      <p style="font-size:12.5px;font-weight:600;color:#4f3f66;line-height:1.38;">${desc}</p>
+    `;
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  // Suggest Tutorial Modal
+  function openSuggestModal() {
+    document.getElementById('modal-title').textContent = 'Sugerir un Tutorial';
+    document.getElementById('modal-body').innerHTML = `
+      <p style="font-size:12px;font-weight:600;color:#54446b;margin-bottom:10px;">Cuéntanos qué función o herramienta te gustaría aprender a dominar:</p>
+      <input id="suggest-input" type="text" placeholder="Ej. Cómo exportar mis apuntes a PDF..." style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #d7b8ff;font-family:inherit;font-size:12.5px;margin-bottom:12px;outline:none;" />
+      <button class="btn-purple-pill" style="width:100%;justify-content:center;padding:10px;" onclick="submitSuggestion()">Enviar sugerencia</button>
+    `;
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function submitSuggestion() {
+    closeModal();
+    showToast('¡Gracias! Tu sugerencia fue enviada al equipo');
+  }
+
+  // FAQ Accordion & Filters
+  let activeFaqCat = 'all';
+
+  function toggleAcc(btn) {
+    const item = btn.parentElement;
+    item.classList.toggle('open');
+  }
+
+  function selectFaqCat(cat, el) {
+    activeFaqCat = cat;
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    filterFaqs();
+  }
+
+  function filterFaqs() {
+    const q = document.getElementById('faq-search').value.toLowerCase().trim();
+    document.querySelectorAll('#faq-accordion-list .acc-item').forEach(item => {
+      const cat = item.getAttribute('data-cat');
+      const txt = item.textContent.toLowerCase();
+      const matchCat = activeFaqCat === 'all' || cat === activeFaqCat;
+      const matchText = txt.includes(q);
+      item.style.display = (matchCat && matchText) ? 'block' : 'none';
+    });
+  }
+
+  function openModal(type) {
+    const title = document.getElementById('modal-title');
+    const body = document.getElementById('modal-body');
+
+    if (type === 'lumen-chat') {
+      title.textContent = 'Chat con Lumen IA';
+      body.innerHTML = `
+        <p style="font-size:12.5px;font-weight:600;color:#4f3f66;line-height:1.38;margin-bottom:12px;">¡Hola, María! Soy Lumen. ¿Deseas ver nuestros video tutoriales o revisar las preguntas frecuentes?</p>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-purple-pill" style="flex:1;justify-content:center;padding:9px;" onclick="closeModal();navigateTo('tutorials')">Ver Tutoriales</button>
+          <button class="btn-purple-pill" style="flex:1;justify-content:center;padding:9px;" onclick="closeModal();navigateTo('faq')">Ver FAQ</button>
+        </div>
+      `;
+    } else if (type === 'human-support') {
+      title.textContent = 'Soporte Personalizado';
+      body.innerHTML = `
+        <p style="font-size:12.5px;font-weight:600;color:#4f3f66;line-height:1.38;margin-bottom:12px;">Nuestros especialistas están en línea para ayudarte con tu cuenta Élite.</p>
+        <button class="btn-purple-pill" style="width:100%;justify-content:center;padding:10px;" onclick="closeModal();showToast('Conectando con un asesor en vivo...')">Iniciar chat en vivo</button>
+      `;
+    }
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  function closeModalOnBg(e) {
+    if (e.target.id === 'modal-overlay') closeModal();
+  }
+</script>
+</body>
+</html>

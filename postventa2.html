@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentMind Connect - Sistema de Ayuda y Soporte Personalizado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-dark: #5b0eb8;
+      --purple-main: #7b1fa2;
+      --purple-vivid: #8e24aa;
+      --purple-btn: #7e1ce6;
+      --purple-light: #f3e8ff;
+      --purple-card: #f6eeff;
+      --purple-border: #e0c7ff;
+      --green-main: #18b54a;
+      --green-bubble: #dcf8c6;
+      --green-border: #b6e99c;
+      --text-dark: #25163a;
+      --text-muted: #5e5073;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #f7f2ff 0%, #e4d9f5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: var(--text-dark);
+    }
+
+    /* Phone Shell */
+    .phone-frame {
+      width: 100%;
+      max-width: 395px;
+      height: 825px;
+      max-height: 94vh;
+      background: #ffffff;
+      border-radius: 46px;
+      box-shadow: 0 24px 60px rgba(61, 16, 117, 0.22), 0 0 0 10px #1e1b24, 0 0 0 13px #4b4458;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      height: 36px;
+      padding: 8px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1c1824;
+      background: #fff;
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .dynamic-island {
+      width: 106px;
+      height: 24px;
+      background: #0d0c10;
+      border-radius: 16px;
+      position: absolute;
+      left: 50%;
+      top: 7px;
+      transform: translateX(-50%);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      overflow: hidden;
+      background: #ffffff;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Header */
+    .app-header {
+      padding: 7px 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: #f4ebff;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #3f0e82;
+    }
+
+    .user-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .user-avatar-sm {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd4b8, #d99b78);
+      border: 1.5px solid #8e24aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #3f0e82;
+      flex-shrink: 0;
+    }
+
+    .greeting-txt {
+      font-size: 11px;
+      font-weight: 800;
+      color: #2d1d46;
+    }
+
+    .plan-badge {
+      background: linear-gradient(135deg, #8e24aa, #5a0fc8);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 2px 6px rgba(110, 20, 200, 0.3);
+    }
+
+    .plan-badge span {
+      color: #ffd54f;
+    }
+
+    .bell-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .bell-dot {
+      width: 7px;
+      height: 7px;
+      background: #ff2a5f;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      border: 1.5px solid #fff;
+    }
+
+    /* Scroll Area */
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 14px 10px;
+      scrollbar-width: none;
+    }
+
+    .scroll-area::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Title Banner */
+    .hero-titles {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .hero-titles h1 {
+      font-size: 23px;
+      font-weight: 900;
+      color: #5b0eb8;
+      line-height: 1.1;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-titles p {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #8e24aa;
+      margin-top: 1px;
+    }
+
+    /* Mascot Row */
+    .mascot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mascot-svg-wrap {
+      width: 136px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .speech-bubble {
+      background: linear-gradient(145deg, #f3e7ff, #e8d3ff);
+      border: 1.5px solid #dcc0ff;
+      border-radius: 24px;
+      padding: 10px 12px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #341d54;
+      line-height: 1.26;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(123, 31, 162, 0.08);
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 8px 9px 8px 0;
+      border-style: solid;
+      border-color: transparent #ebd9ff transparent transparent;
+    }
+
+    /* 4 Feature Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .action-card {
+      background: #ffffff;
+      border: 1.5px solid #e6d6fa;
+      border-radius: 16px;
+      padding: 10px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      position: relative;
+      text-align: left;
+      box-shadow: 0 3px 10px rgba(91, 14, 184, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-card:hover {
+      transform: translateY(-2px);
+      border-color: #9c4dcc;
+      box-shadow: 0 6px 15px rgba(91, 14, 184, 0.14);
+    }
+
+    .action-card.tinted {
+      background: linear-gradient(145deg, #f8f1ff, #efe1ff);
+    }
+
+    .action-card.highlight-pink {
+      background: linear-gradient(145deg, #fff5fb, #f7e6ff);
+      border-color: #e4bff7;
+    }
+
+    .card-text h3 {
+      font-size: 12.2px;
+      font-weight: 900;
+      color: #4f129e;
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+
+    .card-text.green h3 {
+      color: #138a38;
+    }
+
+    .card-text p {
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #534368;
+      line-height: 1.18;
+      padding-right: 12px;
+    }
+
+    .mini-arrow {
+      position: absolute;
+      right: 7px;
+      bottom: 7px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .mini-arrow.green { background: #1cb84b; }
+    .mini-arrow.purple { background: #7e1ce6; }
+    .mini-arrow.gold { background: #f5b700; color: #3f0e82; }
+
+    /* FAQ Banner */
+    .faq-banner {
+      background: linear-gradient(135deg, #fbf7ff 0%, #f1e3ff 100%);
+      border: 1.5px solid #e1c8ff;
+      border-radius: 18px;
+      padding: 11px 12px 0 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(102, 23, 196, 0.07);
+      overflow: hidden;
+    }
+
+    .faq-left {
+      padding-bottom: 11px;
+      flex: 1;
+    }
+
+    .faq-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .faq-title-row h3 {
+      font-size: 14px;
+      font-weight: 900;
+      color: #5b0eb8;
+    }
+
+    .faq-left p {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #463759;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .btn-purple-pill {
+      background: linear-gradient(90deg, #8e24aa, #651fff);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 8px rgba(101, 31, 255, 0.3);
+      transition: transform 0.15s;
+    }
+
+    .btn-purple-pill:hover {
+      transform: scale(1.03);
+    }
+
+    .student-art {
+      width: 96px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+
+    /* Contact Section */
+    .contact-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .contact-header h3 {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #169c40;
+      line-height: 1.1;
+    }
+
+    .contact-header p {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #4f4163;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+
+    .contact-btn {
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1.5px solid;
+      transition: transform 0.15s;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-btn.wa {
+      background: #e9f9ee;
+      border-color: #b7ebc7;
+      color: #118235;
+    }
+
+    .contact-btn.mail {
+      background: #f4ebff;
+      border-color: #dec4ff;
+      color: #5b0eb8;
+    }
+
+    .contact-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1.12;
+      text-align: left;
+    }
+
+    .contact-sub {
+      display: block;
+      font-size: 8.3px;
+      font-weight: 700;
+      color: #5b4973;
+      margin-top: 1px;
+    }
+
+    .footer-motto {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #47395c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding-top: 1px;
+    }
+
+    /* =========================================================
+       SCREEN 2: SOPORTE PERSONALIZADO
+       ========================================================= */
+    .support-hero {
+      padding: 2px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .support-hero-text h1 {
+      font-size: 20.5px;
+      font-weight: 900;
+      color: #5b0eb8;
+      line-height: 1.1;
+    }
+
+    .support-hero-text p {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #8e24aa;
+      margin-top: 2px;
+    }
+
+    .agent-banner-bar {
+      margin: 0 14px 8px;
+      background: #f7f1ff;
+      border: 1.5px solid #e4ceff;
+      border-radius: 16px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .agent-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .agent-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f3d9ff, #d6a4ff);
+      border: 2px solid #8e24aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .agent-status-line {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #5b4a73;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #18b54a;
+      display: inline-block;
+    }
+
+    .agent-name {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #2c1747;
+      line-height: 1.1;
+    }
+
+    .online-pill {
+      background: #e4f8ea;
+      border: 1px solid #aee6c0;
+      color: #138a38;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Chat Thread */
+    .support-chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      scrollbar-width: none;
+    }
+
+    .support-chat-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #9c27b0;
+      background: #f5e6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      overflow: hidden;
+    }
+
+    .msg-bubble-user {
+      background: linear-gradient(145deg, #e2fad0, #d2f3ba);
+      border: 1px solid #bce89f;
+      border-radius: 16px;
+      border-top-right-radius: 4px;
+      padding: 8px 11px 6px;
+      max-width: 76%;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #1f3314;
+      line-height: 1.3;
+      box-shadow: 0 2px 6px rgba(24, 181, 74, 0.08);
+    }
+
+    .msg-bubble-agent {
+      background: #f4ebff;
+      border: 1px solid #e2ccff;
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+      padding: 9px 11px 6px;
+      max-width: 80%;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #2b1845;
+      line-height: 1.32;
+      box-shadow: 0 2px 6px rgba(91, 14, 184, 0.07);
+    }
+
+    .msg-meta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 3px;
+      font-size: 9.2px;
+      font-weight: 800;
+      color: #6a5a80;
+      margin-top: 3px;
+    }
+
+    .checklist-ul {
+      list-style: none;
+      margin: 5px 0 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .checklist-ul li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .check-badge {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #18b54a;
+      color: #fff;
+      font-size: 9.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-badge {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #7e1ce6;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Quick Attachment Chips */
+    .attach-bar {
+      padding: 6px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #fbf8ff;
+      border-top: 1px solid #efe4ff;
+      flex-shrink: 0;
+    }
+
+    .attach-chip {
+      background: #ffffff;
+      border: 1.5px solid #e1c9ff;
+      border-radius: 999px;
+      padding: 5px 6px;
+      font-family: inherit;
+      font-size: 9.8px;
+      font-weight: 800;
+      color: #4e1599;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .attach-chip:hover {
+      background: #f2e5ff;
+    }
+
+    /* Input Bar */
+    .chat-input-bar {
+      padding: 6px 12px 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .chat-input-wrap {
+      flex: 1;
+      background: #f6f0ff;
+      border: 1.5px solid #e2ccff;
+      border-radius: 999px;
+      padding: 5px 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-input-wrap input {
+      border: none;
+      background: transparent;
+      outline: none;
+      flex: 1;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2d1b49;
+    }
+
+    .chat-input-wrap input::placeholder {
+      color: #8c7aa6;
+    }
+
+    .send-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8e24aa, #651fff);
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(101, 31, 255, 0.28);
+    }
+
+    /* Bottom Navigation Bar (With Center Owl Tab) */
+    .bottom-nav {
+      height: 62px;
+      background: #ffffff;
+      border-top: 1.5px solid #efe4ff;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      padding: 2px 4px 5px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: #6d5f82;
+      font-family: inherit;
+      font-size: 9.2px;
+      font-weight: 800;
+      padding: 3px 1px;
+    }
+
+    .nav-item.active {
+      color: #7e1ce6;
+    }
+
+    .nav-item.green-icon {
+      color: #16a34a;
+    }
+
+    .lumen-tab-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff7e6;
+      border: 2px solid #8e24aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -8px;
+      box-shadow: 0 3px 8px rgba(126, 28, 230, 0.22);
+    }
+
+    /* Home Indicator */
+    .home-indicator {
+      height: 13px;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .home-indicator span {
+      width: 124px;
+      height: 4px;
+      background: #1d1a22;
+      border-radius: 999px;
+    }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(31, 14, 58, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 14px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 12px 35px rgba(31, 14, 58, 0.3);
+      max-height: 75%;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 900;
+      color: #5b0eb8;
+    }
+
+    .close-modal {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #f2e6ff;
+      color: #5b0eb8;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #f0e4ff;
+      padding: 9px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-size: 13px;
+      font-weight: 800;
+      color: #2f1a4d;
+      margin-bottom: 3px;
+    }
+
+    .faq-a {
+      font-size: 12px;
+      font-weight: 600;
+      color: #5b4c73;
+      line-height: 1.35;
+    }
+
+    .toast {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #2b144d;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 15px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="dynamic-island"></div>
+    <div class="status-icons">
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+        <rect x="0" y="7" width="2.5" height="4" rx="0.8" fill="#1c1824"/>
+        <rect x="4" y="5" width="2.5" height="6" rx="0.8" fill="#1c1824"/>
+        <rect x="8" y="2.5" width="2.5" height="8.5" rx="0.8" fill="#1c1824"/>
+        <rect x="12" y="0" width="2.5" height="11" rx="0.8" fill="#1c1824"/>
+      </svg>
+      <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
+        <path d="M7 10.5C7.8 10.5 8.5 9.8 8.5 9C8.5 8.2 7.8 7.5 7 7.5C6.2 7.5 5.5 8.2 5.5 9C5.5 9.8 6.2 10.5 7 10.5Z" fill="#1c1824"/>
+        <path d="M3.6 6.7C5.5 5.1 8.5 5.1 10.4 6.7" stroke="#1c1824" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M1.2 4.1C4.5 1.4 9.5 1.4 12.8 4.1" stroke="#1c1824" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <svg width="21" height="11" viewBox="0 0 21 11" fill="none">
+        <rect x="0.7" y="0.7" width="17.6" height="9.6" rx="2.5" stroke="#1c1824" stroke-width="1.2"/>
+        <rect x="2.5" y="2.5" width="14" height="6" rx="1.2" fill="#1c1824"/>
+        <path d="M19.5 3.7V7.3" stroke="#1c1824" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">Acción completada</div>
+
+  <!-- =========================================================
+       PANTALLA 1: SISTEMA DE AYUDA
+       ========================================================= -->
+  <section id="screen-home" class="screen active">
+    <header class="app-header">
+      <div class="brand-group">
+        <button class="icon-btn" onclick="location.href='inicio.html#dashboard'" aria-label="Menú">
+          <svg width="19" height="15" viewBox="0 0 19 15" fill="none">
+            <path d="M1.5 2H17.5M1.5 7.5H17.5M1.5 13H17.5" stroke="#18b54a" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <!-- Mini Owl Logo -->
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="34" r="24" fill="#6d4c41"/>
+          <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+          <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+          <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+          <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+          <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+        </svg>
+        <div class="brand-title">StudentMind<br>Connect</div>
+      </div>
+
+      <div class="user-pill-group">
+        <div class="user-avatar-sm">M</div>
+        <span class="greeting-txt">¡Hola, María!</span>
+        <span class="plan-badge"><span>👑</span> Plan ELITE</span>
+        <button class="icon-btn bell-wrap" onclick="showToast('No tienes notificaciones nuevas')" aria-label="Notificaciones">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="#3f0e82" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+          <span class="bell-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="scroll-area">
+      <div class="hero-titles">
+        <h1>Sistema de Ayuda</h1>
+        <p>Estamos aquí para ti</p>
+      </div>
+
+      <!-- Mascot + Speech Bubble -->
+      <div class="mascot-row">
+        <div class="mascot-svg-wrap">
+          <!-- Cute Owl Lumen with Heart & Purple Laptop -->
+          <svg width="134" height="114" viewBox="0 0 200 170" fill="none">
+            <path d="M24 28L28 38L38 42L28 46L24 56L20 46L10 42L20 38Z" fill="#ffd54f"/>
+            <path d="M148 24L150 30L156 32L150 34L148 40L146 34L140 32L146 30Z" fill="#ffd54f"/>
+            <!-- Body -->
+            <ellipse cx="76" cy="108" rx="46" ry="44" fill="#6d4c41"/>
+            <ellipse cx="76" cy="116" rx="34" ry="31" fill="#ffe0b2"/>
+            <!-- Head -->
+            <ellipse cx="76" cy="68" rx="49" ry="41" fill="#5d4037"/>
+            <!-- Ear Tufts -->
+            <path d="M35 37L46 24L54 36Z" fill="#4e342e"/>
+            <path d="M117 37L106 24L98 36Z" fill="#4e342e"/>
+            <!-- Eye Circles -->
+            <circle cx="57" cy="68" r="22" fill="#fff8e1"/>
+            <circle cx="95" cy="68" r="22" fill="#fff8e1"/>
+            <!-- Heart in Left Eye -->
+            <path d="M57 77C57 77 45 69 45 61C45 57 48 54 52 54C55 54 57 56 57 58C57 56 59 54 62 54C66 54 69 57 69 61C69 69 57 77 57 77Z" fill="#e91e63"/>
+            <!-- Right Eye -->
+            <circle cx="95" cy="68" r="13" fill="#23103a"/>
+            <circle cx="91" cy="63" r="4.5" fill="#ffffff"/>
+            <!-- Beak -->
+            <path d="M71 75L76 84L81 75Z" fill="#ffb300"/>
+            <!-- Feet -->
+            <ellipse cx="55" cy="152" rx="11" ry="5" fill="#ff9800"/>
+            <ellipse cx="92" cy="152" rx="11" ry="5" fill="#ff9800"/>
+            <!-- Laptop -->
+            <path d="M96 105L162 96L152 142L86 149Z" fill="#8e24aa" stroke="#4a148c" stroke-width="3"/>
+            <circle cx="125" cy="121" r="7" fill="#e1bee7"/>
+            <path d="M72 147H152L144 153H66Z" fill="#ba68c8"/>
+          </svg>
+        </div>
+
+        <div class="speech-bubble">
+          <strong>¿Necesitas ayuda?</strong><br>
+          Resuelve tus dudas, reporta incidencias y recibe acompañamiento.
+        </div>
+      </div>
+
+      <!-- 4 Main Cards -->
+      <div class="cards-grid">
+        <!-- Card 1: Chat con Lumen -->
+        <button class="action-card" onclick="openModal('lumen-chat')">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" style="flex-shrink:0">
+            <circle cx="32" cy="34" r="24" fill="#6d4c41"/>
+            <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+            <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+          <div class="card-text green">
+            <h3>Chat con Lumen</h3>
+            <p>Pregunta lo que necesites.</p>
+          </div>
+          <span class="mini-arrow green">›</span>
+        </button>
+
+        <!-- Card 2: Centro de Ayuda -->
+        <button class="action-card tinted" onclick="openModal('help-center')">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none" style="flex-shrink:0">
+            <rect x="6" y="4" width="36" height="40" rx="8" fill="#8e24aa"/>
+            <rect x="10" y="8" width="28" height="32" rx="5" fill="#ab47bc"/>
+            <text x="24" y="31" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">?</text>
+          </svg>
+          <div class="card-text">
+            <h3>Centro de Ayuda</h3>
+            <p>Guías, tutoriales y preguntas frecuentes.</p>
+          </div>
+          <span class="mini-arrow purple">›</span>
+        </button>
+
+        <!-- Card 3: Tutoriales en Video -->
+        <button class="action-card" onclick="location.href='postventa3.html'">
+          <svg width="38" height="34" viewBox="0 0 48 42" fill="none" style="flex-shrink:0">
+            <rect x="3" y="4" width="42" height="30" rx="7" fill="#7e1ce6"/>
+            <polygon points="20,12 20,26 32,19" fill="#ffffff"/>
+            <rect x="14" y="36" width="20" height="3.5" rx="1.7" fill="#ab47bc"/>
+          </svg>
+          <div class="card-text">
+            <h3>Tutoriales en Video</h3>
+            <p>Aprende a usar todas las funcionalidades.</p>
+          </div>
+        </button>
+
+        <!-- Card 4: Soporte Personalizado (Opens Screen 2) -->
+        <button class="action-card highlight-pink" onclick="navigateTo('support')">
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none" style="flex-shrink:0">
+            <circle cx="24" cy="24" r="21" fill="#f3e5f5"/>
+            <circle cx="24" cy="19" r="8" fill="#ffccbc"/>
+            <path d="M15 19C15 11 33 11 33 19" stroke="#4a148c" stroke-width="3.5"/>
+            <path d="M11 40C13 31 35 31 37 40" fill="#8e24aa"/>
+            <path d="M14 19V24M34 19V24L28 27" stroke="#ff9800" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="card-text">
+            <h3>Soporte Personalizado</h3>
+            <p>¿No encuentras la respuesta? Escríbenos y te ayudamos.</p>
+          </div>
+          <span class="mini-arrow gold">›</span>
+        </button>
+      </div>
+
+      <!-- FAQ Banner -->
+      <div class="faq-banner">
+        <div class="faq-left">
+          <div class="faq-title-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.5 1.5 2.4h4.6c.2-.9.8-1.8 1.5-2.4A6 6 0 0 0 12 3Z" fill="#ffd54f" stroke="#f57f17" stroke-width="1.6"/>
+            </svg>
+            <h3>Preguntas Frecuentes</h3>
+          </div>
+          <p>Consulta las dudas más comunes sobre la app, sus planes y servicios.</p>
+          <button class="btn-purple-pill" onclick="openModal('faq')">Ver preguntas frecuentes ›</button>
+        </div>
+
+        <div class="student-art">
+          <svg width="94" height="94" viewBox="0 0 110 110" fill="none">
+            <path d="M40 38C39 18 77 18 76 38C78 52 82 65 78 72H38C34 65 38 52 40 38Z" fill="#2b192e"/>
+            <circle cx="58" cy="38" r="14" fill="#f5c6a5"/>
+            <circle cx="53" cy="36" r="1.8" fill="#2b192e"/>
+            <circle cx="63" cy="36" r="1.8" fill="#2b192e"/>
+            <path d="M53 43Q58 47 63 43" stroke="#b5485d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M28 110C30 76 86 76 88 110Z" fill="#9c27b0"/>
+            <path d="M48 76L58 92L68 76" fill="#ce93d8"/>
+            <rect x="78" y="76" width="14" height="32" rx="6" fill="#311b92"/>
+            <circle cx="29" cy="83" r="7" fill="#f5c6a5"/>
+            <rect x="27" y="70" width="5" height="10" rx="2.5" fill="#f5c6a5"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="contact-header">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="16" fill="#18b54a"/>
+          <path d="M10 16C10 12.5 13.6 10 18 10C22.4 10 26 12.5 26 16C26 19.5 22.4 22 18 22H13L10 25V16Z" fill="#fff"/>
+        </svg>
+        <div>
+          <h3>Contáctanos</h3>
+          <p>Elige tu canal de atención y te responderemos.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <button class="contact-btn wa" onclick="showToast('Abriendo chat directo en WhatsApp...')">
+          <div class="contact-btn-left">
+            <svg width="25" height="25" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="14" fill="#18b54a"/>
+              <path d="M11.5 10.5C12.2 10.5 13 12.2 13.2 12.7C13.4 13.2 12.6 13.9 12.4 14.3C13.2 15.8 14.5 17 16 17.8C16.4 17.6 17.1 16.8 17.6 17C18.1 17.2 19.8 18 19.8 18.7C19.8 19.6 18.9 20.6 17.8 20.6C14.3 20.6 9.8 16.1 9.8 12.5C9.8 11.4 10.7 10.5 11.5 10.5Z" fill="#fff"/>
+            </svg>
+            <span>WhatsApp</span>
+          </div>
+          <span class="mini-arrow green" style="position:static">›</span>
+        </button>
+
+        <button class="contact-btn mail" onclick="showToast('Redactando correo a soporte@studentmind.com')">
+          <div class="contact-btn-left">
+            <svg width="25" height="25" viewBox="0 0 32 32" fill="none">
+              <rect x="3" y="6" width="26" height="20" rx="5" fill="#7e1ce6"/>
+              <path d="M5 9L16 17L27 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <span>Correo electrónico</span>
+              <span class="contact-sub">soporte@studentmind.com</span>
+            </div>
+          </div>
+          <span class="mini-arrow purple" style="position:static">›</span>
+        </button>
+      </div>
+
+      <div class="footer-motto">
+        <span>Juntos hacemos grandes cambios</span> <span>💚</span>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item green-icon" onclick="location.href='inicio.html#dashboard'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#18b54a"><path d="M12 3L3 10h3v10h5v-6h2v6h5V10h3L12 3z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-item" onclick="location.href='inicio.html#planes'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 17h16v2H4v-2zm1-3l-2-7 5 3 4-5 4 5 5-3-2 7H5z"/></svg>
+        <span>Mis Planes</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/microretos.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 4h16l1 5H3l1-5zm0 7h16v9H4v-9z"/></svg>
+        <span>Marketplace</span>
+      </button>
+      <button class="nav-item active" onclick="navigateTo('home')">
+        <div class="lumen-tab-badge">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="24" fill="#6d4c41"/>
+            <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+            <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+        </div>
+        <span>Lumen</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/comunidad.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        <span>Comunidad</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/registro-perfil.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        <span>Perfil</span>
+      </button>
+    </nav>
+    <div class="home-indicator"><span></span></div>
+  </section>
+
+  <!-- =========================================================
+       PANTALLA 2: SOPORTE PERSONALIZADO (CHAT CON ASESOR)
+       ========================================================= -->
+  <section id="screen-support" class="screen">
+    <header class="app-header">
+      <div class="brand-group">
+        <button class="icon-btn" onclick="navigateTo('home')" aria-label="Volver">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="#18b54a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="34" r="24" fill="#6d4c41"/>
+          <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+          <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+          <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+          <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+          <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+        </svg>
+        <div class="brand-title">StudentMind<br>Connect</div>
+      </div>
+
+      <div class="user-pill-group">
+        <div class="user-avatar-sm">M</div>
+        <span class="greeting-txt">¡Hola, María!</span>
+        <span class="plan-badge"><span>👑</span> Plan ELITE</span>
+        <button class="icon-btn bell-wrap" onclick="showToast('Notificaciones al día')" aria-label="Notificaciones">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="#3f0e82" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+          <span class="bell-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Title + Support Agent Illustration -->
+    <div class="support-hero">
+      <div class="support-hero-text">
+        <h1>Soporte Personalizado</h1>
+        <p>Estamos para ayudarte</p>
+      </div>
+      <!-- Agent with Headset & Laptop -->
+      <svg width="78" height="58" viewBox="0 0 110 80" fill="none">
+        <path d="M35 28C34 10 72 10 71 28C73 42 76 52 72 58H34C30 52 33 42 35 28Z" fill="#3e2723"/>
+        <circle cx="53" cy="28" r="13" fill="#f5c6a5"/>
+        <path d="M39 27C39 14 67 14 67 27" stroke="#5e35b1" stroke-width="3.5"/>
+        <rect x="36" y="23" width="5" height="9" rx="2.5" fill="#7e57c2"/>
+        <rect x="65" y="23" width="5" height="9" rx="2.5" fill="#7e57c2"/>
+        <path d="M66 30L57 35" stroke="#ff9800" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="49" cy="27" r="1.6" fill="#2b192e"/>
+        <circle cx="57" cy="27" r="1.6" fill="#2b192e"/>
+        <path d="M49 33Q53 36 57 33" stroke="#b5485d" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M26 78C28 50 78 50 80 78Z" fill="#9575cd"/>
+        <!-- Mini Laptop -->
+        <path d="M12 54L46 56L42 78H8L12 54Z" fill="#7e1ce6"/>
+        <circle cx="27" cy="66" r="4" fill="#e1bee7"/>
+      </svg>
+    </div>
+
+    <!-- Agent Online Bar -->
+    <div class="agent-banner-bar">
+      <div class="agent-info">
+        <div class="agent-avatar">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="15" r="7" fill="#f5c6a5"/>
+            <path d="M12 15C12 8 28 8 28 15" stroke="#4a148c" stroke-width="3"/>
+            <path d="M8 38C10 27 30 27 32 38" fill="#8e24aa"/>
+          </svg>
+        </div>
+        <div>
+          <div class="agent-status-line"><span class="online-dot"></span> Estás conversando con</div>
+          <div class="agent-name">Soporte StudentMind</div>
+        </div>
+      </div>
+      <span class="online-pill">🎧 En línea</span>
+    </div>
+
+    <!-- Conversation Thread -->
+    <div id="support-chat-messages" class="support-chat-body">
+      <!-- User Msg 1 -->
+      <div class="msg-row user">
+        <div class="msg-bubble-user">
+          Hola, tengo un problema para sincronizar mi calendario con la app. ¿Me pueden ayudar?
+          <div class="msg-meta">9:32 a. m. <span style="color:#18b54a;">✓✓</span></div>
+        </div>
+        <div class="msg-avatar">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="12" r="6" fill="#f5c6a5"/>
+            <path d="M7 30C8 22 24 22 25 30" fill="#9c27b0"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Agent Msg 1 -->
+      <div class="msg-row">
+        <div class="msg-avatar">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="12" r="6" fill="#f5c6a5"/>
+            <path d="M7 30C8 22 24 22 25 30" fill="#7e1ce6"/>
+          </svg>
+        </div>
+        <div class="msg-bubble-agent">
+          ¡Hola, María! 👋<br>
+          Claro que sí, te ayudo a solucionarlo. Por favor, indícame:
+          <ul class="checklist-ul">
+            <li><span class="check-badge">✓</span> ¿Qué dispositivo estás usando?</li>
+            <li><span class="check-badge">✓</span> ¿Aparece algún mensaje de error?</li>
+            <li><span class="check-badge">✓</span> ¿Tienes la app actualizada?</li>
+          </ul>
+          <div class="msg-meta">9:34 a. m.</div>
+        </div>
+      </div>
+
+      <!-- User Msg 2 -->
+      <div class="msg-row user">
+        <div class="msg-bubble-user">
+          Uso un iPhone y me aparece “Error de sincronización”.
+          <div class="msg-meta">9:35 a. m. <span style="color:#18b54a;">✓✓</span></div>
+        </div>
+        <div class="msg-avatar">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="12" r="6" fill="#f5c6a5"/>
+            <path d="M7 30C8 22 24 22 25 30" fill="#9c27b0"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Agent Msg 2 -->
+      <div class="msg-row">
+        <div class="msg-avatar">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="12" r="6" fill="#f5c6a5"/>
+            <path d="M7 30C8 22 24 22 25 30" fill="#7e1ce6"/>
+          </svg>
+        </div>
+        <div class="msg-bubble-agent">
+          ¡Perfecto! Te comparto los pasos:
+          <ul class="checklist-ul">
+            <li><span class="step-badge">1</span> Ve a “Ajustes” &gt; “Integraciones”.</li>
+            <li><span class="step-badge">2</span> Selecciona “Calendario”.</li>
+            <li><span class="step-badge">3</span> Autoriza nuevamente el acceso.</li>
+          </ul>
+          Si el problema continúa, puedo escalar tu caso a nuestro equipo técnico. ¿Te funciona?
+          <div class="msg-meta">9:37 a. m.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attachment Action Chips -->
+    <div class="attach-bar">
+      <button type="button" class="attach-chip" onclick="sendAttachment('📎 Captura_Error_iPhone.png')">
+        <span>📎</span> Adjuntar imagen
+      </button>
+      <button type="button" class="attach-chip" onclick="sendAttachment('📷 Foto_Pantalla.jpg')">
+        <span>📷</span> Tomar foto
+      </button>
+      <button type="button" class="attach-chip" onclick="sendAttachment('📄 Registro_Log.pdf')">
+        <span>📁</span> Enviar archivo
+      </button>
+    </div>
+
+    <!-- Input Bar -->
+    <form class="chat-input-bar" onsubmit="handleSupportSubmit(event)">
+      <div class="chat-input-wrap">
+        <button type="button" class="icon-btn" style="padding:0;" onclick="showToast('Emojis disponibles')" aria-label="Emoji">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#7e1ce6" stroke-width="2"/>
+            <circle cx="9" cy="10" r="1.2" fill="#7e1ce6"/>
+            <circle cx="15" cy="10" r="1.2" fill="#7e1ce6"/>
+            <path d="M8.5 14.5Q12 17.5 15.5 14.5" stroke="#7e1ce6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <input id="support-input" type="text" placeholder="Escribe tu mensaje..." autocomplete="off" />
+      </div>
+      <button type="submit" class="send-circle-btn" aria-label="Enviar mensaje">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M3 20l18-8L3 4v6l12 2-12 2v6z"/></svg>
+      </button>
+    </form>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item green-icon" onclick="location.href='inicio.html#dashboard'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#18b54a"><path d="M12 3L3 10h3v10h5v-6h2v6h5V10h3L12 3z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-item" onclick="location.href='inicio.html#planes'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 17h16v2H4v-2zm1-3l-2-7 5 3 4-5 4 5 5-3-2 7H5z"/></svg>
+        <span>Mis Planes</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/microretos.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M4 4h16l1 5H3l1-5zm0 7h16v9H4v-9z"/></svg>
+        <span>Marketplace</span>
+      </button>
+      <button class="nav-item active" onclick="navigateTo('home')">
+        <div class="lumen-tab-badge">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="24" fill="#6d4c41"/>
+            <circle cx="23" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="41" cy="33" r="10" fill="#fff" stroke="#ff9800" stroke-width="2.5"/>
+            <circle cx="24" cy="33" r="4.5" fill="#231238"/>
+            <circle cx="40" cy="33" r="4.5" fill="#231238"/>
+            <path d="M29 40L32 45L35 40Z" fill="#ffb300"/>
+          </svg>
+        </div>
+        <span>Lumen</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/comunidad.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        <span>Comunidad</span>
+      </button>
+      <button class="nav-item" onclick="location.href='aplicacion/html%20aplicacion/progreso.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#7c6e91"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+        <span>Logros</span>
+      </button>
+    </nav>
+    <div class="home-indicator"><span></span></div>
+  </section>
+
+  <!-- Modal Sheet -->
+  <div id="modal-overlay" class="modal-overlay" onclick="closeModalOnBg(event)">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modal-title">Información</h3>
+        <button class="close-modal" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const screens = {
+    home: document.getElementById('screen-home'),
+    support: document.getElementById('screen-support')
+  };
+
+  function navigateTo(key) {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    screens[key].classList.add('active');
+    if (key === 'support') {
+      const box = document.getElementById('support-chat-messages');
+      box.scrollTop = box.scrollHeight;
+    }
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function getCurrentTimeStr() {
+    const now = new Date();
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const ampm = h >= 12 ? 'p. m.' : 'a. m.';
+    h = h % 12 || 12;
+    return `${h}:${m} ${ampm}`;
+  }
+
+  function appendSupportMessage(text, isUser = false) {
+    const container = document.getElementById('support-chat-messages');
+    const row = document.createElement('div');
+    row.className = isUser ? 'msg-row user' : 'msg-row';
+
+    if (isUser) {
+      row.innerHTML = `
+        <div class="msg-bubble-user">
+          ${text}
+          <div class="msg-meta">${getCurrentTimeStr()} <span style="color:#18b54a;">✓✓</span></div>
+        </div>
+        <div class="msg-avatar">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="12" r="6" fill="#f5c6a5"/>
+            <path d="M7 30C8 22 24 22 25 30" fill="#9c27b0"/>
+          </svg>
+        </div>
+      `;
+    } else {
+      row.innerHTML = `
+        <div class="msg-avatar">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="12" r="6" fill="#f5c6a5"/>
+            <path d="M7 30C8 22 24 22 25 30" fill="#7e1ce6"/>
+          </svg>
+        </div>
+        <div class="msg-bubble-agent">
+          ${text}
+          <div class="msg-meta">${getCurrentTimeStr()}</div>
+        </div>
+      `;
+    }
+
+    container.appendChild(row);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function handleSupportSubmit(e) {
+    e.preventDefault();
+    const input = document.getElementById('support-input');
+    const val = input.value.trim();
+    if (!val) return;
+    appendSupportMessage(val, true);
+    input.value = '';
+    setTimeout(() => {
+      appendSupportMessage('¡Excelente, María! Me alegra mucho que haya quedado resuelto. Recuerda que por tener tu Plan ELITE cuentas con atención prioritaria las 24 horas. ¿Puedo ayudarte con algo más?', false);
+    }, 550);
+  }
+
+  function sendAttachment(label) {
+    appendSupportMessage(`Archivo enviado: ${label}`, true);
+    setTimeout(() => {
+      appendSupportMessage('He recibido tu archivo correctamente. Nuestro equipo técnico ya está validando los datos.', false);
+    }, 500);
+  }
+
+  function openModal(type) {
+    const overlay = document.getElementById('modal-overlay');
+    const title = document.getElementById('modal-title');
+    const body = document.getElementById('modal-body');
+
+    if (type === 'faq') {
+      title.textContent = 'Preguntas Frecuentes';
+      body.innerHTML = `
+        <div class="faq-item">
+          <div class="faq-q">¿Qué incluye mi Plan ELITE?</div>
+          <div class="faq-a">Acceso ilimitado a Lumen IA, integraciones de calendario, simulacros avanzados y soporte personalizado en línea.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">¿Cómo sincronizo mi calendario en iOS o Android?</div>
+          <div class="faq-a">Ingresa a Ajustes > Integraciones > Calendario y otorga permisos de lectura y escritura.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">¿Dónde descargo mis comprobantes?</div>
+          <div class="faq-a">En la pestaña Mis Planes encontrarás tu historial completo de facturación.</div>
+        </div>
+      `;
+    } else if (type === 'videos') {
+      title.textContent = 'Tutoriales en Video';
+      body.innerHTML = `
+        <div class="faq-item">
+          <div class="faq-q">▶ 1. Primeros pasos en StudentMind Connect (02:10)</div>
+          <div class="faq-a">Conoce cómo organizar tus materias, horarios y metas semanales.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">▶ 2. Sincronización de calendarios y alertas (01:55)</div>
+          <div class="faq-a">Configura recordatorios inteligentes para tus entregas y exámenes.</div>
+        </div>
+      `;
+    } else if (type === 'lumen-chat') {
+      title.textContent = 'Chat con Lumen IA';
+      body.innerHTML = `
+        <p class="faq-a" style="margin-bottom:12px;">¡Hola, María! Soy Lumen, tu asistente académico. ¿Prefieres hablar con un asesor humano o resolver una duda rápida aquí?</p>
+        <button class="btn-purple-pill" style="width:100%;justify-content:center;padding:10px;" onclick="closeModal();navigateTo('support')">Ir a Soporte Personalizado en línea</button>
+      `;
+    } else if (type === 'help-center') {
+      title.textContent = 'Centro de Ayuda';
+      body.innerHTML = `
+        <div class="faq-item">
+          <div class="faq-q">📘 Guías de uso y configuración</div>
+          <div class="faq-a">Manuales paso a paso para aprovechar todas las funciones de tu Plan ELITE.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">🔧 Solución de incidencias técnicas</div>
+          <div class="faq-a">Si tienes problemas de sincronización, escríbenos directamente en Soporte Personalizado.</div>
+        </div>
+      `;
+    }
+
+    overlay.classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  function closeModalOnBg(e) {
+    if (e.target.id === 'modal-overlay') closeModal();
+  }
+</script>
+</body>
+</html>
