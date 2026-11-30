@@ -511,6 +511,36 @@
 }
 .perk-check svg { width: 13px; height: 13px; stroke-width: 3; }
 
+/* Correo para recibir los resultados */
+.e7-mail-box {
+  width: 100%;
+  margin-top: 16px;
+  padding: 0 6px;
+}
+.e7-mail-box label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-purple);
+  margin-bottom: 6px;
+}
+.e7-mail-box label svg { width: 15px; height: 15px; }
+.e7-mail-box input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #E2E8F0;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.e7-mail-box input:focus { border-color: var(--primary-purple); box-shadow: 0 0 0 3px rgba(124, 58, 237, .15); }
+.e7-mail-box input.invalid { border-color: #F43F5E; }
+
 .grad-owl-container {
   margin-top: auto;
   display: flex;

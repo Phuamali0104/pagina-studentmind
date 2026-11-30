@@ -439,6 +439,12 @@
                 </li>
               </ul>
 
+              <!-- Correo para recibir la confirmación y los resultados -->
+              <div class="e7-mail-box">
+                <label for="e7MailInput"><i data-lucide="mail"></i> Recibe tus resultados por correo</label>
+                <input type="email" id="e7MailInput" maxlength="120" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+              </div>
+
               <!-- Búho con birrete de graduación -->
               <div class="grad-owl-container">
                 <svg class="grad-owl-svg" viewBox="0 0 180 135" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -466,7 +472,7 @@
 
             <div class="screen-footer final-cta-footer">
               <button class="btn-primary full-width" id="btnExplorePlatform">
-                <span>Conocer StudentMind Connect</span>
+                <span>Enviar resultados y continuar</span>
                 <i data-lucide="arrow-right"></i>
               </button>
               <button type="button" class="btn-text-later" id="btnLater">
@@ -549,6 +555,7 @@
   </main>
 
   <script src="../../encuesta-catalogo.js"></script>
+  <script src="../../encuesta-correo.js"></script>
   <script src="../js%20encuesta/etapa7.js"></script>
 </body>
 </html>

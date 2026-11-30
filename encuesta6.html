@@ -45,7 +45,7 @@
         window.ENCUESTA = {
             etapa: 'resultados',
             botonInicio: 'Ver mis resultados →',
-            botonFinal: 'Conocer los planes de StudentMind Connect →',
+            botonFinal: 'Enviar mis resultados →',
             vistas: function (a, T) {
                 var esc = function (t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
                 var r = T.diagnosticar(a);
@@ -108,12 +108,51 @@
                         <div class="sv-check">Comunidad para resolver dudas con otros estudiantes.</div>
                         <div class="sv-check">Recursos, resúmenes y ejercicios.</div>
                         <div class="sv-check">Seguimiento de tu progreso.</div>
-                     </div>`
+                     </div>`,
+                    `<h2>📧 Recibe tus resultados por correo</h2>
+                     <p class="sv-lead">Te enviaremos un correo confirmando que tu test se envió, con tu diagnóstico y tu ruta de 4 semanas.</p>
+                     <input type="text" class="sv-input" id="sv-mail-nombre" maxlength="60" autocomplete="name" placeholder="Tu nombre (opcional)" value="${esc(correoGuardado().nombre)}">
+                     <input type="email" class="sv-input" id="sv-mail-email" maxlength="120" autocomplete="email" placeholder="tucorreo@ejemplo.com" value="${esc(correoGuardado().email)}">
+                     <div class="sv-error" id="sv-error" role="alert"></div>
+                     <div class="sv-note" style="margin-top:14px">🔒 Solo usamos tu correo para enviarte tus resultados.</div>`
                 ];
+            },
+            alFinalizar: function (a, continuar, ui) {
+                var email = document.getElementById('sv-mail-email').value.trim();
+                var nombre = document.getElementById('sv-mail-nombre').value.trim();
+                if (!SMC_CORREO.correoValido(email)) { ui.error('Ingresa un correo electrónico válido para recibir tus resultados.'); return; }
+                ui.error('');
+                var texto = ui.boton.textContent;
+                ui.boton.disabled = true;
+                ui.boton.textContent = 'Enviando…';
+                SMC_CORREO.enviar({ email: email, nombre: nombre, respuestas: a, resultado: SMC_TEST.diagnosticar(a) })
+                    .then(function (info) {
+                        SMC_CORREO.mostrarConfirmacion(info, { boton: 'Conocer los planes →', alCerrar: continuar });
+                    })
+                    .catch(function (e) { ui.error(e.message || 'No se pudo enviar el correo. Inténtalo de nuevo.'); })
+                    .then(function () { ui.boton.disabled = false; ui.boton.textContent = texto; });
             }
         };
+
+        // Correo y nombre: se recuerdan entre visitas (o se toman de la sesión de la app móvil)
+        function correoGuardado() {
+            try {
+                var c = JSON.parse(localStorage.getItem('smc_test_correo') || 'null');
+                if (c) return c;
+                var u = JSON.parse(localStorage.getItem('studentmind_active_user') || 'null');
+                return u ? { email: u.email || '', nombre: u.name || '' } : { email: '', nombre: '' };
+            } catch (e) { return { email: '', nombre: '' }; }
+        }
+        document.addEventListener('input', function (e) {
+            if (e.target.id !== 'sv-mail-email' && e.target.id !== 'sv-mail-nombre') return;
+            localStorage.setItem('smc_test_correo', JSON.stringify({
+                email: document.getElementById('sv-mail-email').value,
+                nombre: document.getElementById('sv-mail-nombre').value
+            }));
+        });
     </script>
     <script src="encuesta-catalogo.js"></script>
+    <script src="encuesta-correo.js"></script>
     <script src="encuesta.js"></script>
 </body>
 </html>

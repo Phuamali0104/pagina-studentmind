@@ -10,6 +10,8 @@
    Una vista es un texto HTML (pantalla informativa) o una pregunta:
    { id, tipo: 'select'|'radio'|'check'|'escala'|'quiz', titulo, ayuda, opciones,
      max, exclusiva, otro, regla, grid, leyenda, alCambiar }
+   alFinalizar(a, continuar, { boton, error }) (opcional): se llama al pulsar el botón
+   del último paso en lugar de ir directo a la página siguiente.
    Las respuestas se guardan en localStorage y se recalculan las vistas en cada paso,
    así las preguntas siguientes dependen de lo que se respondió antes.
    Requiere encuesta-catalogo.js (window.SMC_TEST) cargado antes.
@@ -267,7 +269,10 @@
         if (msg) { error(msg); return; }
         if (paso === lista.length - 1) {
             if (!esResultados) { a.etapas[cfg.etapa] = true; guardar(); }
-            window.location.href = siguiente;
+            var irSiguiente = function () { window.location.href = siguiente; };
+            // La página puede intervenir antes de salir (p. ej. enviar el correo de resultados)
+            if (cfg.alFinalizar) { cfg.alFinalizar(a, irSiguiente, { boton: next, error: error }); return; }
+            irSiguiente();
             return;
         }
         paso++; render();

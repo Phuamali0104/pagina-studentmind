@@ -149,7 +149,56 @@ document.addEventListener('DOMContentLoaded', () => {
   const fullReportModal = document.getElementById('fullReportModal');
   const fullReportDetails = document.getElementById('fullReportDetails');
 
-  document.getElementById('btnExplorePlatform').addEventListener('click', () => {
+  // Correo de confirmación con resultados: se precarga con la sesión iniciada en la Etapa 1
+  const mailInput = document.getElementById('e7MailInput');
+  const btnExplore = document.getElementById('btnExplorePlatform');
+  try {
+    const user = JSON.parse(localStorage.getItem('studentmind_active_user') || 'null');
+    const guardado = JSON.parse(localStorage.getItem('smc_test_correo') || 'null');
+    mailInput.value = (guardado && guardado.email) || (user && user.email) || '';
+  } catch (e) { /* sin datos previos */ }
+  mailInput.addEventListener('input', () => {
+    mailInput.classList.remove('invalid');
+    localStorage.setItem('smc_test_correo', JSON.stringify({ email: mailInput.value, nombre: '' }));
+  });
+
+  btnExplore.addEventListener('click', () => {
+    const email = mailInput.value.trim();
+    if (!window.SMC_CORREO || !window.SMC_TEST) { abrirReporte(); return; }
+    if (!SMC_CORREO.correoValido(email)) {
+      mailInput.classList.add('invalid');
+      mailInput.focus();
+      showToast('Ingresa un correo válido para recibir tus resultados.', 'error');
+      return;
+    }
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem('studentmind_active_user') || 'null'); } catch (e) { /* sin sesión */ }
+    const a = SMC_TEST.respuestasMovil();
+    const label = btnExplore.querySelector('span');
+    const texto = label.textContent;
+    btnExplore.disabled = true;
+    label.textContent = 'Enviando…';
+
+    SMC_CORREO.enviar({
+      email,
+      nombre: user && user.email === email ? user.name : '',
+      respuestas: a,
+      resultado: SMC_TEST.diagnosticar(a),
+      enlace: new URL('../../planes.html', location.href).href
+    })
+      .then(info => {
+        showToast(`Te enviamos tus resultados a ${info.email}`, 'success');
+        SMC_CORREO.mostrarConfirmacion(info, {
+          contenedor: document.getElementById('appScreen'),
+          boton: 'Continuar',
+          alCerrar: abrirReporte
+        });
+      })
+      .catch(err => showToast(err.message || 'No se pudo enviar el correo.', 'error'))
+      .then(() => { btnExplore.disabled = false; label.textContent = texto; });
+  });
+
+  function abrirReporte() {
     const a = window.SMC_TEST ? SMC_TEST.respuestasMovil() : {};
     const r = window.SMC_TEST ? SMC_TEST.diagnosticar(a) : null;
     const sinDato = '<em>Sin responder</em>';
@@ -180,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
     fullReportModal.classList.add('open');
-  });
+  }
 
   document.getElementById('btnLater').addEventListener('click', () => {
     showToast('Tu diagnóstico quedó guardado localmente para cuando vuelvas.', 'success');
