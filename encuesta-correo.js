@@ -9,6 +9,7 @@
    1. Crea una cuenta y conecta tu Gmail en "Email Services"  → copia el Service ID.
    2. En "Email Templates" crea una plantilla con:
         To Email:  {{to_email}}
+        Bcc:       {{copia_email}}         (copia de cada test para el equipo)
         Subject:   {{subject}}
         Contenido: {{{resultados_html}}}      (con TRES llaves, para que se vea el diseño)
       → copia el Template ID.
@@ -27,6 +28,8 @@
         templateId: ''    // p. ej. 'template_xxxxxxx'
     };
     var REMITENTE = 'StudentMind Connect';
+    // Cada correo de resultados también llega a esta dirección (copia oculta)
+    var COPIA_A = 'u202416510@upc.edu.pe';
     var CLAVE_ENVIOS = 'smc_test_correos';
 
     function configurado() { return !!(CONFIG.publicKey && CONFIG.serviceId && CONFIG.templateId); }
@@ -137,7 +140,7 @@
                 lista.push({ email: email, fecha: new Date().toISOString(), general: datos.resultado.general, simulado: simulado });
                 localStorage.setItem(CLAVE_ENVIOS, JSON.stringify(lista.slice(-20)));
             } catch (e) {}
-            return { email: email, nombre: datos.nombre, asunto: asunto, html: html, simulado: simulado };
+            return { email: email, copia: COPIA_A, nombre: datos.nombre, asunto: asunto, html: html, simulado: simulado };
         }
 
         if (!correoValido(email)) return Promise.reject(new Error('Ingresa un correo electrónico válido.'));
@@ -153,6 +156,7 @@
                 template_params: {
                     to_email: email,
                     to_name: datos.nombre,
+                    copia_email: COPIA_A,
                     from_name: REMITENTE,
                     subject: asunto,
                     nivel: datos.resultado.nivel,
@@ -203,7 +207,7 @@
                 '<p>Te enviamos un correo a <strong>' + esc(info.email) + '</strong> confirmando el envío, con tus resultados. Revisa también tu carpeta de spam.</p>' +
                 (info.simulado ? '<p class="smc-mail-warn">Modo demostración: el envío real se activa al configurar EmailJS en encuesta-correo.js.</p>' : '') +
               '</div>' +
-              '<div class="smc-mail-head"><strong>De:</strong> ' + REMITENTE + '<br><strong>Para:</strong> ' + esc(info.email) + '<br><strong>Asunto:</strong> ' + esc(info.asunto) + '</div>' +
+              '<div class="smc-mail-head"><strong>De:</strong> ' + REMITENTE + '<br><strong>Para:</strong> ' + esc(info.email) + (info.copia && info.copia !== info.email ? '<br><strong>Copia:</strong> ' + esc(info.copia) : '') + '<br><strong>Asunto:</strong> ' + esc(info.asunto) + '</div>' +
               '<div class="smc-mail-body">' + info.html + '</div>' +
               '<div class="smc-mail-foot"><button type="button">' + esc(opciones.boton || 'Continuar →') + '</button></div>' +
             '</div>';
