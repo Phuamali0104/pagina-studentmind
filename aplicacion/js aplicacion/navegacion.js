@@ -168,6 +168,121 @@
     if (e.target.closest('[data-open-lumen]')) openChat();
   });
 
+
+  // ------------------------------------------------------------------------
+  // Pantalla de inicio del celular (salir de la app)
+  // Botón flotante tipo "AssistiveTouch" → muestra el escritorio del teléfono
+  // con el ícono de StudentMind Connect y una notificación de renovación.
+  // ------------------------------------------------------------------------
+  const homeBtn = document.createElement('button');
+  homeBtn.type = 'button';
+  homeBtn.className = 'phone-home-btn';
+  homeBtn.setAttribute('aria-label', 'Ir a la pantalla de inicio del celular');
+  homeBtn.title = 'Ir a la pantalla de inicio del celular';
+  homeBtn.innerHTML = '<span class="phone-home-btn-ring"><i data-lucide="house"></i></span>';
+  host.appendChild(homeBtn);
+
+  const DECOR_APPS = [
+    { icon: 'phone', label: 'Teléfono', bg: 'linear-gradient(135deg,#34D399,#059669)' },
+    { icon: 'message-circle', label: 'Mensajes', bg: 'linear-gradient(135deg,#4ADE80,#16A34A)' },
+    { icon: 'camera', label: 'Cámara', bg: 'linear-gradient(135deg,#9CA3AF,#4B5563)' },
+    { icon: 'image', label: 'Galería', bg: 'linear-gradient(135deg,#F472B6,#F59E0B)' },
+    { icon: 'calendar', label: 'Calendario', bg: 'linear-gradient(135deg,#F87171,#DC2626)' },
+    { icon: 'mail', label: 'Correo', bg: 'linear-gradient(135deg,#60A5FA,#2563EB)' },
+    { icon: 'music', label: 'Música', bg: 'linear-gradient(135deg,#FB7185,#E11D48)' },
+    { icon: 'clock', label: 'Reloj', bg: 'linear-gradient(135deg,#1F2937,#030712)' },
+    { icon: 'map', label: 'Mapas', bg: 'linear-gradient(135deg,#86EFAC,#22D3EE)' },
+    { icon: 'cloud-sun', label: 'Clima', bg: 'linear-gradient(135deg,#38BDF8,#6366F1)' },
+    { icon: 'settings', label: 'Ajustes', bg: 'linear-gradient(135deg,#94A3B8,#475569)' }
+  ];
+  const decorIcon = (a) => `<button type="button" class="ph-app ph-app-decor" aria-label="${a.label}">
+      <span class="ph-app-icon" style="background:${a.bg}"><i data-lucide="${a.icon}"></i></span>
+      <span class="ph-app-label">${a.label}</span></button>`;
+  const smcIcon = (label) => `<button type="button" class="ph-app ph-app-smc" data-back-to-app aria-label="Abrir StudentMind Connect">
+      <span class="ph-app-icon ph-smc-icon"><img src="${asset('logo3.jpeg')}" alt=""><span class="ph-badge">1</span></span>
+      <span class="ph-app-label">${label}</span></button>`;
+
+  const phoneHome = document.createElement('div');
+  phoneHome.className = 'phone-home-screen';
+  phoneHome.setAttribute('role', 'dialog');
+  phoneHome.setAttribute('aria-label', 'Pantalla de inicio del celular');
+  phoneHome.innerHTML = `
+    <div class="ph-status"><span class="ph-time"></span><span class="ph-status-icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+    <div class="ph-clock"><strong class="ph-big-time"></strong><span class="ph-date"></span></div>
+    <div class="ph-notif" data-renew role="button" tabindex="0" aria-label="Notificación: renovar suscripción">
+      <div class="ph-notif-head">
+        <img src="${asset('logo3.jpeg')}" alt="">
+        <span>StudentMind Connect</span><small>ahora</small>
+      </div>
+      <strong class="ph-notif-title">⚠️ Tu suscripción está por vencer</strong>
+      <p class="ph-notif-body"></p>
+      <div class="ph-notif-actions">
+        <button type="button" class="ph-notif-btn primary" data-renew>Renovar ahora</button>
+        <button type="button" class="ph-notif-btn" data-dismiss-notif>Más tarde</button>
+      </div>
+    </div>
+    <div class="ph-grid">
+      ${smcIcon('StudentMind')}
+      ${DECOR_APPS.slice(0, 7).map(decorIcon).join('')}
+    </div>
+    <div class="ph-hint">Toca el ícono de <b>StudentMind Connect</b> para volver a la app</div>
+    <div class="ph-dock">
+      ${DECOR_APPS.slice(0, 2).map(decorIcon).join('')}
+      ${smcIcon('')}
+      ${DECOR_APPS.slice(10, 11).map(decorIcon).join('')}
+    </div>
+    <button type="button" class="ph-gesture" data-back-to-app aria-label="Volver a la app"><span></span></button>`;
+  host.appendChild(phoneHome);
+
+  function renewText() {
+    const PL = (window.SMCPlanes && window.SMCPlanes.PLANS) || {};
+    const id = currentPlan() === 'gratis' ? 'smart' : currentPlan();
+    const p = PL[id] || { name: 'Smart', price: '$3.49' };
+    return `Tu plan <b>${p.name}</b> vence en 2 días. Renueva por <b>${p.price}/mes</b> para seguir usando a Lumen, tu planificador y tus retos sin interrupciones.`;
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function showPhoneHome() {
+    const now = new Date();
+    const hhmm = `${now.getHours()}:${pad(now.getMinutes())}`;
+    phoneHome.querySelector('.ph-time').textContent = hhmm;
+    phoneHome.querySelector('.ph-big-time').textContent = hhmm;
+    const dateTxt = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    phoneHome.querySelector('.ph-date').textContent = dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1);
+    phoneHome.querySelector('.ph-notif-body').innerHTML = renewText();
+    const notif = phoneHome.querySelector('.ph-notif');
+    notif.classList.remove('show', 'gone');
+    closeChat();
+    phoneHome.classList.remove('closing');
+    phoneHome.classList.add('open');
+    setTimeout(() => notif.classList.add('show'), 700);
+  }
+  function backToApp() {
+    phoneHome.classList.add('closing');
+    setTimeout(() => phoneHome.classList.remove('open', 'closing'), 320);
+  }
+
+  homeBtn.addEventListener('click', showPhoneHome);
+  phoneHome.addEventListener('click', (e) => {
+    if (e.target.closest('[data-dismiss-notif]')) {
+      e.stopPropagation();
+      phoneHome.querySelector('.ph-notif').classList.add('gone');
+      return;
+    }
+    if (e.target.closest('[data-renew]')) {
+      const home = (window.SMCPlanes && window.SMCPlanes.HOME_URL) || new URL('../../inicio.html', SCRIPT_SRC).href;
+      location.href = home + '#planes';
+      return;
+    }
+    if (e.target.closest('[data-back-to-app]')) { backToApp(); return; }
+    const decor = e.target.closest('.ph-app-decor');
+    if (decor) {
+      decor.classList.remove('wiggle'); void decor.offsetWidth; decor.classList.add('wiggle');
+    }
+  });
+
+  window.StudentMindPhoneHome = { open: showPhoneHome, close: backToApp };
+
   window.StudentMindLumen = { open: openChat, close: closeChat };
 
   if (window.lucide) lucide.createIcons();

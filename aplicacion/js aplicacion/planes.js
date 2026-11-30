@@ -11,22 +11,22 @@
 
   const PLANS = {
     gratis: {
-      id: 'gratis', name: 'Gratis', price: 'S/ 0', period: 'para siempre', icon: 'sprout',
+      id: 'gratis', name: 'Gratis', price: '$0', period: 'para siempre', icon: 'sprout',
       tagline: 'Lo esencial para empezar a estudiar con orden.',
       features: ['diagnostico', 'planificador', 'guias', 'tutor']
     },
     smart: {
-      id: 'smart', name: 'Smart', price: 'S/ 14.90', period: 'al mes', icon: 'brain-circuit',
+      id: 'smart', name: 'Smart', price: '$3.49', period: 'al mes', icon: 'brain-circuit',
       tagline: 'La IA se adapta a tu ritmo y refuerza lo que te cuesta.',
       features: ['copiloto', 'adaptativo', 'panel', 'refuerzo']
     },
     pro: {
-      id: 'pro', name: 'Pro', price: 'S/ 24.90', period: 'al mes', icon: 'rocket',
+      id: 'pro', name: 'Pro', price: '$8.49', period: 'al mes', icon: 'rocket',
       tagline: 'Tu ruta propia, retos, comunidad y radar de conocimiento.',
       features: ['ruta', 'retos', 'comunidad', 'radar']
     },
     elite: {
-      id: 'elite', name: 'Elite', price: 'S/ 39.90', period: 'al mes', icon: 'crown',
+      id: 'elite', name: 'Elite', price: '$15.49', period: 'al mes', icon: 'crown',
       tagline: 'Todo el ecosistema IA, predicción de fatiga y analítica total.',
       features: ['ecosistema', 'fatiga', 'calendario', 'analitica']
     }
