@@ -22,18 +22,12 @@
   const OWL_SVG = `<img src="${asset('logo3.jpeg')}" alt="" class="lumen-owl-img">`;
   const OWL_CHAT = `<img src="${asset('logo2.jpeg')}" alt="" class="lumen-owl-img">`;
 
-  // Programas destacados: Referidos y Embajadores (siempre visibles en la barra)
-  const NAV_PROMO = [
-    { href: 'referidos.html', icon: 'gift', label: 'Referidos', cls: 'promo-referidos', note: 'Invita y gana' },
-    { href: 'embajadores.html', icon: 'award', label: 'Embajadores', cls: 'promo-embajadores', note: 'Lidera y destaca' }
-  ];
 
   const currentPage = (location.pathname.split('/').pop() || 'inicio.html').toLowerCase();
   const P = window.SMCPlanes || {};
   // Inicio vive en la raíz (inicio.html); el resto en /aplicacion/html aplicacion/
   function resolveHref(href) {
     if (href === 'inicio.html') return P.HOME_URL || '../../inicio.html';
-    if (href === 'referidos.html' || href === 'embajadores.html') return new URL('../../' + href, SCRIPT_SRC).href;
     return P.appUrl ? P.appUrl(href) : href;
   }
 
@@ -47,16 +41,7 @@
   const NAV_HTML =
     NAV_LEFT.map(tabHtml).join('') +
     `<button type="button" class="lumen-owl-btn" data-open-lumen aria-label="Chat con IA Lumen" title="IA Lumen">${OWL_SVG}</button>` +
-    NAV_RIGHT.map(tabHtml).join('') +
-    `<div class="nav-promo-row">` +
-    NAV_PROMO.map(item => {
-      const active = item.href === currentPage ? ' active' : '';
-      return `<a href="${resolveHref(item.href)}" class="nav-promo ${item.cls}${active}" aria-label="${item.label}: ${item.note}">
-                <span class="nav-promo-icon"><i data-lucide="${item.icon}"></i></span>
-                <span class="nav-promo-text"><strong>${item.label}</strong><small>${item.note}</small></span>
-              </a>`;
-    }).join('') +
-    `</div>`;
+    NAV_RIGHT.map(tabHtml).join('');
 
   document.querySelectorAll('nav.bottom-tab-bar').forEach(nav => {
     nav.classList.add('app-nav');
